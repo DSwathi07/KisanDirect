@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f2" />
+  <title>KisanDirect — Farm to Mill, Fair and Direct</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>if (window.tailwind) window.tailwind.config={theme:{extend:{colors:{leaf:{50:'#f1f6ed',100:'#e4eedb',200:'#cbdcb9',500:'#5c8b46',600:'#477336',700:'#365b2b',800:'#294621'},saffron:{100:'#fff2d4',400:'#e9aa35',500:'#d9921d'}},fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif']},boxShadow:{soft:'0 12px 40px rgba(39,67,34,.07)'}}}}</script>
+  <style>
+    *{scroll-behavior:smooth} body{background:#f7f8f2} .tab-btn[aria-selected="true"]{background:#365b2b;color:#fff;box-shadow:0 5px 14px #365b2b25}.tab-panel{display:none}.tab-panel.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} input,select,textarea{outline:none} input:focus,select:focus,textarea:focus{border-color:#5c8b46!important;box-shadow:0 0 0 3px #5c8b4620}.step-line{background:linear-gradient(90deg,#5c8b46 0%,#5c8b46 55%,#e4eedb 55%)}
+    .login-overlay { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px; background:radial-gradient(ellipse at top left,#dae9cd,transparent 65%),#f7f8f2; box-sizing:border-box; }
+    .login-card { width:min(100%,440px); box-sizing:border-box; padding:clamp(20px,5vw,36px); border:1px solid #d5dfcc; border-radius:24px; background:#fff; box-shadow:0 18px 48px #29462118; }
+    .login-brand { display:flex; gap:12px; align-items:center; margin-bottom:24px; color:#294621; }
+    .login-brand-icon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:14px; background:#e4eedb; font-size:24px; }
+    .login-brand strong { display:block; font-size:24px; line-height:1.2; }
+    .login-brand small { font-size:12px; font-weight:600; }
+    .login-card h1 { color:#294621; font-size:1.45rem; font-weight:800; }
+    .login-card label { display:block; margin-bottom:6px; font-size:.875rem; font-weight:700; }
+    .login-field { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #b9c7b3; border-radius:10px; background:#fff; }
+    .rate-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr)); gap:12px; }
+    .role-question { margin:0 0 12px; color:#1b4332; font-size:1.125rem; font-weight:800; }
+    .role-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .role-answers button { min-height:48px; padding:10px; border:1px solid #b9c7b3; border-radius:10px; background:#f1f6ed; color:#294621; font-weight:800; cursor:pointer; }
+    .role-answers [data-answer="yes"] { border-color:#2d5a27; background:#2d5a27; color:#fff; }
+
+    body { margin:0; }
+    [hidden] { display:none!important; }
+    .market-header { background:#fff; }
+    .portal-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+    .portal-tabs button { flex:1 1 max-content; padding:10px 14px; border-radius:12px; font-weight:700; background:#eef4eb; color:#294621; }
+    .portal-tabs button[aria-selected="true"] { background:#365b2b; color:#fff; }
+    .store-banner { padding:clamp(20px,4vw,42px); border-radius:24px; background:linear-gradient(115deg,#294621,#477336); color:white; }
+    .store-banner h2 { font-size:clamp(1.5rem,4vw,2.25rem); font-weight:800; }
+    .store-banner p { margin-top:6px; }
+    .store-banner-with-orders { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    #myInputOrders { flex-shrink:0; min-height:48px; padding:12px 18px; border-radius:12px; background:#fff; color:#294621; font-weight:800; }
+    #myInputOrders:hover { background:#e4eedb; }
+    #myInputOrders:focus-visible { outline:3px solid #f4cf78; outline-offset:4px; }
+    #inputTracker { border-radius:12px; }
+    #inputTracker.tracker-highlight { animation:tracker-highlight 2.4s ease-out; }
+    @keyframes tracker-highlight {
+      0%, 45% { box-shadow:0 0 0 5px #f4cf78; }
+      100% { box-shadow:0 0 0 5px transparent; }
+    }
+    @media(max-width:640px) { .store-banner-with-orders { flex-direction:column; align-items:stretch; } }
+    @media(prefers-reduced-motion:reduce) {
+      #inputTracker.tracker-highlight { animation:none; box-shadow:0 0 0 5px #f4cf78; }
+    }
+    .store-filters { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    .store-filters button,.quantity button { border:1px solid #cbdcb9; border-radius:10px; background:#fff; min-height:44px; padding:6px 12px; font-weight:700; }
+    .store-filters button[aria-pressed="true"] { background:#e4eedb; color:#294621; }
+    .product-grid,.delivery-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+    .product-card,.delivery-card { display:flex; flex-direction:column; gap:10px; padding:18px; background:#fff; border:1px solid #e2e8df; border-radius:18px; box-shadow:0 5px 18px #2946210c; }
+    .product-art { display:grid; min-height:92px; place-items:center; border-radius:12px; background:#edf4e7; font-size:3rem; }
+    .product-card[data-category="seeds"] .product-art { background:#fff4df; }
+    .product-card[data-category="protection"] .product-art { background:#e6f4f1; }
+    .product-card h3,.delivery-card h3 { font-size:1.125rem; font-weight:800; }
+    .product-price { font-size:1.5rem; font-weight:800; }
+    .product-meta,.market-note { color:#475569; font-size:.875rem; }
+    .saving,.delivery-state { align-self:flex-start; border-radius:8px; padding:4px 8px; background:#e4eedb; color:#294621; font-size:.875rem; font-weight:700; }
+    .quantity { display:flex; align-items:center; gap:12px; margin-top:auto; }
+    .quantity button { min-width:44px; font-size:1.25rem; }
+    .quantity button:disabled { opacity:.5; }
+    .market-action { min-height:44px; padding:10px 14px; background:#287143; color:white; border-radius:10px; font-weight:800; }
+    [data-autopilot][aria-pressed="false"] { background:#475569; }
+    .market-action:hover { background:#205936; }
+    .market-action:focus-visible,.role-answers button:focus-visible,.portal-tabs button:focus-visible,.quantity button:focus-visible,.store-filters button:focus-visible { outline:3px solid #bd7219; outline-offset:2px; }
+    .market-heading { font-size:1.5rem; font-weight:800; margin:24px 0 12px; }
+    .delivery-progress { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; text-align:center; font-size:.875rem; }
+    .crop-progress { grid-template-columns:repeat(4,minmax(0,1fr)); font-size:.75rem; }
+    .delivery-progress li { border-top:4px solid #dde4dc; padding-top:6px; overflow-wrap:anywhere; }
+    .delivery-progress .reached { border-color:#477336; }
+    .delivery-progress [aria-current="step"] { font-weight:800; }
+    #inputCheckout { box-sizing:border-box; position:fixed; inset:0; z-index:9999; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:12px; border:0; background:transparent; color:#1e293b; }
+    #inputCheckout:not([open]) { display:none; }
+    #inputCheckout[open] { display:flex; align-items:center; justify-content:center; }
+    #inputCheckout::backdrop { background:#20332099; }
+    .checkout-card { box-sizing:border-box; width:min(100%,560px); max-height:90vh; max-height:90dvh; padding:clamp(16px,4vw,24px); overflow:auto; overscroll-behavior:contain; border-radius:18px; background:white; }
+    #toast { position:fixed; left:50%; bottom:20px; z-index:50; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:#0f172a; color:white; pointer-events:none; }
+    #toast.hidden { display:none; }
+    #inputCheckout form { display:grid; gap:12px; }
+    #inputCheckout input:not([type="radio"]) { width:100%; margin-top:5px; border:1px solid #b9c7b3; padding:11px; border-radius:10px; }
+    @media(max-width:640px) { .market-header { position:static; } }
+
+    #cartItems { display:grid; gap:8px; }
+    .cart-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px; border:1px solid #e2e8df; border-radius:12px; }
+    .cart-item [data-remove] { min-height:44px; padding:6px 10px; color:#365b2b; font-weight:700; text-decoration:underline; }
+    .cart-step,.address-fields,.payment-choices { display:grid; gap:12px; }
+    .payment-choices label { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #b9c7b3; border-radius:10px; cursor:pointer; }
+    .payment-choices input { accent-color:#287143; }
+    .payment-choices label:has(input:checked) { border-color:#287143; background:#edf7ef; }
+    .online-payment { display:grid; grid-template-rows:0fr; opacity:0; margin-block:-6px; transition:grid-template-rows .22s ease, opacity .22s ease, margin .22s ease; }
+    .online-payment[data-open] { grid-template-rows:1fr; opacity:1; margin-block:0; }
+    .online-payment > div { overflow:hidden; min-width:0; }
+    .payment-modes { display:grid; gap:8px; min-width:0; padding:10px; border:1px solid #dbe6d8; border-radius:12px; background:#f7faf6; }
+    .payment-modes legend { font-weight:700; }
+    .payment-pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .payment-pills label { min-height:44px; padding:6px 10px; border-radius:24px; font-size:.875rem; }
+    .payment-details { padding:4px; }
+    .payment-details[hidden] { display:none; }
+    .payment-details select,.upi-entry input { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid #b9c7b3; border-radius:8px; background:white; }
+    .upi-entry { display:flex; align-items:center; gap:8px; margin-top:8px; }
+    .upi-entry button { min-height:44px; padding:4px 10px; border-radius:20px; background:#e4eedb; color:#294621; font-weight:700; }
+    .payment-spinner { display:inline-block; width:1em; height:1em; margin-inline-end:8px; border:2px solid currentColor; border-inline-end-color:transparent; border-radius:50%; vertical-align:-.1em; animation:payment-spin .7s linear infinite; }
+    .payment-spinner[hidden] { display:none; }
+    @keyframes payment-spin { to { transform:rotate(360deg); } }
+    @media (prefers-reduced-motion:reduce) { .online-payment { transition:none; } .payment-spinner { animation:none; } }
+    #buyCart:disabled { opacity:.55; cursor:not-allowed; }
+    #kdHelplineBadge { display:block; padding:10px 14px; margin-top:8px; border:1px solid #f4cf78; border-radius:12px; background:#fff2d4; color:#78350f; text-align:center; font-weight:800; }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased">
+  <div id="appShell" hidden inert class="min-h-screen">
+    <header class="sticky top-0 z-20 border-b border-stone-200/80 market-header">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#top" class="flex items-center gap-3" aria-label="KisanDirect home">
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-leaf-700 text-xl text-white shadow-soft">🌾</span>
+          <span><span class="block font-display text-lg font-extrabold tracking-tight text-leaf-800">KisanDirect</span><span class="block text-[11px] font-semibold tracking-wide text-slate-500">FARM TO MILL. FAIR & DIRECT.</span></span>
+        </a>
+        <select data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="rounded-xl border border-stone-200 bg-white px-2 py-2 text-xs font-bold"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select><div id="farmerAccount" class="flex flex-wrap items-center gap-2"><span id="phoneBadge" data-rendered class="rounded-full bg-leaf-100 px-2 py-1 text-xs font-bold"></span><button id="switchNumber" data-rendered type="button" class="rounded-xl border border-stone-200 px-2 py-2 text-xs font-bold">Switch Number / Logout</button></div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
+        <div id="farmerCartBar" class="mb-2 flex justify-end">
+          <button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><span aria-hidden="true">🛒</span> <span id="cartCount" data-rendered>Cart (0)</span></button>
+        </div>
+        <nav id="farmerTabs" class="portal-tabs" role="tablist" aria-label="Farmer tools">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="farmer-panel" id="farmer-tab" data-tab="farmer"><span aria-hidden="true">🌱</span> <span>Sell Harvest</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="store-panel" id="store-tab" data-tab="store"><span aria-hidden="true">🛒</span> <span>Buy Seeds & Fertilizers</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="call-panel" id="call-tab" data-tab="call"><span aria-hidden="true">📞</span> <span>Toll-Free Help</span></button>
+        </nav>
+        <a id="kdHelplineBadge" href="tel:18001801551"><span aria-hidden="true">📞</span> <span>Toll-Free Helpline Number for Farmers: 1800-180-1551</span></a>
+        <nav id="partnerTabs" class="portal-tabs" role="tablist" aria-label="Partner tools" hidden>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="buyer-panel" id="buyer-tab" data-tab="buyer"><span aria-hidden="true">🌾</span> <span>Crop Pickup Requests</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="delivery-panel" id="delivery-tab" data-tab="delivery"><span aria-hidden="true">📦</span> <span>Agri-Input Delivery Requests</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+      <section class="tab-panel active" id="farmer-panel" tabindex="0" role="tabpanel" aria-labelledby="farmer-tab">
+        <div class="store-banner mb-6"><h2>Sell your harvest directly</h2><p>Share your crop details. Nearby buyers can arrange the pickup.</p></div>
+        <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm mb-6" aria-labelledby="farmerRateTitle">
+          <h2 id="farmerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
+          <p class="mb-3 text-sm text-slate-600">(₹ per quintal)</p>
+          <dl id="farmerRates" data-rendered class="rate-grid"></dl>
+          <p class="mt-3 text-xs text-slate-500">Simulated daily mandi rates and demand trends</p>
+        </section>
+        <div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
+          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7">
+            <div class="mb-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl bg-leaf-50 text-lg">🧺</span><div><h3 class="font-display text-lg font-extrabold">List your produce</h3><p class="text-xs text-slate-500">Takes less than a minute</p></div></div>
+            <form id="farmerForm" class="space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Farmer name">Farmer name<input required name="name" placeholder="e.g. Ramesh Kumar" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></label><label class="block text-sm font-semibold" data-i18n="Village">Village<input required name="village" placeholder="e.g. Warangal" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></label></div>
+              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Crop">Crop<select name="crop" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-white px-3.5 py-3 text-sm font-normal"><option value="Cotton">Cotton</option><option value="Red Gram">Red Gram</option><option value="Chilli">Chilli</option><option value="Paddy">Paddy</option><option value="Chickpea">Chickpea</option><option value="Maize">Maize</option><option value="Groundnut">Groundnut</option><option value="Turmeric">Turmeric</option><option value="Green Gram">Green Gram</option><option value="Black Gram">Black Gram</option></select></label><label class="block text-sm font-semibold" data-i18n="Quantity (quintals)">Quantity (quintals)<input required name="quantity" type="number" min="0.01" step="0.01" placeholder="e.g. 12" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></label></div>
+              <section class="rounded-2xl border border-leaf-200 bg-leaf-50 p-4" aria-labelledby="aiEstimateTitle">
+                <h4 id="aiEstimateTitle" class="font-extrabold text-leaf-800">Fair Price &amp; Payout Estimate</h4>
+                <p id="aiEstimateRate" data-rendered class="mt-2 text-sm text-slate-600"></p>
+                <p id="aiEstimatePayout" data-rendered class="mt-1 text-lg font-extrabold text-leaf-800" aria-live="polite"></p>
+              </section>
+              <button class="group flex w-full items-center justify-center gap-2 rounded-xl bg-leaf-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-leaf-800" type="submit" data-i18n="Find a buyer">Find a buyer <span class="transition group-hover:translate-x-1">→</span></button>
+              <p class="text-center text-xs text-slate-400" data-i18n="No commission. You stay in control of your price.">No commission. You stay in control of your price.</p>
+            </form>
+          </div>
+          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Pickup tracker</h3><p class="mt-1 text-xs text-slate-500">Follow each order from farm to payment</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700"><span class="mr-1">●</span><span id="activeCount" data-rendered></span></span></div><div id="farmerOrders" data-rendered class="mt-5 space-y-3"></div><div class="mt-4 flex items-center gap-2 rounded-xl bg-saffron-100/70 px-3.5 py-3 text-xs leading-5 text-amber-900"><span class="text-base">💡</span><span>Truck assignment starts automatically. Payment is due within 30 minutes of confirmed pickup.</span></div></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="call-panel" role="tabpanel" aria-labelledby="call-tab" tabindex="0"><div id="kdOperatorExplanation" class="mb-5 rounded-2xl border border-leaf-200 bg-leaf-50 p-4 text-sm font-semibold leading-6 text-leaf-900" data-i18n="operatorExplanation">For farmers without smartphones: call or SMS 1800-180-1551. A KisanDirect support operator enters your crop details here and connects you directly with mills.</div>
+        <div class="mb-6"><p class="text-xs font-bold uppercase tracking-[.17em] text-leaf-600">No smartphone? No problem.</p><h2 class="mt-1 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">Call or text to book a pickup</h2><p class="mt-2 text-sm text-slate-500">Try the simple SMS flow below. A real service would accept these details over a toll-free number.</p></div>
+        <div class="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
+          <div class="rounded-3xl bg-leaf-800 p-6 text-white shadow-soft sm:p-8"><div class="mx-auto max-w-xs text-center"><div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white/10 text-3xl">📱</div><p class="mt-4 text-xs font-bold uppercase tracking-[.18em] text-leaf-200">KisanDirect SMS</p><h3 class="mt-2 font-display text-2xl font-extrabold">One message away.</h3><p class="mt-2 text-sm leading-6 text-leaf-100/80">Send your name, village, quantity and crop. Your pickup request gets shared with nearby buyers.</p><div class="mt-6 rounded-2xl bg-white/10 p-4 text-left"><p class="text-[10px] font-bold uppercase tracking-wider text-leaf-200">Example format</p><p class="mt-2 font-mono text-sm">Name, Village, Quantity Crop</p><p class="mt-1 text-xs text-leaf-100/70">Ramesh, Warangal, 12 Quintals Cotton</p></div><div class="mt-4 flex items-center justify-center gap-2 text-xs text-leaf-100"><span class="grid h-6 w-6 place-items-center rounded-full bg-white/10">☎</span> Toll-free support, every step of the way</div></div></div>
+          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">SMS simulator</h3><p class="mt-1 text-xs text-slate-500">Send a sample message to create a live order</p></div><span class="rounded-full bg-leaf-50 px-2.5 py-1 text-xs font-bold text-leaf-700">DEMO</span></div><form id="smsForm" class="mt-6 space-y-4"><label class="block text-sm font-semibold">Your phone number<div class="mt-1.5 flex overflow-hidden rounded-xl border border-stone-200"><span class="flex items-center gap-1 border-r border-stone-200 bg-stone-50 px-3 text-sm text-slate-500">🇮🇳 +91</span><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="98765 43210" class="w-full px-3.5 py-3 text-sm font-normal" /></div><span class="mt-1 block text-xs font-normal text-slate-400">Enter a 10-digit mobile number</span></label><label class="block text-sm font-semibold">SMS message<textarea id="smsText" name="message" required rows="3" placeholder="Ramesh, Warangal, 12 Quintals Cotton" class="mt-1.5 w-full resize-none rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></textarea><span class="mt-1 block text-xs font-normal text-slate-400">Format: Name, Village, Quantity Quintals Crop</span></label><button class="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-leaf-800" type="submit"><span>➤</span> Send SMS & create pickup</button></form><div id="smsFeedback" data-rendered class="mt-4 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div><div class="mt-5 border-t border-stone-100 pt-4"><p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Quick-fill an example</p><button id="quickSms" class="rounded-lg border border-stone-200 px-3 py-2 text-xs font-semibold text-leaf-700 hover:bg-leaf-50">Ramesh • Warangal • 12 Cotton</button></div></div>
+        </div>
+      </section>
+
+      <section id="buyerOverview" hidden aria-labelledby="buyerTitle">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3"><h1 id="buyerTitle" class="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">Buyer / Mill Portal</h1></div>
+        <div class="mb-6 grid gap-4 sm:grid-cols-3">
+          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Pending Crop Pickups</h2><p id="statOpen" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
+          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Total Harvest Volume (Quintals)</h2><p id="statQuantity" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p><p class="mt-1 text-sm font-semibold text-leaf-700"><span>Harvest Value</span> <span id="statValue" data-rendered></span></p></article>
+          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Active Agri-Input Deliveries</h2><p id="statDeliveries" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
+        </div>
+        <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm mb-6" aria-labelledby="buyerRateTitle">
+          <h2 id="buyerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
+          <p class="mb-3 text-sm text-slate-600">(₹ per quintal)</p>
+          <dl id="buyerRates" data-rendered class="rate-grid"></dl>
+          <p class="mt-3 text-xs text-slate-500">Simulated daily mandi rates and demand trends</p>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="buyer-panel" role="tabpanel" aria-labelledby="buyer-tab" tabindex="0">
+        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs text-slate-500">Current supply on the network</p></div><span class="text-xl">📍</span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl bg-leaf-50 p-3 text-xs leading-5 text-leaf-800">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3><p class="mt-1 text-xs text-slate-500">Confirm truck pickup, then confirm payment</p></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <label class="text-sm font-semibold"><span>Filter by crop</span><select id="cropFilter" data-rendered class="login-field mt-1"></select></label>
+          <label class="text-sm font-semibold"><span>Search by village</span><input id="villageFilter" type="search" class="login-field mt-1" placeholder="Village name"></label>
+        </div><div id="buyerOrders" data-rendered class="mt-5 space-y-3"></div></div></div>
+      </section>
+
+      <section class="tab-panel" id="store-panel" role="tabpanel" aria-labelledby="store-tab" tabindex="0">
+        <div class="store-banner store-banner-with-orders">
+          <div>
+            <h2>Agri-Input Store</h2>
+            <p>Choose a pack and confirm your village for delivery.</p>
+          </div>
+          <button id="myInputOrders" type="button" aria-controls="inputTracker"><span aria-hidden="true">📦</span> <span id="myInputOrdersCount" data-rendered>My Orders (0)</span></button>
+        </div>
+        <div id="storeFilters" class="store-filters" role="group" aria-label="Product categories">
+          <button type="button" data-category="all" aria-pressed="true">All</button>
+          <button type="button" data-category="seeds" aria-pressed="false">Seeds</button>
+          <button type="button" data-category="fertilizer" aria-pressed="false">Fertilizers (Urea / DAP)</button>
+          <button type="button" data-category="protection" aria-pressed="false">Crop Protection</button>
+        </div>
+        <div id="products" class="product-grid" data-rendered></div>
+        <p class="market-note mt-3">Savings use illustrative market prices.</p>
+        <section id="inputTracker" aria-labelledby="inputTrackerTitle">
+          <h2 id="inputTrackerTitle" class="market-heading" tabindex="-1">Input Order Tracker</h2>
+          <button type="button" class="market-action" data-autopilot data-rendered aria-pressed="true">Automatic input delivery: On</button><div id="inputOrders" class="delivery-grid" data-rendered></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="delivery-panel" role="tabpanel" aria-labelledby="delivery-tab" tabindex="0">
+        <h2 class="market-heading">Agri-Input Delivery Requests</h2>
+        <button type="button" class="market-action mb-3" data-autopilot data-rendered aria-pressed="true">Automatic input delivery: On</button>
+        <p class="mb-3 text-sm text-slate-600">Automatic input delivery simulates van dispatch and delivery.</p>
+        <div id="deliveryOrders" class="delivery-grid" data-rendered></div>
+      </section>
+      <footer class="mt-10 flex flex-col justify-between gap-2 border-t border-stone-200 py-5 text-xs text-slate-400 sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>🌱 Fair prices. Direct connections. Stronger harvests.</span></footer>
+    </main>
+    <div id="toast" data-rendered class="hidden" role="status"></div>
+  </div>
+<main id="login-overlay" class="login-overlay" aria-labelledby="login-title">
+  <section class="login-card">
+    <div class="login-brand"><span class="login-brand-icon" aria-hidden="true">🌾</span><div><strong>KisanDirect</strong><small>Farm to mill. Fair and direct.</small></div></div>
+    <div class="mb-5"><label for="gateLanguage">Select your preferred language</label><select id="gateLanguage" data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="login-field"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
+    <h1 id="login-title" class="mb-2" tabindex="-1">Welcome to your farm market</h1>
+    <div id="loginCredentials">
+      <p class="mb-4 text-sm text-slate-600">Enter your 10-digit mobile number to continue.</p>
+      <label for="kdPhoneInput">10-digit Mobile Number</label>
+      <input id="kdPhoneInput" class="login-field" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter 10-digit mobile number">
+      <button type="button" class="market-action mt-3 w-full" id="sendOtp">Send OTP</button>
+      <div id="kdOtpWrap" class="mt-4" hidden>
+        <p id="kdSmsText" data-rendered role="status" class="mb-3 rounded-xl bg-leaf-50 p-3 text-sm font-semibold text-leaf-800"></p>
+        <label for="kdOtpInput">Enter 4-digit OTP</label>
+        <input id="kdOtpInput" class="login-field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="Enter 4-digit OTP">
+        <button type="button" class="market-action mt-3 w-full" id="verifyOtp">Verify &amp; Continue</button>
+      </div>
+    </div>
+    <div id="loginRole" class="mt-4" hidden>
+      <h2 id="roleQuestion" class="role-question" data-rendered tabindex="-1"></h2>
+      <div class="role-answers" role="group" aria-labelledby="roleQuestion">
+        <button type="button" id="roleYes" data-answer="yes">Yes</button>
+        <button type="button" id="roleNo" data-answer="no">No</button>
+      </div>
+    </div>
+    <p id="loginError" data-rendered role="alert" class="mt-2 text-sm text-rose-700"></p>
+  </section>
+</main>
+
+<dialog id="inputCheckout" aria-labelledby="checkoutTitle">
+  <div class="checkout-card">
+  <section id="cartStep" class="cart-step">
+    <h2 id="checkoutTitle" class="text-xl font-extrabold" tabindex="-1">Cart Summary</h2>
+    <ul id="cartItems" data-rendered></ul>
+    <p id="cartTotal" class="text-lg font-extrabold" data-rendered></p>
+    <button type="button" id="buyCart" class="market-action">Buy Now</button>
+  </section>
+  <form id="inputForm" novalidate hidden>
+    <h2 id="checkoutStepTitle" class="text-xl font-extrabold" tabindex="-1">Checkout</h2>
+    <fieldset class="address-fields">
+      <legend class="mb-2 font-bold">Delivery Address</legend>
+      <label><span>Farmer Name</span><input name="name" required maxlength="100" pattern=".*\S.*" autocomplete="name"></label>
+      <label><span>Village / Landmark</span><input name="village" required maxlength="180" pattern=".*\S.*" autocomplete="address-line1"></label>
+      <label><span>District / State</span><input name="districtState" required maxlength="140" pattern=".*\S.*" autocomplete="address-level1"></label>
+      <label><span>Pincode</span><input name="pincode" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code"></label>
+    </fieldset>
+    <fieldset class="payment-choices">
+      <legend class="mb-2 font-bold">Payment Method</legend>
+      <label><input type="radio" name="paymentMethod" value="Pay Online" aria-controls="onlinePayment" required><span>Pay Online</span></label>
+      <div id="onlinePayment" class="online-payment" inert>
+        <div>
+          <fieldset class="payment-modes">
+            <legend>Online payment mode</legend>
+            <label><input type="radio" name="onlineMode" value="UPI" aria-controls="upiDetails"><span>UPI (GPay / PhonePe / Paytm / UPI ID)</span></label>
+            <div id="upiDetails" class="payment-details" data-mode="UPI" hidden>
+              <div id="upiApps" class="payment-pills">
+                <label><input type="radio" name="upiApp" value="Google Pay"><span>Google Pay</span></label>
+                <label><input type="radio" name="upiApp" value="PhonePe"><span>PhonePe</span></label>
+                <label><input type="radio" name="upiApp" value="Paytm"><span>Paytm</span></label>
+              </div>
+              <div class="upi-entry">
+                <input name="upiId" aria-label="UPI ID" aria-describedby="upiFeedback" placeholder="farmer@upi" maxlength="100" autocapitalize="none" spellcheck="false">
+                <button type="button" id="verifyUpi">Verify</button>
+              </div>
+              <p id="upiFeedback" data-rendered role="status"></p>
+            </div>
+            <label><input type="radio" name="onlineMode" value="Net Banking" aria-controls="bankDetails"><span>Net Banking</span></label>
+            <div id="bankDetails" class="payment-details" data-mode="Net Banking" hidden>
+              <select name="bank" aria-label="Select a bank">
+                <option value="">Select a bank</option>
+                <option value="SBI">State Bank of India</option>
+                <option value="HDFC">HDFC Bank</option>
+                <option value="ICICI">ICICI Bank</option>
+                <option value="Union Bank of India">Union Bank of India</option>
+                <option value="Andhra Pragathi Grameena Bank">Andhra Pragathi Grameena Bank</option>
+              </select>
+            </div>
+            <label><input type="radio" name="onlineMode" value="Wallets" aria-controls="walletDetails"><span>Wallets</span></label>
+            <div id="walletDetails" class="payment-details payment-pills" data-mode="Wallets" hidden>
+              <label><input type="radio" name="wallet" value="PhonePe Wallet"><span>PhonePe Wallet</span></label>
+              <label><input type="radio" name="wallet" value="Paytm Wallet"><span>Paytm Wallet</span></label>
+              <label><input type="radio" name="wallet" value="Amazon Pay"><span>Amazon Pay</span></label>
+            </div>
+            <p class="market-note">Online payment is simulated. No money is collected.</p>
+          </fieldset>
+        </div>
+      </div>
+      <label><input type="radio" name="paymentMethod" value="Pay Cash" required><span>Pay Cash (Cash on Delivery)</span></label>
+    </fieldset>
+    <p id="checkoutTotal" class="text-lg font-extrabold" data-rendered></p>
+    <button type="submit" id="confirmInputOrder" class="market-action"><span id="paymentSpinner" class="payment-spinner" aria-hidden="true" hidden></span><span id="confirmInputLabel" data-rendered aria-live="polite">Confirm Order</span></button>
+    <button type="button" id="backToCart" class="min-h-11 font-bold">Back to Cart</button>
+  </form>
+  <p id="checkoutError" class="text-red-700" data-rendered role="alert"></p>
+  <button type="button" id="cancelInput" class="mt-2 min-h-11 w-full font-bold">Close</button>
+  </div>
+</dialog>
+<script id="kd-i18n">
+(() => {
+  const dictionary = {
+    "fair price & payout estimate": ["Fair Price & Payout Estimate","సరసమైన ధర, చెల్లింపు అంచనా","उचित मूल्य और भुगतान का अनुमान","ನ್ಯಾಯಯುತ ಬೆಲೆ ಮತ್ತು ಪಾವತಿ ಅಂದಾಜು","நியாய விலை மற்றும் பணத் தொகை மதிப்பீடு","वाजवी भाव आणि देय रकमेचा अंदाज"],
+    "today's mandi rate: {rate} per quintal": ["Today's mandi rate: {rate} per quintal","నేటి మండీ ధర: క్వింటాల్‌కు {rate}","आज की मंडी दर: {rate} प्रति क्विंटल","ಇಂದಿನ ಮಂಡಿ ದರ: ಕ್ವಿಂಟಲ್‌ಗೆ {rate}","இன்றைய மண்டி விலை: குவிண்டாலுக்கு {rate}","आजचा मंडी दर: प्रति क्विंटल {rate}"],
+    "estimated payout: {payout}": ["Estimated payout: {payout}","అంచనా చెల్లింపు: {payout}","अनुमानित भुगतान: {payout}","ಅಂದಾಜು ಪಾವತಿ: {payout}","மதிப்பிடப்பட்ட தொகை: {payout}","अंदाजित देय रक्कम: {payout}"],
+    "enter quintals to estimate your payout.": ["Enter quintals to estimate your payout.","చెల్లింపు అంచనా కోసం క్వింటాళ్లను నమోదు చేయండి.","भुगतान का अनुमान पाने के लिए क्विंटल भरें।","ಪಾವತಿ ಅಂದಾಜಿಗಾಗಿ ಕ್ವಿಂಟಲ್ ಪ್ರಮಾಣ ನಮೂದಿಸಿ.","தொகையை மதிப்பிட குவிண்டால் அளவை உள்ளிடுங்கள்.","देय रकमेच्या अंदाजासाठी क्विंटल भरा."],
+    "simulated daily mandi rates and demand trends": ["Simulated daily mandi rates and demand trends","నమూనా రోజువారీ మండీ ధరలు, డిమాండ్ ధోరణులు","सिम्युलेटेड दैनिक मंडी दरें और मांग के रुझान","ಅನುಕರಿಸಿದ ದೈನಂದಿನ ಮಂಡಿ ದರಗಳು ಮತ್ತು ಬೇಡಿಕೆ ಪ್ರವೃತ್ತಿಗಳು","உருவகப்படுத்தப்பட்ட தினசரி மண்டி விலைகளும் தேவைப் போக்குகளும்","अनुकरण केलेले दैनिक मंडी दर आणि मागणीचे कल"],
+    "high demand": ["High demand","అధిక డిమాండ్","अधिक मांग","ಹೆಚ್ಚಿನ ಬೇಡಿಕೆ","அதிக தேவை","जास्त मागणी"],
+    "steady demand": ["Steady demand","స్థిరమైన డిమాండ్","स्थिर मांग","ಸ್ಥಿರ ಬೇಡಿಕೆ","நிலையான தேவை","स्थिर मागणी"],
+    "lower demand": ["Lower demand","తక్కువ డిమాండ్","कम मांग","ಕಡಿಮೆ ಬೇಡಿಕೆ","குறைந்த தேவை","कमी मागणी"],
+    "vehicle assigned: {vehicle} • {distance} km away": ["Vehicle assigned: {vehicle} • {distance} km away","కేటాయింపు: {vehicle} • {distance} కి.మీ. దూరంలో","आवंटित वाहन: {vehicle} • {distance} किमी दूर","ನಿಯೋಜನೆ: {vehicle} • {distance} ಕಿ.ಮೀ. ದೂರ","ஒதுக்கிய வாகனம்: {vehicle} • {distance} கி.மீ. தொலைவில்","नेमलेले वाहन: {vehicle} • {distance} किमी दूर"],
+    "driver: {driver}": ["Driver: {driver}","డ్రైవర్: {driver}","चालक: {driver}","ಚಾಲಕ: {driver}","ஓட்டுநர்: {driver}","चालक: {driver}"],
+    "delivery recorded automatically": ["Delivery recorded automatically","సరఫరా స్వయంచాలకంగా నమోదైంది","डिलीवरी अपने आप दर्ज हुई","ವಿತರಣೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಿಸಲಾಗಿದೆ","விநியோகம் தானாகப் பதிவு செய்யப்பட்டது","वितरणाची नोंद आपोआप झाली"],
+    "proceed with buyer / mill account?": ["Proceed with Buyer / Mill Account?","కొనుగోలుదారు / మిల్లు ఖాతాతో కొనసాగాలా?","खरीदार / मिल खाते से आगे बढ़ें?","ಖರೀದಿದಾರ / ಗಿರಣಿ ಖಾತೆಯೊಂದಿಗೆ ಮುಂದುವರಿಯಬೇಕೇ?","வாங்குபவர் / ஆலை கணக்குடன் தொடரவா?","खरेदीदार / गिरणी खात्यासह पुढे जायचे का?"],
+    "buyer / mill portal": ["Buyer / Mill Portal","కొనుగోలుదారు / మిల్లు పోర్టల్","खरीदार / मिल पोर्टल","ಖರೀದಿದಾರ / ಗಿರಣಿ ಪೋರ್ಟಲ್","வாங்குபவர் / ஆலை தளம்","खरेदीदार / गिरणी पोर्टल"],
+    "pending crop pickups": ["Pending Crop Pickups","సేకరణకు వేచి ఉన్న పంటలు","फसल उठान लंबित","ಬಾಕಿಯಿರುವ ಬೆಳೆ ಸಾಗಣೆಗಳು","நிலுவையில் உள்ள பயிர் சேகரிப்புகள்","प्रलंबित पीक उचल"],
+    "total harvest volume (quintals)": ["Total Harvest Volume (Quintals)","మొత్తం పంట పరిమాణం (క్వింటాళ్లు)","फसल की कुल मात्रा (क्विंटल)","ಒಟ್ಟು ಬೆಳೆ ಪ್ರಮಾಣ (ಕ್ವಿಂಟಲ್‌ಗಳಲ್ಲಿ)","மொத்த விளைச்சல் அளவு (குவிண்டால்)","एकूण पीक प्रमाण (क्विंटल)"],
+    "harvest value": ["Harvest Value","పంట విలువ","फसल का मूल्य","ಬೆಳೆಯ ಮೌಲ್ಯ","விளைச்சல் மதிப்பு","पिकाचे मूल्य"],
+    "active agri-input deliveries": ["Active Agri-Input Deliveries","కొనసాగుతున్న వ్యవసాయ సామగ్రి సరఫరాలు","सक्रिय कृषि सामग्री डिलीवरी","ಸಕ್ರಿಯ ಕೃಷಿ ಪರಿಕರ ವಿತರಣೆಗಳು","நடப்பிலுள்ள வேளாண் இடுபொருள் விநியோகங்கள்","सक्रिय कृषी निविष्ठा वितरणे"],
+    "today's mill procurement rates": ["Today's Mill Procurement Rates","నేటి మిల్లు కొనుగోలు ధరలు","मिल की आज की खरीद दरें","ಇಂದಿನ ಗಿರಣಿ ಖರೀದಿ ದರಗಳು","இன்றைய ஆலைக் கொள்முதல் விலைகள்","गिरणीचे आजचे खरेदी दर"],
+    "not set": ["Not set","నిర్ణయించలేదు","तय नहीं","ನಿಗದಿಯಾಗಿಲ್ಲ","நிர்ணயிக்கப்படவில்லை","ठरवलेले नाही"],
+    "save rates": ["Save rates","ధరలను సేవ్ చేయండి","दरें सहेजें","ದರಗಳನ್ನು ಉಳಿಸಿ","விலைகளைச் சேமி","दर जतन करा"],
+    "mill rates saved.": ["Mill rates saved.","మిల్లు ధరలు సేవ్ అయ్యాయి.","मिल की दरें सहेजी गईं।","ಗಿರಣಿ ದರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.","ஆலை விலைகள் சேமிக்கப்பட்டன.","गिरणीचे दर जतन झाले."],
+    "could not save rates. please try again.": ["Could not save rates. Please try again.","ధరలు సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.","दरें सहेजी नहीं जा सकीं। फिर कोशिश करें।","ದರಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","விலைகளைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.","दर जतन करता आले नाहीत. पुन्हा प्रयत्न करा."],
+    "the date changed. enter today’s rates.": ["The date changed. Enter today’s rates.","తేదీ మారింది. నేటి ధరలను నమోదు చేయండి.","तारीख बदल गई है। आज की दरें दर्ज करें।","ದಿನಾಂಕ ಬದಲಾಗಿದೆ. ಇಂದಿನ ದರಗಳನ್ನು ನಮೂದಿಸಿ.","தேதி மாறிவிட்டது. இன்றைய விலைகளை உள்ளிடுங்கள்.","तारीख बदलली आहे. आजचे दर भरा."],
+    "filter by crop": ["Filter by crop","పంటను బట్టి వడపోయండి","फसल के अनुसार छाँटें","ಬೆಳೆಯ ಪ್ರಕಾರ ಶೋಧಿಸಿ","பயிரின்படி வடிகட்டு","पिकानुसार गाळा"],
+    "all crops": ["All crops","అన్ని పంటలు","सभी फसलें","ಎಲ್ಲ ಬೆಳೆಗಳು","அனைத்துப் பயிர்கள்","सर्व पिके"],
+    "search by village": ["Search by village","గ్రామం పేరుతో వెతకండి","गाँव के नाम से खोजें","ಗ್ರಾಮದ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ","கிராமப் பெயரால் தேடு","गावाच्या नावाने शोधा"],
+    "village name": ["Village name","గ్రామం పేరు","गाँव का नाम","ಗ್ರಾಮದ ಹೆಸರು","கிராமப் பெயர்","गावाचे नाव"],
+    "order status": ["Order status","ఆర్డర్ స్థితి","ऑर्डर की स्थिति","ಆರ್ಡರ್ ಸ್ಥಿತಿ","ஆர்டர் நிலை","ऑर्डरची स्थिती"],
+    "kisandirect home": ["KisanDirect home","KisanDirect ముఖపుట","KisanDirect मुखपृष्ठ","KisanDirect ಮುಖಪುಟ","KisanDirect முகப்பு","KisanDirect मुख्यपृष्ठ"],
+    "kisandirect tools": ["KisanDirect tools","KisanDirect సాధనాలు","KisanDirect उपकरण","KisanDirect ಪರಿಕರಗಳು","KisanDirect கருவிகள்","KisanDirect साधने"],
+    "show navigation": ["Show navigation","మెనూ చూపండి","मेनू दिखाएँ","ಮೆನು ತೋರಿಸಿ","பட்டியலைக் காட்டு","मेनू दाखवा"],
+    "india • live demo": ["India • Live demo","భారతదేశం • ప్రత్యక్ష డెమో","भारत • लाइव डेमो","ಭಾರತ • ಲೈವ್ ಡೆಮೋ","இந்தியா • நேரலை மாதிரி","भारत • थेट डेमो"],
+    "toll-free helpline number for farmers: 1800-180-1551": ["Toll-Free Helpline Number for Farmers: 1800-180-1551","రైతుల కోసం టోల్-ఫ్రీ హెల్ప్‌లైన్ నంబర్: 1800-180-1551","किसानों के लिए टोल-फ्री हेल्पलाइन नंबर: 1800-180-1551","ರೈತರಿಗಾಗಿ ಟೋಲ್-ಫ್ರೀ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ: 1800-180-1551","விவசாயிகளுக்கான கட்டணமில்லா உதவி எண்: 1800-180-1551","शेतकऱ्यांसाठी टोल-फ्री हेल्पलाइन क्रमांक: 1800-180-1551"],
+    "switch number / logout": ["Switch Number / Logout","నంబర్ మార్చండి / లాగ్ అవుట్","नंबर बदलें / लॉग आउट","ಸಂಖ್ಯೆ ಬದಲಿಸಿ / ಲಾಗ್ ಔಟ್","எண்ணை மாற்று / வெளியேறு","क्रमांक बदला / लॉग आउट"],
+    "log in": ["Log in","లాగిన్ చేయండి","लॉग इन करें","ಲಾಗಿನ್ ಮಾಡಿ","உள்நுழைக","लॉग इन करा"],
+    "menu": ["Menu","మెనూ","मेनू","ಮೆನು","பட்டி","मेनू"],
+    "close": ["Close","మూసివేయండి","बंद करें","ಮುಚ್ಚಿ","மூடு","बंद करा"],
+    "language": ["Language","భాష","भाषा","ಭಾಷೆ","மொழி","भाषा"],
+    "kisandirect login": ["KisanDirect Login","KisanDirect లాగిన్","KisanDirect लॉगिन","KisanDirect ಲಾಗಿನ್","KisanDirect உள்நுழைவு","KisanDirect लॉगिन"],
+    "are you a farmer?": ["Are you a farmer?","మీరు రైతునా?","क्या आप किसान हैं?","ನೀವು ರೈತರೇ?","நீங்கள் விவசாயியா?","तुम्ही शेतकरी आहात का?"],
+    "proceed with buyer / partner account?": ["Proceed with Buyer / Partner Account?","కొనుగోలుదారు / భాగస్వామి ఖాతాతో కొనసాగాలా?","खरीदार / साझेदार खाते से आगे बढ़ें?","ಖರೀದಿದಾರ / ಪಾಲುದಾರ ಖಾತೆಯೊಂದಿಗೆ ಮುಂದುವರಿಯಬೇಕೇ?","வாங்குபவர் / கூட்டாளர் கணக்குடன் தொடரவா?","खरेदीदार / भागीदार खात्यासह पुढे जायचे का?"],
+    "yes": ["Yes","అవును","हाँ","ಹೌದು","ஆம்","होय"],
+    "no": ["No","కాదు","नहीं","ಇಲ್ಲ","இல்லை","नाही"],
+    "👨‍🌾 farmer: +91 {phone}": ["👨‍🌾 Farmer: +91 {phone}","👨‍🌾 రైతు: +91 {phone}","👨‍🌾 किसान: +91 {phone}","👨‍🌾 ರೈತ: +91 {phone}","👨‍🌾 விவசாயி: +91 {phone}","👨‍🌾 शेतकरी: +91 {phone}"],
+    "🏭 buyer: +91 {phone}": ["🏭 Buyer: +91 {phone}","🏭 కొనుగోలుదారు: +91 {phone}","🏭 खरीदार: +91 {phone}","🏭 ಖರೀದಿದಾರ: +91 {phone}","🏭 வாங்குபவர்: +91 {phone}","🏭 खरेदीदार: +91 {phone}"],
+    "could not save your session. please try again.": ["Could not save your session. Please try again.","మీ సెషన్‌ను సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.","आपका सत्र सहेजा नहीं जा सका। फिर कोशिश करें।","ನಿಮ್ಮ ಸೆಷನ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","உங்கள் அமர்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.","तुमचे सत्र जतन करता आले नाही. पुन्हा प्रयत्न करा."],
+    "enter your 10-digit mobile number to continue.": ["Enter your 10-digit mobile number to continue.","కొనసాగడానికి మీ 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.","जारी रखने के लिए अपना 10 अंकों का मोबाइल नंबर दर्ज करें।","ಮುಂದುವರಿಯಲು ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.","தொடர உங்கள் 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்.","पुढे जाण्यासाठी तुमचा 10 अंकी मोबाइल क्रमांक भरा."],
+    "mobile number": ["Mobile Number","మొబైల్ నంబర్","मोबाइल नंबर","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","கைபேசி எண்","मोबाइल क्रमांक"],
+    "simulated sms: your kisandirect otp is {code}": ["Simulated SMS: Your KisanDirect OTP is {code}","నమూనా SMS: మీ KisanDirect OTP {code}","नमूना SMS: आपका KisanDirect OTP {code} है","ಮಾದರಿ SMS: ನಿಮ್ಮ KisanDirect OTP {code}","மாதிரி SMS: உங்கள் KisanDirect OTP {code}","नमुना SMS: तुमचा KisanDirect OTP {code} आहे"],
+    "please enter a valid 10-digit mobile number": ["Please enter a valid 10-digit mobile number","సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి","मान्य 10 अंकों का मोबाइल नंबर दर्ज करें","ಮಾನ್ಯ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ","சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்","वैध 10 अंकी मोबाइल क्रमांक भरा"],
+    "send an otp to this mobile number first.": ["Send an OTP to this mobile number first.","ముందుగా ఈ నంబర్‌కు OTP పంపండి.","पहले इस नंबर पर OTP भेजें।","ಮೊದಲು ಈ ಸಂಖ್ಯೆಗೆ OTP ಕಳುಹಿಸಿ.","முதலில் இந்த எண்ணுக்கு OTP அனுப்புங்கள்.","आधी या क्रमांकावर OTP पाठवा."],
+    "enter the otp shown in the sms banner.": ["Enter the OTP shown in the SMS banner.","SMSలో చూపిన OTPని నమోదు చేయండి.","SMS में दिखाया गया OTP दर्ज करें।","SMS ನಲ್ಲಿ ತೋರಿಸಿದ OTP ನಮೂದಿಸಿ.","SMS இல் காட்டிய OTP ஐ உள்ளிடுங்கள்.","SMS मध्ये दाखवलेला OTP भरा."],
+    "no orders yet. list your first crop to get started.": ["No orders yet. List your first crop to get started.","ఇంకా ఆర్డర్లు లేవు. మీ మొదటి పంటను నమోదు చేయండి.","अभी कोई ऑर्डर नहीं है। अपनी पहली फसल दर्ज करें।","ಇನ್ನೂ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ನಿಮ್ಮ ಮೊದಲ ಬೆಳೆಯನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.","இதுவரை ஆர்டர்கள் இல்லை. உங்கள் முதல் பயிரைப் பட்டியலிடுங்கள்.","अजून ऑर्डर नाहीत. तुमचे पहिले पीक नोंदवा."],
+    "log in to view your orders and list a crop.": ["Log in to view your orders and list a crop.","ఆర్డర్లను చూడటానికి, పంటను నమోదు చేయడానికి లాగిన్ చేయండి.","ऑर्डर देखने और फसल दर्ज करने के लिए लॉग इन करें।","ಆರ್ಡರ್‌ಗಳನ್ನು ನೋಡಲು ಮತ್ತು ಬೆಳೆ ಪಟ್ಟಿ ಮಾಡಲು ಲಾಗಿನ್ ಮಾಡಿ.","ஆர்டர்களைப் பார்க்கவும் பயிரைப் பட்டியலிடவும் உள்நுழையுங்கள்.","ऑर्डर पाहण्यासाठी आणि पीक नोंदवण्यासाठी लॉग इन करा."],
+    "{count} active": ["{count} active","{count} సక్రియం","{count} सक्रिय","{count} ಸಕ್ರಿಯ","{count} செயலில்","{count} सक्रिय"],
+    "just now": ["Just now","ఇప్పుడే","अभी","ಈಗಷ್ಟೇ","இப்போது","आत्ताच"],
+    "today": ["Today","ఈరోజు","आज","ಇಂದು","இன்று","आज"],
+    "yesterday": ["Yesterday","నిన్న","कल","ನಿನ್ನೆ","நேற்று","काल"],
+    "{quantity} qtl": ["{quantity} qtl","{quantity} క్వింటాళ్లు","{quantity} क्विंटल","{quantity} ಕ್ವಿಂಟಲ್","{quantity} குவிண்டால்","{quantity} क्विंटल"],
+    "{quantity} qtl {crop}": ["{quantity} qtl {crop}","{crop} · {quantity} క్వింటాళ్లు","{crop} · {quantity} क्विंटल","{crop} · {quantity} ಕ್ವಿಂಟಲ್","{crop} · {quantity} குவிண்டால்","{crop} · {quantity} क्विंटल"],
+    "asking {price}/{unit}": ["Asking {price}/{unit}","అడిగే ధర {price}/{unit}","माँगी गई कीमत {price}/{unit}","ಕೇಳಿದ ಬೆಲೆ {price}/{unit}","கேட்கும் விலை {price}/{unit}","मागितलेली किंमत {price}/{unit}"],
+    "total {price}": ["Total {price}","మొత్తం {price}","कुल {price}","ಒಟ್ಟು {price}","மொத்தம் {price}","एकूण {price}"],
+    "✓ settled": ["✓ Settled","✓ చెల్లింపు పూర్తయింది","✓ भुगतान पूरा","✓ ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿದೆ","✓ பணம் செலுத்தப்பட்டது","✓ देयक पूर्ण"],
+    "sample order": ["Sample order","నమూనా ఆర్డర్","नमूना ऑर्डर","ಮಾದರಿ ಆರ್ಡರ್","மாதிரி ஆர்டர்","नमुना ऑर्डर"],
+    "sms order": ["SMS order","SMS ఆర్డర్","SMS ऑर्डर","SMS ಆರ್ಡರ್","SMS ஆர்டர்","SMS ऑर्डर"],
+    "truck: {vehicle} · driver: {driver}": ["Truck: {vehicle} · Driver: {driver}","ట్రక్కు: {vehicle} · డ్రైవర్: {driver}","ट्रक: {vehicle} · चालक: {driver}","ಟ್ರಕ್: {vehicle} · ಚಾಲಕ: {driver}","லாரி: {vehicle} · ஓட்டுநர்: {driver}","ट्रक: {vehicle} · चालक: {driver}"],
+    "{id} listed. buyers can now see your harvest.": ["{id} listed. Buyers can now see your harvest.","{id} నమోదైంది. కొనుగోలుదారులు మీ పంటను చూడగలరు.","{id} दर्ज हुआ। खरीदार आपकी फसल देख सकते हैं।","{id} ಪಟ್ಟಿಗೆ ಸೇರಿದೆ. ಖರೀದಿದಾರರು ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ನೋಡಬಹುದು.","{id} பட்டியலிடப்பட்டது. வாங்குபவர்கள் உங்கள் பயிரைப் பார்க்கலாம்.","{id} नोंदवले. खरेदीदार तुमचे पीक पाहू शकतात."],
+    "no orders in this view.": ["No orders in this view.","ఇక్కడ ఆర్డర్లు లేవు.","यहाँ कोई ऑर्डर नहीं है।","ಇಲ್ಲಿ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.","இங்கு ஆர்டர்கள் இல்லை.","इथे ऑर्डर नाहीत."],
+    "no open produce right now. new listings will appear here.": ["No open produce right now. New listings will appear here.","ప్రస్తుతం పంటలు అందుబాటులో లేవు. కొత్త నమోదులు ఇక్కడ కనిపిస్తాయి.","अभी कोई उपज उपलब्ध नहीं है। नई लिस्टिंग यहाँ दिखेंगी।","ಸದ್ಯ ಯಾವುದೇ ಬೆಳೆ ಲಭ್ಯವಿಲ್ಲ. ಹೊಸ ಪಟ್ಟಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.","தற்போது விளைபொருள் இல்லை. புதிய பட்டியல்கள் இங்கே தோன்றும்.","सध्या पीक उपलब्ध नाही. नवीन नोंदी इथे दिसतील."],
+    "across listed villages": ["Across listed villages","నమోదైన గ్రామాల్లో","सूचीबद्ध गाँवों में","ಪಟ್ಟಿಯಲ್ಲಿರುವ ಗ್ರಾಮಗಳಲ್ಲಿ","பட்டியலிடப்பட்ட கிராமங்களில்","नोंदवलेल्या गावांमध्ये"],
+    "open": ["Open","అందుబాటులో","उपलब्ध","ಲಭ್ಯ","கிடைக்கும்","उपलब्ध"],
+    "work with farmers directly and agree on a fair price for every lot.": ["Work with farmers directly and agree on a fair price for every lot.","రైతులతో నేరుగా మాట్లాడి ప్రతి పంట మొత్తానికి న్యాయమైన ధర నిర్ణయించండి.","किसानों से सीधे बात करें और हर खेप के लिए उचित कीमत तय करें।","ರೈತರೊಂದಿಗೆ ನೇರವಾಗಿ ಮಾತನಾಡಿ ಪ್ರತಿ ಸರಕಿಗೂ ನ್ಯಾಯಯುತ ಬೆಲೆ ನಿಗದಿಪಡಿಸಿ.","விவசாயிகளுடன் நேரடியாகப் பேசி ஒவ்வொரு தொகுதிக்கும் நியாயமான விலையை முடிவு செய்யுங்கள்.","शेतकऱ्यांशी थेट बोला आणि प्रत्येक खेपेसाठी योग्य किंमत ठरवा."],
+    "© 2025 kisandirect demo • made for the people who grow our food.": ["© 2025 KisanDirect demo • Made for the people who grow our food.","© 2025 KisanDirect డెమో • మన ఆహారాన్ని పండించే వారి కోసం.","© 2025 KisanDirect डेमो • हमारा अन्न उगाने वालों के लिए।","© 2025 KisanDirect ಮಾದರಿ • ನಮ್ಮ ಆಹಾರ ಬೆಳೆಯುವವರಿಗಾಗಿ.","© 2025 KisanDirect மாதிரி • நமது உணவை விளைவிப்பவர்களுக்காக.","© 2025 KisanDirect डेमो • आपले अन्न पिकवणाऱ्यांसाठी."],
+    "🌱 fair prices. direct connections. stronger harvests.": ["🌱 Fair prices. Direct connections. Stronger harvests.","🌱 న్యాయమైన ధరలు. నేరుగా సంబంధాలు. మెరుగైన పంటలు.","🌱 उचित कीमतें। सीधे संपर्क। बेहतर फसलें।","🌱 ನ್ಯಾಯಯುತ ಬೆಲೆ. ನೇರ ಸಂಪರ್ಕ. ಉತ್ತಮ ಬೆಳೆ.","🌱 நியாயமான விலை. நேரடித் தொடர்பு. சிறந்த விளைச்சல்.","🌱 योग्य दर. थेट संपर्क. उत्तम पीक."],
+    "your harvest deserves": ["Your harvest deserves","మీ పంటకు అర్హమైనది","आपकी फसल की हकदार है","ನಿಮ್ಮ ಬೆಳೆಗೆ ಅರ್ಹವಾದುದು","உங்கள் விளைச்சலுக்குத் தகுதியானது","तुमच्या पिकाचा हक्क"],
+    "a direct route to market.": ["a direct route to market.","మార్కెట్‌కు నేరుగా చేరే మార్గం.","बाज़ार तक सीधा रास्ता।","ಮಾರುಕಟ್ಟೆಗೆ ನೇರ ದಾರಿ.","சந்தைக்கு நேரடி வழி.","बाजारपेठेपर्यंत थेट मार्ग."],
+    "connect with trusted mills, arrange a pickup, and keep every rupee and every update in view.": ["Connect with trusted mills, arrange a pickup, and keep every rupee and every update in view.","నమ్మకమైన మిల్లులతో కలవండి, పికప్ ఏర్పాటు చేసుకోండి, ప్రతి రూపాయి మరియు సమాచారాన్ని తెలుసుకోండి.","भरोसेमंद मिलों से जुड़ें, पिकअप तय करें और हर रुपये व अपडेट पर नज़र रखें।","ನಂಬಿಕಸ್ಥ ಗಿರಣಿಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ, ಪಿಕಪ್ ಏರ್ಪಡಿಸಿ ಮತ್ತು ಪ್ರತಿ ರೂಪಾಯಿ ಹಾಗೂ ಮಾಹಿತಿಯನ್ನು ಗಮನದಲ್ಲಿಡಿ.","நம்பகமான ஆலைகளுடன் இணைந்து, சரக்கு எடுப்பை ஏற்பாடு செய்து, ஒவ்வொரு ரூபாயையும் புதுப்பிப்பையும் அறியுங்கள்.","विश्वासू गिरण्यांशी जोडा, पिकअप ठरवा आणि प्रत्येक रुपया व अपडेट जाणून घ्या."],
+    "farmer name": ["Farmer name","రైతు పేరు","किसान का नाम","ರೈತರ ಹೆಸರು","விவசாயி பெயர்","शेतकऱ्याचे नाव"],
+    "village": ["Village","గ్రామం","गाँव","ಗ್ರಾಮ","கிராமம்","गाव"],
+    "crop": ["Crop","పంట","फसल","ಬೆಳೆ","பயிர்","पीक"],
+    "quantity (quintals)": ["Quantity (quintals)","పరిమాణం (క్వింటాళ్లు)","मात्रा (क्विंटल)","ಪ್ರಮಾಣ (ಕ್ವಿಂಟಲ್)","அளவு (குவிண்டால்)","प्रमाण (क्विंटल)"],
+    "expected price": ["Expected price","ఆశించిన ధర","अपेक्षित कीमत","ನಿರೀಕ್ಷಿತ ಬೆಲೆ","எதிர்பார்க்கும் விலை","अपेक्षित किंमत"],
+    "find a buyer": ["Find a buyer","కొనుగోలుదారుని కనుగొనండి","खरीदार खोजें","ಖರೀದಿದಾರರನ್ನು ಹುಡುಕಿ","வாங்குபவரைக் கண்டறியுங்கள்","खरेदीदार शोधा"],
+    "no commission. you stay in control of your price.": ["No commission. You stay in control of your price.","కమీషన్ లేదు. ధరపై మీ నియంత్రణ మీకే.","कोई कमीशन नहीं। कीमत पर आपका नियंत्रण।","ಕಮಿಷನ್ ಇಲ್ಲ. ಬೆಲೆ ನಿಮ್ಮ ನಿಯಂತ್ರಣದಲ್ಲಿ.","கமிஷன் இல்லை. விலை உங்கள் கட்டுப்பாட்டில்.","कमिशन नाही. किंमत तुमच्या नियंत्रणात."],
+    "toll-free call/sms simulator": ["Toll-Free Call/SMS Simulator","టోల్-ఫ్రీ కాల్/SMS సిమ్యులేటర్","टोल-फ्री कॉल/SMS सिम्युलेटर","ಟೋಲ್-ಫ್ರೀ ಕರೆ/SMS ಸಿಮ್ಯುಲೇಟರ್","கட்டணமில்லா அழைப்பு/SMS மாதிரி","टोल-फ्री कॉल/SMS सिम्युलेटर"],
+    "buyer / mill dashboard": ["Buyer / Mill Dashboard","కొనుగోలుదారు / మిల్లు డ్యాష్‌బోర్డ్","खरीदार / मिल डैशबोर्ड","ಖರೀದಿದಾರ / ಗಿರಣಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","வாங்குபவர் / ஆலைப் பலகை","खरेदीदार / गिरणी डॅशबोर्ड"],
+    "enter your name": ["Enter your name","మీ పేరు నమోదు చేయండి","अपना नाम दर्ज करें","ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ","உங்கள் பெயரை உள்ளிடுங்கள்","तुमचे नाव भरा"],
+    "enter your village": ["Enter your village","మీ గ్రామాన్ని నమోదు చేయండి","अपना गाँव दर्ज करें","ನಿಮ್ಮ ಗ್ರಾಮವನ್ನು ನಮೂದಿಸಿ","உங்கள் கிராமத்தை உள்ளிடுங்கள்","तुमचे गाव भरा"],
+    "enter quantity": ["Enter quantity","పరిమాణం నమోదు చేయండి","मात्रा दर्ज करें","ಪ್ರಮಾಣ ನಮೂದಿಸಿ","அளவை உள்ளிடுங்கள்","प्रमाण भरा"],
+    "toll-free helpline number for farmers: 1800-180-1551": ["Toll-Free Helpline Number for Farmers: 1800-180-1551","రైతుల టోల్-ఫ్రీ హెల్ప్‌లైన్ నంబర్: 1800-180-1551","किसानों के लिए टोल-फ्री हेल्पलाइन नंबर: 1800-180-1551","ರೈತರ ಟೋಲ್-ಫ್ರೀ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ: 1800-180-1551","விவசாயிகளுக்கான கட்டணமில்லா உதவி எண்: 1800-180-1551","शेतकऱ्यांसाठी टोल-फ्री हेल्पलाइन क्रमांक: 1800-180-1551"],
+    "add to cart": ["Add to Cart","కార్ట్‌కు జోడించండి","कार्ट में जोड़ें","ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ","கூடையில் சேர்க்கவும்","कार्टमध्ये जोडा"],
+    "cart ({count})": ["Cart ({count})","కార్ట్ ({count})","कार्ट ({count})","ಕಾರ್ಟ್ ({count})","கூடை ({count})","कार्ट ({count})"],
+    "my orders ({count})": ["My Orders ({count})","నా ఆర్డర్లు ({count})","मेरे ऑर्डर ({count})","ನನ್ನ ಆರ್ಡರ್‌ಗಳು ({count})","என் ஆர்டர்கள் ({count})","माझ्या ऑर्डर ({count})"],
+    "cart summary": ["Cart Summary","కార్ట్ వివరాలు","कार्ट का सारांश","ಕಾರ್ಟ್ ಸಾರಾಂಶ","கூடை விவரம்","कार्टचा सारांश"],
+    "grand total {price}": ["Grand Total {price}","మొత్తం చెల్లింపు {price}","कुल देय राशि {price}","ಒಟ್ಟು ಮೊತ್ತ {price}","மொத்தத் தொகை {price}","एकूण रक्कम {price}"],
+    "buy now": ["Buy Now","ఇప్పుడే కొనండి","अभी खरीदें","ಈಗ ಖರೀದಿಸಿ","இப்போதே வாங்கவும்","आता खरेदी करा"],
+    "checkout": ["Checkout","కొనుగోలు పూర్తి చేయండి","खरीद पूरी करें","ಖರೀದಿ ಪೂರ್ಣಗೊಳಿಸಿ","வாங்குதலை முடிக்கவும்","खरेदी पूर्ण करा"],
+    "delivery address": ["Delivery Address","సరఫరా చిరునామా","डिलीवरी का पता","ವಿತರಣಾ ವಿಳಾಸ","விநியோக முகவரி","वितरणाचा पत्ता"],
+    "village / landmark": ["Village / Landmark","గ్రామం / గుర్తింపు స్థలం","गाँव / पहचान स्थल","ಗ್ರಾಮ / ಗುರುತಿನ ಸ್ಥಳ","கிராமம் / அடையாள இடம்","गाव / ओळखीची खूण"],
+    "district / state": ["District / State","జిల్లా / రాష్ట్రం","ज़िला / राज्य","ಜಿಲ್ಲೆ / ರಾಜ್ಯ","மாவட்டம் / மாநிலம்","जिल्हा / राज्य"],
+    "pincode": ["Pincode","పిన్ కోడ్","पिन कोड","ಪಿನ್ ಕೋಡ್","அஞ்சல் குறியீடு","पिन कोड"],
+    "payment method": ["Payment Method","చెల్లింపు విధానం","भुगतान का तरीका","ಪಾವತಿ ವಿಧಾನ","பணம் செலுத்தும் முறை","पेमेंट पद्धत"],
+    "pay online": ["Pay Online","ఆన్‌లైన్ చెల్లింపు","ऑनलाइन भुगतान","ಆನ್‌ಲೈನ್ ಪಾವತಿ","இணையவழிப் பணம்","ऑनलाइन पेमेंट"],
+    "pay cash": ["Pay Cash","నగదు చెల్లింపు","नकद भुगतान","ನಗದು ಪಾವತಿ","ரொக்கப் பணம்","रोख पेमेंट"],
+    "online payment mode": ["Online payment mode","ఆన్‌లైన్ చెల్లింపు విధానం","ऑनलाइन भुगतान का तरीका","ಆನ್‌ಲೈನ್ ಪಾವತಿ ವಿಧಾನ","இணையவழிப் பணம் செலுத்தும் முறை","ऑनलाइन पेमेंट पद्धत"],
+    "upi (gpay / phonepe / paytm / upi id)": ["UPI (GPay / PhonePe / Paytm / UPI ID)","యూపీఐ (GPay / PhonePe / Paytm / యూపీఐ ఐడీ)","यूपीआई (GPay / PhonePe / Paytm / यूपीआई आईडी)","ಯುಪಿಐ (GPay / PhonePe / Paytm / ಯುಪಿಐ ಐಡಿ)","யுபிஐ (GPay / PhonePe / Paytm / யுபிஐ ஐடி)","यूपीआय (GPay / PhonePe / Paytm / यूपीआय आयडी)"],
+    "upi id": ["UPI ID","యూపీఐ ఐడీ","यूपीआई आईडी","ಯುಪಿಐ ಐಡಿ","யுபிஐ ஐடி","यूपीआय आयडी"],
+    "net banking": ["Net Banking","నెట్ బ్యాంకింగ్","नेट बैंकिंग","ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್","இணைய வங்கிச் சேவை","नेट बँकिंग"],
+    "wallets": ["Wallets","వాలెట్లు","वॉलेट","ವ್ಯಾಲೆಟ್‌ಗಳು","மின்னணு பணப்பைகள்","वॉलेट्स"],
+    "phonepe wallet": ["PhonePe Wallet","PhonePe వాలెట్","PhonePe वॉलेट","PhonePe ವ್ಯಾಲೆಟ್","PhonePe பணப்பை","PhonePe वॉलेट"],
+    "paytm wallet": ["Paytm Wallet","Paytm వాలెట్","Paytm वॉलेट","Paytm ವ್ಯಾಲೆಟ್","Paytm பணப்பை","Paytm वॉलेट"],
+    "select a bank": ["Select a bank","బ్యాంకును ఎంచుకోండి","बैंक चुनें","ಬ್ಯಾಂಕ್ ಆಯ್ಕೆಮಾಡಿ","வங்கியைத் தேர்ந்தெடுக்கவும்","बँक निवडा"],
+    "verify": ["Verify","పరిశీలించండి","जाँचें","ಪರಿಶೀಲಿಸಿ","சரிபார்க்கவும்","तपासा"],
+    "upi id format verified.": ["UPI ID format verified.","యూపీఐ ఐడీ ఫార్మాట్ సరైనది.","यूपीआई आईडी का प्रारूप सही है।","ಯುಪಿಐ ಐಡಿ ಸ್ವರೂಪ ಸರಿಯಾಗಿದೆ.","யுபிஐ ஐடி வடிவம் சரியாக உள்ளது.","यूपीआय आयडीचे स्वरूप योग्य आहे."],
+    "choose a upi app or enter a valid upi id.": ["Choose a UPI app or enter a valid UPI ID.","యూపీఐ యాప్‌ను ఎంచుకోండి లేదా సరైన యూపీఐ ఐడీని నమోదు చేయండి.","यूपीआई ऐप चुनें या सही यूपीआई आईडी दर्ज करें।","ಯುಪಿಐ ಆ್ಯಪ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮಾನ್ಯ ಯುಪಿಐ ಐಡಿ ನಮೂದಿಸಿ.","யுபிஐ செயலியைத் தேர்ந்தெடுக்கவும் அல்லது செல்லுபடியாகும் யுபிஐ ஐடியை உள்ளிடவும்.","यूपीआय ॲप निवडा किंवा वैध यूपीआय आयडी टाका."],
+    "choose an online payment mode.": ["Choose an online payment mode.","ఆన్‌లైన్ చెల్లింపు విధానాన్ని ఎంచుకోండి.","ऑनलाइन भुगतान का तरीका चुनें।","ಆನ್‌ಲೈನ್ ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ.","இணையவழிப் பணம் செலுத்தும் முறையைத் தேர்ந்தெடுக்கவும்.","ऑनलाइन पेमेंट पद्धत निवडा."],
+    "select a wallet.": ["Select a wallet.","వాలెట్‌ను ఎంచుకోండి.","वॉलेट चुनें।","ವ್ಯಾಲೆಟ್ ಆಯ್ಕೆಮಾಡಿ.","மின்னணு பணப்பையைத் தேர்ந்தெடுக்கவும்.","वॉलेट निवडा."],
+    "pay {price} & confirm order": ["Pay {price} & Confirm Order","{price} చెల్లించి ఆర్డర్‌ను నిర్ధారించండి","{price} का भुगतान करें और ऑर्डर की पुष्टि करें","{price} ಪಾವತಿಸಿ ಮತ್ತು ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ","{price} செலுத்தி ஆர்டரை உறுதிசெய்யவும்","{price} भरा आणि ऑर्डर निश्चित करा"],
+    "processing payment...": ["Processing Payment...","చెల్లింపు ప్రాసెస్ అవుతోంది...","भुगतान की प्रक्रिया जारी है...","ಪಾವತಿ ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತಿದೆ...","பணம் செலுத்துதல் நடைபெறுகிறது...","पेमेंट प्रक्रिया सुरू आहे..."],
+    "your cart changed. review it and try again.": ["Your cart changed. Review it and try again.","మీ కార్ట్ మారింది. దాన్ని చూసి మళ్లీ ప్రయత్నించండి.","आपका कार्ट बदल गया है। उसे देखकर फिर कोशिश करें।","ನಿಮ್ಮ ಕಾರ್ಟ್ ಬದಲಾಗಿದೆ. ಅದನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","உங்கள் கூடை மாறியுள்ளது. அதைச் சரிபார்த்து மீண்டும் முயலவும்.","तुमची कार्ट बदलली आहे. ती तपासून पुन्हा प्रयत्न करा."],
+    "pay cash (cash on delivery)": ["Pay Cash (Cash on Delivery)","నగదు చెల్లింపు (సరఫరా సమయంలో)","नकद भुगतान (डिलीवरी के समय)","ನಗದು ಪಾವತಿ (ವಿತರಣೆಯ ಸಮಯದಲ್ಲಿ)","ரொக்கப் பணம் (விநியோகத்தின் போது)","रोख पेमेंट (वितरणाच्या वेळी)"],
+    "back to cart": ["Back to Cart","కార్ట్‌కు తిరిగి వెళ్లండి","कार्ट पर लौटें","ಕಾರ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ","கூடைக்குத் திரும்பவும்","कार्टवर परत जा"],
+    "online payment is simulated. no money is collected.": ["Online payment is simulated. No money is collected.","ఇది ఆన్‌లైన్ చెల్లింపు అనుకరణ మాత్రమే. డబ్బు తీసుకోము.","यह ऑनलाइन भुगतान का डेमो है। कोई पैसा नहीं लिया जाता।","ಇದು ಆನ್‌ಲೈನ್ ಪಾವತಿಯ ಮಾದರಿ. ಹಣ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.","இது இணையவழிப் பணத்தின் மாதிரி. பணம் வசூலிக்கப்படாது.","हे ऑनलाइन पेमेंटचे प्रात्यक्षिक आहे. पैसे घेतले जात नाहीत."],
+    "enter all address fields, a valid 6-digit pincode, and a payment method.": ["Enter all address fields, a valid 6-digit pincode, and a payment method.","చిరునామా వివరాలు, సరైన 6 అంకెల పిన్ కోడ్ నమోదు చేసి చెల్లింపు విధానాన్ని ఎంచుకోండి.","पते की सभी जानकारी और सही 6 अंकों का पिन कोड भरें, फिर भुगतान का तरीका चुनें।","ವಿಳಾಸದ ಎಲ್ಲ ವಿವರ ಮತ್ತು ಸರಿಯಾದ 6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ, ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ.","முகவரி விவரங்கள் அனைத்தையும் சரியான 6 இலக்க அஞ்சல் குறியீட்டையும் உள்ளிட்டு பணம் செலுத்தும் முறையைத் தேர்ந்தெடுக்கவும்.","पत्त्याचे सर्व तपशील आणि योग्य 6 अंकी पिन कोड भरा व पेमेंट पद्धत निवडा."],
+    "your cart is empty.": ["Your cart is empty.","మీ కార్ట్ ఖాళీగా ఉంది.","आपका कार्ट खाली है।","ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ.","உங்கள் கூடை காலியாக உள்ளது.","तुमचे कार्ट रिकामे आहे."],
+    "added to cart.": ["Added to cart.","కార్ట్‌కు జోడించాం.","कार्ट में जोड़ दिया गया।","ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.","கூடையில் சேர்க்கப்பட்டது.","कार्टमध्ये जोडले."],
+    "could not save the cart. please try again.": ["Could not save the cart. Please try again.","కార్ట్‌ను సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.","कार्ट सहेजा नहीं जा सका। फिर कोशिश करें।","ಕಾರ್ಟ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","கூடையைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.","कार्ट जतन करता आले नाही. पुन्हा प्रयत्न करा."],
+    "remove": ["Remove","తొలగించండి","हटाएँ","ತೆಗೆದುಹಾಕಿ","நீக்கவும்","काढा"],
+    "agri-input order": ["Agri-Input Order","వ్యవసాయ సామగ్రి ఆర్డర్","कृषि सामग्री ऑर्डर","ಕೃಷಿ ಸಾಮಗ್ರಿ ಆರ್ಡರ್","வேளாண் இடுபொருள் ஆர்டர்","कृषी निविष्ठा ऑर्डर"],
+    "operatorexplanation": ["Farmers without smartphones can call or SMS 1800-180-1551. A KisanDirect support operator enters your crop details here and connects you directly with mills.","స్మార్ట్‌ఫోన్ లేని రైతులు 1800-180-1551కు కాల్ లేదా SMS చేయండి. కిసాన్‌డైరెక్ట్ సహాయక ఆపరేటర్ మీ పంట వివరాలను ఇక్కడ నమోదు చేసి మిల్లులతో నేరుగా కలుపుతారు.","स्मार्टफोन के बिना किसान 1800-180-1551 पर कॉल या SMS करें। किसानडायरेक्ट सहायता ऑपरेटर आपकी फसल का विवरण यहाँ दर्ज करके आपको सीधे मिलों से जोड़ता है।","ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಇಲ್ಲದ ರೈತರು 1800-180-1551ಕ್ಕೆ ಕರೆ ಅಥವಾ SMS ಮಾಡಿ. ಕಿಸಾನ್‌ಡೈರೆಕ್ಟ್ ಸಹಾಯ ಆಪರೇಟರ್ ನಿಮ್ಮ ಬೆಳೆ ವಿವರಗಳನ್ನು ಇಲ್ಲಿ ನಮೂದಿಸಿ ನೇರವಾಗಿ ಗಿರಣಿಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತಾರೆ.","ஸ்மார்ட்போன் இல்லாத விவசாயிகள் 1800-180-1551 என்ற எண்ணுக்கு அழைக்கவும் அல்லது SMS அனுப்பவும். கிசான்டைரக்ட் உதவி இயக்குநர் உங்கள் பயிர் விவரங்களை இங்கே பதிவு செய்து ஆலைகளுடன் நேரடியாக இணைப்பார்.","स्मार्टफोन नसलेले शेतकरी 1800-180-1551 वर कॉल किंवा SMS करा. किसानडायरेक्ट सहाय्यक ऑपरेटर तुमच्या पिकाचा तपशील येथे भरून तुम्हाला थेट गिरण्यांशी जोडतो."],
+    "smsotp": ["SMS from KisanDirect: Your OTP is {otp}","కిసాన్‌డైరెక్ట్ నుండి SMS: మీ OTP {otp}","किसानडायरेक्ट से SMS: आपका OTP {otp} है","ಕಿಸಾನ್‌ಡೈರೆಕ್ಟ್‌ನಿಂದ SMS: ನಿಮ್ಮ OTP {otp}","கிசான்டைரக்டிலிருந்து SMS: உங்கள் OTP {otp}","किसानडायरेक्टकडून SMS: तुमचा OTP {otp}"],
+    "otpinvalidphone": ["Enter a valid 10-digit mobile number.","చెల్లుబాటు అయ్యే 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.","मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।","ಮಾನ್ಯವಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.","சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்.","वैध 10 अंकी मोबाइल क्रमांक भरा."],
+    "otpincorrect": ["Incorrect OTP. Please check the SMS notification.","తప్పు OTP. SMSలో వచ్చిన కోడ్‌ను తనిఖీ చేయండి.","गलत OTP। SMS सूचना में आया कोड देखें।","ತಪ್ಪಾದ OTP. SMS ಸೂಚನೆಯಲ್ಲಿರುವ ಕೋಡ್ ಪರಿಶೀಲಿಸಿ.","தவறான OTP. SMS அறிவிப்பில் உள்ள குறியீட்டைச் சரிபாருங்கள்.","चुकीचा OTP. SMS सूचनेतील कोड तपासा."],
+    "farmer app": ["Farmer App","రైతు యాప్","किसान ऐप","ರೈತ ಆ್ಯಪ್","விவசாயி செயலி","शेतकरी अॅप"],
+    "all-india farmer network • live": ["All-India Farmer Network • Live","అఖిల భారత రైతు నెట్‌వర్క్ • ప్రత్యక్షం","अखिल भारतीय किसान नेटवर्क • लाइव","ಅಖಿಲ ಭಾರತ ರೈತ ಜಾಲ • ನೇರ","இந்திய விவசாயிகள் வலைப்பின்னல் • நேரலை","अखिल भारतीय शेतकरी नेटवर्क • थेट"],
+    "for farmers": ["For farmers","రైతుల కోసం","किसानों के लिए","ರೈತರಿಗಾಗಿ","விவசாயிகளுக்காக","शेतकऱ्यांसाठी"],
+    "sell your harvest directly": ["Sell your harvest directly","మీ పంటను నేరుగా అమ్మండి","अपनी फसल सीधे बेचें","ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ನೇರವಾಗಿ ಮಾರಾಟ ಮಾಡಿ","உங்கள் விளைச்சலை நேரடியாக விற்கவும்","तुमचे पीक थेट विका"],
+    "share your crop details. nearby buyers can arrange the pickup.": ["Share your crop details. Nearby buyers can arrange the pickup.","మీ పంట వివరాలను పంచుకోండి. సమీప కొనుగోలుదారులు పికప్ ఏర్పాటు చేయగలరు.","अपनी फसल का विवरण साझा करें। पास के खरीदार पिकअप की व्यवस्था कर सकते हैं।","ನಿಮ್ಮ ಬೆಳೆಯ ವಿವರ ಹಂಚಿಕೊಳ್ಳಿ. ಹತ್ತಿರದ ಖರೀದಿದಾರರು ಪಿಕಪ್ ಏರ್ಪಡಿಸಬಹುದು.","உங்கள் பயிர் விவரங்களைப் பகிருங்கள். அருகிலுள்ள வாங்குபவர்கள் சரக்கு எடுப்பை ஏற்பாடு செய்யலாம்.","तुमच्या पिकाची माहिती द्या. जवळचे खरेदीदार पिकअपची व्यवस्था करू शकतात."],
+    "list your produce": ["List your produce","మీ పంటను నమోదు చేయండి","अपनी उपज दर्ज करें","ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಪಟ್ಟಿ ಮಾಡಿ","உங்கள் விளைபொருளைப் பட்டியலிடுங்கள்","तुमचे उत्पादन नोंदवा"],
+    "pickup tracker": ["Pickup tracker","పికప్ ట్రాకర్","पिकअप ट्रैकर","ಪಿಕಪ್ ಟ್ರ್ಯಾಕರ್","சரக்கு எடுப்பு கண்காணிப்பு","पिकअप ट्रॅकर"],
+    "awaiting buyer": ["Awaiting buyer","కొనుగోలుదారు కోసం వేచి ఉంది","खरीदार की प्रतीक्षा","ಖರೀದಿದಾರರ ನಿರೀಕ್ಷೆ","வாங்குபவருக்காக காத்திருக்கிறது","खरेदीदाराची प्रतीक्षा"],
+    "truck assigned": ["Truck assigned","ట్రక్కు కేటాయించబడింది","ट्रक तय","ಟ್ರಕ್ ನಿಗದಿ","லாரி ஒதுக்கப்பட்டது","ट्रक नेमला"],
+    "picked up": ["Picked Up","పికప్ అయింది","उठा लिया गया","ಪಿಕಪ್ ಮಾಡಲಾಗಿದೆ","எடுத்துச் செல்லப்பட்டது","उचलले"],
+    "payment completed": ["Payment completed","చెల్లింపు పూర్తయింది","भुगतान पूरा हुआ","ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿದೆ","பணம் செலுத்தப்பட்டது","देयक पूर्ण झाले"],
+    "assigned": ["Assigned","ట్రక్కు కేటాయించారు","ट्रक आवंटित","ಟ್ರಕ್ ನಿಯೋಜಿಸಲಾಗಿದೆ","லாரி ஒதுக்கப்பட்டது","ट्रक नेमला"],
+    "scheduled pickup: {window} (ist)": ["Scheduled pickup: {window} (IST)","నిర్ణయించిన పికప్ సమయం: {window} (IST)","निर्धारित उठान का समय: {window} (IST)","ನಿಗದಿತ ಪಿಕಪ್ ಸಮಯ: {window} (IST)","சரக்கு எடுப்பதற்கான நேரம்: {window} (IST)","उचलीची नियोजित वेळ: {window} (IST)"],
+    "pickup window pending": ["Pickup window pending","పికప్ సమయం ఇంకా నిర్ణయించలేదు","उठान का समय तय होना बाकी है","ಪಿಕಪ್ ಸಮಯ ಇನ್ನೂ ನಿಗದಿಯಾಗಿಲ್ಲ","சரக்கு எடுக்கும் நேரம் இன்னும் நிர்ணயிக்கப்படவில்லை","उचलीची वेळ ठरायची आहे"],
+    "📦 confirm truck pickup (scan)": ["📦 Confirm Truck Pickup (Scan)","📦 ట్రక్కు పికప్‌ను నిర్ధారించండి (స్కాన్)","📦 ट्रक से उठान की पुष्टि करें (स्कैन)","📦 ಟ್ರಕ್ ಪಿಕಪ್ ದೃಢೀಕರಿಸಿ (ಸ್ಕ್ಯಾನ್)","📦 லாரி சரக்கை எடுத்ததை உறுதிப்படுத்தவும் (ஸ்கேன்)","📦 ट्रकने पीक उचलल्याची पुष्टी करा (स्कॅन)"],
+    "💰 confirm payment sent (mark paid)": ["💰 Confirm Payment Sent (Mark Paid)","💰 చెల్లింపు పంపినట్లు నిర్ధారించండి (చెల్లింపును నమోదు చేయండి)","💰 भुगतान भेजने की पुष्टि करें (भुगतान दर्ज करें)","💰 ಪಾವತಿ ಕಳುಹಿಸಿದ್ದನ್ನು ದೃಢೀಕರಿಸಿ (ಪಾವತಿ ದಾಖಲಿಸಿ)","💰 பணம் அனுப்பியதை உறுதிப்படுத்தவும் (பதிவு செய்யவும்)","💰 पैसे पाठवल्याची पुष्टी करा (पेमेंटची नोंद करा)"],
+    "pickup verified • payment processing within 30 mins": ["Pickup verified • Payment processing within 30 mins","పికప్ నిర్ధారించబడింది • 30 నిమిషాల్లో చెల్లింపు","उठान की पुष्टि हुई • 30 मिनट के भीतर भुगतान","ಪಿಕಪ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ • 30 ನಿಮಿಷಗಳೊಳಗೆ ಪಾವತಿ","சரக்கு எடுத்தது உறுதியானது • 30 நிமிடங்களுக்குள் பணம் செலுத்தப்படும்","पीक उचलल्याची पुष्टी झाली • ३० मिनिटांत पैसे दिले जातील"],
+    "truck assignment starts automatically. payment is due within 30 minutes of confirmed pickup.": ["Truck assignment starts automatically. Payment is due within 30 minutes of confirmed pickup.","ట్రక్కు కేటాయింపు స్వయంచాలకంగా మొదలవుతుంది. పికప్ నిర్ధారణ తర్వాత 30 నిమిషాల్లో చెల్లించాలి.","ट्रक आवंटन अपने आप शुरू होता है। उठान की पुष्टि के 30 मिनट के भीतर भुगतान करें।","ಟ್ರಕ್ ನಿಯೋಜನೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆರಂಭವಾಗುತ್ತದೆ. ಪಿಕಪ್ ದೃಢೀಕರಣದ 30 ನಿಮಿಷಗಳೊಳಗೆ ಪಾವತಿಸಬೇಕು.","லாரி ஒதுக்கீடு தானாகத் தொடங்கும். சரக்கு எடுத்ததை உறுதிப்படுத்திய 30 நிமிடங்களுக்குள் பணம் செலுத்த வேண்டும்.","ट्रकची नेमणूक आपोआप सुरू होते. उचलीची पुष्टी झाल्यापासून ३० मिनिटांत पैसे द्यायचे आहेत."],
+    "automatic input delivery simulates van dispatch and delivery.": ["Automatic input delivery simulates van dispatch and delivery.","ఈ సదుపాయం వాహన పంపకం, సరఫరాను అనుకరిస్తుంది.","यह सुविधा वैन भेजने और डिलीवरी का अनुकरण करती है।","ಈ ಸೌಲಭ್ಯ ವ್ಯಾನ್ ರವಾನೆ ಮತ್ತು ವಿತರಣೆಯನ್ನು ಅನುಕರಿಸುತ್ತದೆ.","இந்த வசதி வேன் புறப்படுவதையும் விநியோகத்தையும் உருவகப்படுத்துகிறது.","ही सुविधा व्हॅन रवाना करणे आणि वितरण यांचे अनुकरण करते."],
+    "automatic input delivery: on": ["Automatic input delivery: On","స్వయంచాలక సరఫరా: ఆన్","स्वचालित डिलीवरी: चालू","ಸ್ವಯಂಚಾಲಿತ ವಿತರಣೆ: ಆನ್","தானியங்கி விநியோகம்: இயக்கத்தில்","स्वयंचलित वितरण: सुरू"],
+    "automatic input delivery: off": ["Automatic input delivery: Off","స్వయంచాలక సరఫరా: ఆఫ్","स्वचालित डिलीवरी: बंद","ಸ್ವಯಂಚಾಲಿತ ವಿತರಣೆ: ಆಫ್","தானியங்கி விநியோகம்: நிறுத்தப்பட்டது","स्वयंचलित वितरण: बंद"],
+    "listed": ["Listed","నమోదైంది","सूचीबद्ध","ಪಟ್ಟಿಯಾಗಿದೆ","பட்டியலிடப்பட்டது","नोंदवले"],
+    "pickup": ["Pickup","పికప్","पिकअप","ಪಿಕಪ್","சரக்கு எடுப்பு","पिकअप"],
+    "paid": ["Paid","చెల్లింపు అయింది","भुगतान किया गया","ಪಾವತಿಸಲಾಗಿದೆ","பணம் செலுத்தப்பட்டது","पैसे दिले"],
+    "open orders": ["Open orders","తెరిచి ఉన్న ఆర్డర్లు","खुले ऑर्डर","ತೆರೆದ ಆರ್ಡರ್‌ಗಳು","திறந்த ஆர்டர்கள்","खुल्या ऑर्डर"],
+    "crops by village": ["Crops by village","గ్రామాల వారీగా పంటలు","गाँव के अनुसार फसल","ಗ್ರಾಮವಾರು ಬೆಳೆ","கிராம வாரியான பயிர்கள்","गावानुसार पिके"],
+    "pickup requests": ["Pickup requests","పికప్ అభ్యర్థనలు","पिकअप अनुरोध","ಪಿಕಪ್ ವಿನಂತಿಗಳು","சரக்கெடுப்பு கோரிக்கைகள்","उचलीच्या विनंत्या"],
+    "cotton": ["Cotton","పత్తి","कपास","ಹತ್ತಿ","பருத்தி","कापूस"],
+    "red gram": ["Red Gram","కంది","अरहर","ತೊಗರಿ","துவரை","तूर"],
+    "chilli": ["Chilli","మిర్చి","मिर्च","ಮೆಣಸಿನಕಾಯಿ","மிளகாய்","मिरची"],
+    "paddy": ["Paddy","వరి","धान","ಭತ್ತ","நெல்","भात"],
+    "chickpea": ["Chickpea","శనగ","चना","ಕಡಲೆ","கொண்டைக்கடலை","हरभरा"],
+    "maize": ["Maize","మొక్కజొన్న","मक्का","ಮೆಕ್ಕೆಜೋಳ","மக்காச்சோளம்","मका"],
+    "groundnut": ["Groundnut","వేరుశనగ","मूंगफली","ಕಡಲೆಕಾಯಿ","நிலக்கடலை","भुईமूग"],
+    "turmeric": ["Turmeric","పసుపు","हल्दी","ಅರಿಶಿನ","மஞ்சள்","हळद"],
+    "green gram": ["Green Gram","పెసలు","मूंग","ಹೆಸರುಕಾಳು","பச்சைப்பயறு","मूग"],
+    "black gram": ["Black Gram","మినుములు","उड़द","ಉದ್ದು","உளுந்து","उडीद"],
+    "qtl": ["qtl","క్వింటాళ్లు","क्विंटल","ಕ್ವಿಂಟಲ್","குவிண்டால்","क्विंटल"],
+    "asking": ["Asking","ధర","माँगी कीमत","ಬೆಲೆ","கேட்கும் விலை","मागितलेली किंमत"],
+    "total": ["Total","మొత్తం","कुल","ಒಟ್ಟು","மொத்தம்","एकूण"],
+    "farm to mill. fair and direct.": ["Farm to mill. Fair and direct.","రైతు నుంచి మిల్లుకు. న్యాయంగా, నేరుగా.","खेत से मिल तक। उचित और सीधे।","ರೈತನಿಂದ ಗಿರಣಿಗೆ. ನ್ಯಾಯವಾಗಿ, ನೇರವಾಗಿ.","விவசாயியிடமிருந்து ஆலைக்கு. நியாயமாக, நேரடியாக.","शेतातून गिरणीपर्यंत. योग्य आणि थेट."],
+    "a better harvest starts with a fair connection": ["A better harvest starts with a fair connection","న్యాయమైన అనుసంధానంతో మెరుగైన పంట ప్రారంభమవుతుంది","बेहतर फसल की शुरुआत उचित जुड़ाव से होती है","ನ್ಯಾಯಯುತ ಸಂಪರ್ಕದಿಂದ ಉತ್ತಮ ಫಸಲು ಆರಂಭವಾಗುತ್ತದೆ","நியாயமான இணைப்பில் சிறந்த விளைச்சல் தொடங்குகிறது","योग्य जोडणीतून चांगल्या पिकाची सुरुवात होते"],
+    "active pickups": ["Active pickups","క్రియాశీల పికప్‌లు","सक्रिय पिकअप","ಸಕ್ರಿಯ ಪಿಕಪ್‌ಗಳು","செயலில் உள்ள சரக்கு எடுப்புகள்","सक्रिय पिकअप"],
+    "middlemen fees": ["Middlemen fees","మధ్యవర్తుల రుసుములు","बिचौलियों का शुल्क","ಮಧ್ಯವರ್ತಿಗಳ ಶುಲ್ಕ","இடைத்தரகர் கட்டணம்","मध्यस्थ शुल्क"],
+    "telangana • live demo": ["India • Live demo","తెలంగాణ • ప్రత్యక్ష డెమో","तेलंगाना • लाइव डेमो","ತೆಲಂಗಾಣ • ಲೈವ್ ಡೆಮೋ","தெலங்கானா • நேரலை மாதிரி","तेलंगणा • थेट डेमो"],
+    "takes less than a minute": ["Takes less than a minute","ఒక నిమిషం కంటే తక్కువ సమయం","एक मिनट से भी कम समय","ಒಂದು ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಸಮಯ","ஒரு நிமிடத்திற்கும் குறைவான நேரம்","एका मिनिटापेक्षा कमी वेळ"],
+    "(₹ per quintal)": ["(₹ per quintal)","(క్వింటాల్‌కు ₹)","(₹ प्रति क्विंटल)","(ಪ್ರತಿ ಕ್ವಿಂಟಲ್‌ಗೆ ₹)","(குவிண்டாலுக்கு ₹)","(प्रति क्विंटल ₹)"],
+    "follow each order from farm to payment": ["Follow each order from farm to payment","పొలం నుంచి చెల్లింపు వరకు ప్రతి ఆర్డర్‌ను అనుసరించండి","खेत से भुगतान तक हर ऑर्डर की जानकारी देखें","ಹೊಲದಿಂದ ಪಾವತಿವರೆಗೆ ಪ್ರತಿ ಆರ್ಡರ್ ಅನುಸರಿಸಿ","வயலிலிருந்து பணம் செலுத்தும் வரை ஒவ்வொரு ஆர்டரையும் கண்காணிக்கவும்","शेतापासून देयकापर्यंत प्रत्येक ऑर्डरचा मागोवा घ्या"],
+    "updates appear here as soon as a mill accepts your order.": ["Updates appear here as soon as a mill accepts your order.","మిల్లు మీ ఆర్డర్‌ను స్వీకరించగానే సమాచారం ఇక్కడ కనిపిస్తుంది.","मिल द्वारा ऑर्डर स्वीकारते ही अपडेट यहाँ दिखेंगे।","ಗಿರಣಿ ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಿದ ತಕ್ಷಣ ಮಾಹಿತಿ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.","ஆலை ஆர்டரை ஏற்றதும் புதுப்பிப்பு இங்கே தோன்றும்.","गिरणीने ऑर्डर स्वीकारताच माहिती येथे दिसेल."],
+    "no smartphone? no problem.": ["No smartphone? No problem.","స్మార్ట్‌ఫోన్ లేదా? సమస్య లేదు.","स्मार्टफोन नहीं? कोई बात नहीं।","ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಇಲ್ಲವೇ? ತೊಂದರೆ ಇಲ್ಲ.","ஸ்மார்ட்போன் இல்லையா? பரவாயில்லை.","स्मार्टफोन नाही? हरकत नाही."],
+    "call or text to book a pickup": ["Call or text to book a pickup","పికప్ కోసం కాల్ లేదా సందేశం చేయండి","पिकअप बुक करने के लिए कॉल या संदेश करें","ಪಿಕಪ್‌ಗಾಗಿ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಮಾಡಿ","சரக்கெடுப்புக்கு அழைக்கவும் அல்லது குறுஞ்செய்தி அனுப்பவும்","उचलीसाठी कॉल किंवा संदेश करा"],
+    "one message away.": ["One message away.","ఒక సందేశం చాలు.","बस एक संदेश दूर।","ಒಂದು ಸಂದೇಶ ಸಾಕು.","ஒரு செய்தி போதும்.","फक्त एक संदेश दूर."],
+    "sms simulator": ["SMS simulator","SMS సిమ్యులేటర్","SMS सिम्युलेटर","SMS ಸಿಮ್ಯುಲೇಟರ್","SMS மாதிரி","SMS सिम्युलेटर"],
+    "your phone number": ["Your phone number","మీ మొబైల్ నంబర్","आपका मोबाइल नंबर","ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","உங்கள் மொபைல் எண்","तुमचा मोबाइल क्रमांक"],
+    "sms message": ["SMS message","SMS సందేశం","SMS संदेश","SMS ಸಂದೇಶ","SMS செய்தி","SMS संदेश"],
+    "send sms & create pickup": ["Send SMS & create pickup","SMS పంపి పికప్ సృష్టించండి","SMS भेजें और पिकअप बनाएँ","SMS ಕಳುಹಿಸಿ ಪಿಕಪ್ ಮಾಡಿ","SMS அனுப்பி சரக்கெடுப்பை உருவாக்கு","SMS पाठवा आणि उचल तयार करा"],
+    "quick-fill an example": ["Quick-fill an example","నమూనాను త్వరగా నింపండి","उदाहरण जल्दी भरें","ಉದಾಹರಣೆ ತುಂಬಿಸಿ","எடுத்துக்காட்டை நிரப்பு","उदाहरण पटकन भरा"],
+    "for mills & buyers": ["For mills & buyers","మిల్లులు మరియు కొనుగోలుదారుల కోసం","मिलों और खरीदारों के लिए","ಗಿರಣಿಗಳು ಮತ್ತು ಖರೀದಿದಾರರಿಗಾಗಿ","ஆலைகள் மற்றும் வாங்குபவர்களுக்காக","गिरण्या आणि खरेदीदारांसाठी"],
+    "your local sourcing desk": ["Your local sourcing desk","మీ స్థానిక కొనుగోలు కేంద్రం","आपका स्थानीय खरीद केंद्र","ನಿಮ್ಮ ಸ್ಥಳೀಯ ಖರೀದಿ ಕೇಂದ್ರ","உங்கள் உள்ளூர் கொள்முதல் மையம்","तुमचे स्थानिक खरेदी केंद्र"],
+    "ready for pickup": ["Ready for pickup","పికప్‌కు సిద్ధం","पिकअप के लिए तैयार","ಪಿಕಪ್‌ಗೆ ಸಿದ್ಧ","சரக்கெடுப்புக்குத் தயார்","उचलीसाठी तयार"],
+    "produce available": ["Produce available","అందుబాటులోని పంట","उपलब्ध उपज","ಲಭ್ಯವಿರುವ ಬೆಳೆ","கிடைக்கும் விளைபொருள்","उपलब्ध उत्पादन"],
+    "completed payments": ["Completed payments","పూర్తయిన చెల్లింపులు","पूरे भुगतान","ಪೂರ್ಣಗೊಂಡ ಪಾವತಿಗಳು","முடிந்த பணப்பரிவர்த்தனைகள்","पूर्ण देयके"],
+    "farmers paid in full": ["Farmers paid in full","రైతులకు పూర్తిగా చెల్లించారు","किसानों को पूरा भुगतान","ರೈತರಿಗೆ ಸಂಪೂರ್ಣ ಪಾವತಿ","விவசாயிகளுக்கு முழுப் பணம்","शेतकऱ्यांना पूर्ण पैसे"],
+    "current supply on the network": ["Current supply on the network","నెట్‌వర్క్‌లో ప్రస్తుత సరఫరా","नेटवर्क पर मौजूदा आपूर्ति","ಜಾಲದಲ್ಲಿನ ಪ್ರಸ್ತುತ ಪೂರೈಕೆ","வலைப்பின்னலில் தற்போதைய இருப்பு","नेटवर्कवरील सध्याचा पुरवठा"],
+    "confirm truck pickup, then confirm payment": ["Confirm truck pickup, then confirm payment","ట్రక్కు పికప్‌ను, తర్వాత చెల్లింపును నిర్ధారించండి","पहले ट्रक से उठान की, फिर भुगतान की पुष्टि करें","ಮೊದಲು ಟ್ರಕ್ ಪಿಕಪ್, ನಂತರ ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸಿ","முதலில் சரக்கு எடுத்ததையும் பிறகு பணம் அனுப்பியதையும் உறுதிப்படுத்தவும்","आधी ट्रकने पीक उचलल्याची, मग पेमेंटची पुष्टी करा"],
+    "all orders": ["All orders","అన్ని ఆర్డర్లు","सभी ऑर्डर","ಎಲ್ಲಾ ಆರ್ಡರ್‌ಗಳು","அனைத்து ஆர்டர்கள்","सर्व ऑर्डर"],
+    "in progress": ["In progress","ప్రగతిలో ఉంది","जारी","ಪ್ರಗತಿಯಲ್ಲಿದೆ","நடைபெறுகிறது","प्रगतीत"],
+    "completed": ["Completed","పూర్తయింది","पूर्ण","ಪೂರ್ಣಗೊಂಡಿದೆ","முடிந்தது","पूर्ण"],
+    "welcome to your farm market": ["Welcome to your farm market","మీ రైతు మార్కెట్‌కు స్వాగతం","आपके किसान बाज़ार में स्वागत है","ನಿಮ್ಮ ರೈತ ಮಾರುಕಟ್ಟೆಗೆ ಸ್ವಾಗತ","உங்கள் விவசாயச் சந்தைக்கு வரவேற்கிறோம்","तुमच्या शेतबाजारात स्वागत"],
+    "select your preferred language": ["Select your preferred language","మీకు నచ్చిన భాషను ఎంచుకోండి","अपनी पसंदीदा भाषा चुनें","ನಿಮ್ಮ ಆದ್ಯತೆಯ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ","விருப்பமான மொழியைத் தேர்ந்தெடுங்கள்","तुमची पसंतीची भाषा निवडा"],
+    "10-digit mobile number": ["10-digit Mobile Number","10 అంకెల మొబైల్ నంబర్","10 अंकों का मोबाइल नंबर","10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","10 இலக்க மொபைல் எண்","10 अंकी मोबाइल क्रमांक"],
+    "send otp": ["Send OTP","డెమో OTP పొందండి","डेमो OTP पाएँ","ಡೆಮೋ OTP ಪಡೆಯಿರಿ","மாதிரி OTP பெறுக","डेमो OTP मिळवा"],
+    "verify & continue": ["Verify & Continue","ధృవీకరించి కొనసాగండి","सत्यापित करें और जारी रखें","ದೃಢೀಕರಿಸಿ ಮುಂದುವರಿಯಿರಿ","சரிபார்த்து தொடர்க","तपासा आणि पुढे जा"],
+    "last updated just now": ["Last updated just now","ఇప్పుడే నవీకరించబడింది","अभी अपडेट किया गया","ಈಗಷ್ಟೇ ನವೀಕರಿಸಲಾಗಿದೆ","இப்போது புதுப்பிக்கப்பட்டது","आत्ताच अपडेट केले"],
+    "placeholdername": ["Enter your name","మీ పేరు నమోదు చేయండి","अपना नाम दर्ज करें","ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ","உங்கள் பெயரை உள்ளிடுங்கள்","तुमचे नाव भरा"],
+    "placeholdervillage": ["Enter your village","మీ గ్రామాన్ని నమోదు చేయండి","अपना गाँव दर्ज करें","ನಿಮ್ಮ ಗ್ರಾಮವನ್ನು ನಮೂದಿಸಿ","உங்கள் கிராமத்தை உள்ளிடுங்கள்","तुमचे गाव भरा"],
+    "placeholderquantity": ["Enter quantity","పరిమాణం నమోదు చేయండి","मात्रा दर्ज करें","ಪ್ರಮಾಣ ನಮೂದಿಸಿ","அளவை உள்ளிடுங்கள்","प्रमाण भरा"],
+    "placeholderprice": ["Expected price","ఆశించిన ధర","अपेक्षित कीमत","ನಿರೀಕ್ಷಿತ ಬೆಲೆ","எதிர்பார்க்கும் விலை","अपेक्षित किंमत"],
+    "e.g. ramesh kumar": ["e.g. Ramesh Kumar","ఉదా. రమేష్ కుమార్","उदा. रमेश कुमार","ಉದಾ. ರಮೇಶ್ ಕುಮಾರ್","எ.கா. ரமேஷ் குமார்","उदा. रमेश कुमार"],
+    "e.g. warangal": ["e.g. Warangal","ఉదా. వరంగల్","उदा. वारंगल","ಉದಾ. ವಾರಂಗಲ್","எ.கா. வாரங்கல்","उदा. वारंगल"],
+    "e.g. 12": ["e.g. 12","ఉదా. 12","उदा. 12","ಉದಾ. 12","எ.கா. 12","उदा. 12"],
+    "e.g. 7,200": ["e.g. 7,200","ఉదా. 7,200","उदा. 7,200","ಉದಾ. 7,200","எ.கா. 7,200","उदा. 7,200"],
+    "enter 10-digit mobile number": ["Enter 10-digit mobile number","10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి","10 अंकों का मोबाइल नंबर दर्ज करें","10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ","10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்","10 अंकी मोबाइल क्रमांक भरा"],
+    "enter 4-digit otp": ["Enter 4-digit OTP","4 అంకెల OTP నమోదు చేయండి","4 अंकों का OTP दर्ज करें","4 ಅಂಕಿಯ OTP ನಮೂದಿಸಿ","4 இலக்க OTP-ஐ உள்ளிடுங்கள்","4 अंकी OTP भरा"],
+    "farm to mill. fair & direct.": ["FARM TO MILL. FAIR & DIRECT.","పొలం నుంచి మిల్లుకు. న్యాయంగా, నేరుగా.","खेत से मिल तक। उचित और सीधे।","ಹೊಲದಿಂದ ಗಿರಣಿಗೆ. ನ್ಯಾಯವಾಗಿ, ನೇರವಾಗಿ.","வயலிலிருந்து ஆலைக்கு. நியாயமாக, நேரடியாக.","शेतातून गिरणीपर्यंत. योग्य आणि थेट."],
+    "see available produce by village and manage pickups in one place.": ["See available produce by village and manage pickups in one place.","గ్రామాల వారీగా అందుబాటులో ఉన్న పంటను చూసి పికప్‌లను ఒకేచోట నిర్వహించండి.","गाँव के अनुसार उपलब्ध उपज देखें और पिकअप एक ही जगह संभालें।","ಗ್ರಾಮವಾರು ಲಭ್ಯವಿರುವ ಬೆಳೆಯನ್ನು ನೋಡಿ, ಪಿಕಪ್‌ಗಳನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ನಿರ್ವಹಿಸಿ.","கிராமம் வாரியாக கிடைக்கும் விளைபொருளைப் பார்த்து, சரக்கு எடுப்புகளை ஒரே இடத்தில் நிர்வகிக்கவும்.","गावानुसार उपलब्ध पीक पाहा आणि पिकअप एकाच ठिकाणी व्यवस्थापित करा."]
+  };
+  (function(){
+  Object.assign(dictionary, {
+  "farmer app": [
+    "Farmer App",
+    "రైతు యాప్",
+    "किसान ऐप",
+    "ರೈತ ಆ್ಯಪ್",
+    "உழவர் செயலி",
+    "शेतकरी ॲप"
+  ],
+  "partner / mill portal": [
+    "Partner / Mill Portal",
+    "భాగస్వామి / మిల్లు పోర్టల్",
+    "साझेदार / मिल पोर्टल",
+    "ಪಾಲುದಾರ / ಗಿರಣಿ ಪೋರ್ಟಲ್",
+    "கூட்டாளர் / ஆலை தளம்",
+    "भागीदार / मिल पोर्टल"
+  ],
+  "choose portal": [
+    "Choose portal",
+    "పోర్టల్ ఎంచుకోండి",
+    "पोर्टल चुनें",
+    "ಪೋರ್ಟಲ್ ಆಯ್ಕೆಮಾಡಿ",
+    "தளத்தைத் தேர்ந்தெடுக்கவும்",
+    "पोर्टल निवडा"
+  ],
+  "farmer tools": [
+    "Farmer tools",
+    "రైతు సేవలు",
+    "किसान सेवाएँ",
+    "ರೈತ ಸೇವೆಗಳು",
+    "உழவர் சேவைகள்",
+    "शेतकरी सेवा"
+  ],
+  "partner tools": [
+    "Partner tools",
+    "భాగస్వామి సేవలు",
+    "साझेदार सेवाएँ",
+    "ಪಾಲುದಾರ ಸೇವೆಗಳು",
+    "கூட்டாளர் சேவைகள்",
+    "भागीदार सेवा"
+  ],
+  "sell harvest": [
+    "Sell Harvest",
+    "పంట అమ్మండి",
+    "फसल बेचें",
+    "ಬೆಳೆ ಮಾರಾಟ ಮಾಡಿ",
+    "விளைச்சலை விற்கவும்",
+    "पीक विका"
+  ],
+  "buy seeds & fertilizers": [
+    "Buy Seeds & Fertilizers",
+    "విత్తనాలు, ఎరువులు కొనండి",
+    "बीज और खाद खरीदें",
+    "ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ ಖರೀದಿಸಿ",
+    "விதைகள் மற்றும் உரங்கள் வாங்கவும்",
+    "बियाणे आणि खते खरेदी करा"
+  ],
+  "toll-free help": [
+    "Toll-Free Help",
+    "ఉచిత ఫోన్ సహాయం",
+    "टोल-फ्री सहायता",
+    "ಟೋಲ್-ಫ್ರೀ ಸಹಾಯ",
+    "கட்டணமில்லா உதவி",
+    "टोल-फ्री मदत"
+  ],
+  "crop pickup requests": [
+    "Crop Pickup Requests",
+    "పంట సేకరణ అభ్యర్థనలు",
+    "फसल उठाव अनुरोध",
+    "ಬೆಳೆ ಸಂಗ್ರಹ ವಿನಂತಿಗಳು",
+    "பயிர் சேகரிப்பு கோரிக்கைகள்",
+    "पीक उचल विनंत्या"
+  ],
+  "agri-input delivery requests": [
+    "Agri-Input Delivery Requests",
+    "వ్యవసాయ సామగ్రి సరఫరా అభ్యర్థనలు",
+    "कृषि सामग्री वितरण अनुरोध",
+    "ಕೃಷಿ ಸಾಮಗ್ರಿ ವಿತರಣೆ ವಿನಂತಿಗಳು",
+    "வேளாண் இடுபொருள் விநியோகக் கோரிக்கைகள்",
+    "कृषी निविष्ठा वितरण विनंत्या"
+  ],
+  "agri-input store": [
+    "Agri-Input Store",
+    "వ్యవసాయ సామగ్రి దుకాణం",
+    "कृषि सामग्री की दुकान",
+    "ಕೃಷಿ ಸಾಮಗ್ರಿ ಮಳಿಗೆ",
+    "வேளாண் இடுபொருள் கடை",
+    "कृषी निविष्ठा दुकान"
+  ],
+  "choose a pack and confirm your village for delivery.": [
+    "Choose a pack and confirm your village for delivery.",
+    "ప్యాక్ ఎంచుకుని సరఫరాకు మీ గ్రామ చిరునామాను నిర్ధారించండి.",
+    "पैक चुनें और डिलीवरी के लिए गाँव का पता पक्का करें।",
+    "ಪ್ಯಾಕ್ ಆಯ್ಕೆ ಮಾಡಿ, ವಿತರಣೆಗೆ ಗ್ರಾಮದ ವಿಳಾಸ ದೃಢಪಡಿಸಿ.",
+    "பொதியைத் தேர்ந்தெடுத்து விநியோகத்திற்கான கிராம முகவரியை உறுதிசெய்யுங்கள்.",
+    "पॅक निवडा आणि वितरणासाठी गावाचा पत्ता निश्चित करा."
+  ],
+  "product categories": [
+    "Product categories",
+    "ఉత్పత్తి విభాగాలు",
+    "उत्पाद श्रेणियाँ",
+    "ಉತ್ಪನ್ನ ವರ್ಗಗಳು",
+    "பொருள் வகைகள்",
+    "उत्पादन श्रेणी"
+  ],
+  "all": [
+    "All",
+    "అన్నీ",
+    "सभी",
+    "ಎಲ್ಲವೂ",
+    "அனைத்தும்",
+    "सर्व"
+  ],
+  "seeds": [
+    "Seeds",
+    "విత్తనాలు",
+    "बीज",
+    "ಬೀಜಗಳು",
+    "விதைகள்",
+    "बियाणे"
+  ],
+  "fertilizers (urea / dap)": [
+    "Fertilizers (Urea / DAP)",
+    "ఎరువులు (యూరియా / డీఏపీ)",
+    "उर्वरक (यूरिया / डीएपी)",
+    "ಗೊಬ್ಬರಗಳು (ಯೂರಿಯಾ / ಡಿಎಪಿ)",
+    "உரங்கள் (யூரியா / டிஏபி)",
+    "खते (युरिया / डीएपी)"
+  ],
+  "crop protection": [
+    "Crop Protection",
+    "పంట రక్షణ",
+    "फसल सुरक्षा",
+    "ಬೆಳೆ ರಕ್ಷಣೆ",
+    "பயிர் பாதுகாப்பு",
+    "पीक संरक्षण"
+  ],
+  "neem-coated urea": [
+    "Neem-Coated Urea",
+    "వేప పూత యూరియా",
+    "नीम-लेपित यूरिया",
+    "ಬೇವು ಲೇಪಿತ ಯೂರಿಯಾ",
+    "வேம்பு பூசிய யூரியா",
+    "निंबोळी लेपित युरिया"
+  ],
+  "dap fertilizer": [
+    "DAP Fertilizer",
+    "డీఏపీ ఎరువు",
+    "डीएपी उर्वरक",
+    "ಡಿಎಪಿ ಗೊಬ್ಬರ",
+    "டிஏபி உரம்",
+    "डीएपी खत"
+  ],
+  "certified paddy seeds – bpt 5204": [
+    "Certified Paddy Seeds – BPT 5204",
+    "ధృవీకరించిన వరి విత్తనాలు – BPT 5204",
+    "प्रमाणित धान बीज – BPT 5204",
+    "ಪ್ರಮಾಣಿತ ಭತ್ತದ ಬೀಜ – BPT 5204",
+    "சான்றளிக்கப்பட்ட நெல் விதைகள் – BPT 5204",
+    "प्रमाणित भात बियाणे – BPT 5204"
+  ],
+  "bt cotton hybrid seeds": [
+    "Bt Cotton Hybrid Seeds",
+    "బీటీ సంకర పత్తి విత్తనాలు",
+    "बीटी संकर कपास बीज",
+    "ಬಿಟಿ ಹೈಬ್ರಿಡ್ ಹತ್ತಿ ಬೀಜ",
+    "பிடி கலப்பினப் பருத்தி விதைகள்",
+    "बीटी संकरित कापूस बियाणे"
+  ],
+  "red gram / tur high-yield seeds": [
+    "Red Gram / Tur High-Yield Seeds",
+    "అధిక దిగుబడి కంది విత్తనాలు",
+    "अधिक उपज वाले अरहर / तूर के बीज",
+    "ಅಧಿಕ ಇಳುವರಿಯ ತೊಗರಿ ಬೀಜ",
+    "அதிக மகசூல் துவரை விதைகள்",
+    "अधिक उत्पादन देणारे तूर बियाणे"
+  ],
+  "organic bio-pesticide / neem oil": [
+    "Organic Bio-Pesticide / Neem Oil",
+    "సేంద్రియ జీవ పురుగుమందు / వేప నూనె",
+    "जैविक कीटनाशक / नीम तेल",
+    "ಜೈವಿಕ ಕೀಟನಾಶಕ / ಬೇವಿನ ಎಣ್ಣೆ",
+    "இயற்கை உயிர்ப் பூச்சிக்கொல்லி / வேப்பெண்ணெய்",
+    "सेंद्रिय जैव कीटकनाशक / कडुनिंब तेल"
+  ],
+  "kg": [
+    "kg",
+    "కిలో",
+    "किग्रा",
+    "ಕೆಜಿ",
+    "கிலோ",
+    "किलो"
+  ],
+  "g": [
+    "g",
+    "గ్రా",
+    "ग्राम",
+    "ಗ್ರಾಂ",
+    "கிராம்",
+    "ग्रॅम"
+  ],
+  "bag": [
+    "bag",
+    "సంచి",
+    "बोरी",
+    "ಚೀಲ",
+    "மூட்டை",
+    "पिशवी"
+  ],
+  "packet": [
+    "packet",
+    "ప్యాకెట్",
+    "पैकेट",
+    "ಪ್ಯಾಕೆಟ್",
+    "பொட்டலம்",
+    "पाकीट"
+  ],
+  "litre": [
+    "Litre",
+    "లీటరు",
+    "लीटर",
+    "ಲೀಟರ್",
+    "லிட்டர்",
+    "लिटर"
+  ],
+  "save {amount}": [
+    "Save {amount}",
+    "{amount} ఆదా",
+    "{amount} की बचत",
+    "{amount} ಉಳಿತಾಯ",
+    "{amount} சேமிப்பு",
+    "{amount} बचत"
+  ],
+  "savings use illustrative market prices.": [
+    "Savings use illustrative market prices.",
+    "ఆదా అంచనా మార్కెట్ ధరలపై ఆధారపడింది.",
+    "बचत उदाहरण के बाज़ार भाव पर आधारित है।",
+    "ಉಳಿತಾಯವು ಉದಾಹರಣೆಯ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳನ್ನು ಆಧರಿಸಿದೆ.",
+    "சேமிப்பு மாதிரி சந்தை விலைகளை அடிப்படையாகக் கொண்டது.",
+    "बचत उदाहरणार्थ बाजारभावावर आधारित आहे."
+  ],
+  "decrease quantity": [
+    "Decrease quantity",
+    "పరిమాణం తగ్గించండి",
+    "मात्रा घटाएँ",
+    "ಪ್ರಮಾಣ ಕಡಿಮೆ ಮಾಡಿ",
+    "அளவைக் குறைக்கவும்",
+    "संख्या कमी करा"
+  ],
+  "increase quantity": [
+    "Increase quantity",
+    "పరిమాణం పెంచండి",
+    "मात्रा बढ़ाएँ",
+    "ಪ್ರಮಾಣ ಹೆಚ್ಚಿಸಿ",
+    "அளவை அதிகரிக்கவும்",
+    "संख्या वाढवा"
+  ],
+  "order now": [
+    "Order Now",
+    "ఇప్పుడే ఆర్డర్ చేయండి",
+    "अभी ऑर्डर करें",
+    "ಈಗ ಆರ್ಡರ್ ಮಾಡಿ",
+    "இப்போதே ஆர்டர் செய்யுங்கள்",
+    "आता ऑर्डर करा"
+  ],
+  "input order tracker": [
+    "Input Order Tracker",
+    "సామగ్రి ఆర్డర్ స్థితి",
+    "कृषि सामग्री ऑर्डर की स्थिति",
+    "ಕೃಷಿ ಸಾಮಗ್ರಿ ಆರ್ಡರ್ ಸ್ಥಿತಿ",
+    "இடுபொருள் ஆர்டர் நிலை",
+    "निविष्ठा ऑर्डरची स्थिती"
+  ],
+  "confirm delivery address": [
+    "Confirm delivery address",
+    "సరఫరా చిరునామా నిర్ధారించండి",
+    "डिलीवरी का पता पक्का करें",
+    "ವಿತರಣಾ ವಿಳಾಸ ದೃಢಪಡಿಸಿ",
+    "விநியோக முகவரியை உறுதிசெய்யுங்கள்",
+    "वितरणाचा पत्ता निश्चित करा"
+  ],
+  "village address": [
+    "Village address",
+    "గ్రామ చిరునామా",
+    "गाँव का पता",
+    "ಗ್ರಾಮದ ವಿಳಾಸ",
+    "கிராம முகவரி",
+    "गावाचा पत्ता"
+  ],
+  "confirm order": [
+    "Confirm Order",
+    "ఆర్డర్ నిర్ధారించండి",
+    "ऑर्डर पक्का करें",
+    "ಆರ್ಡರ್ ದೃಢಪಡಿಸಿ",
+    "ஆர்டரை உறுதிசெய்யுங்கள்",
+    "ऑर्डर निश्चित करा"
+  ],
+  "cancel": [
+    "Cancel",
+    "రద్దు",
+    "रद्द करें",
+    "ರದ್ದುಮಾಡಿ",
+    "ரத்துசெய்",
+    "रद्द करा"
+  ],
+  "order placed": [
+    "Order Placed",
+    "ఆర్డర్ నమోదైంది",
+    "ऑर्डर दर्ज हुआ",
+    "ಆರ್ಡರ್ ದಾಖಲಾಗಿದೆ",
+    "ஆர்டர் பதிவு செய்யப்பட்டது",
+    "ऑर्डर नोंदवली"
+  ],
+  "dispatched": [
+    "Dispatched",
+    "పంపించారు",
+    "रवाना हुआ",
+    "ರವಾನಿಸಲಾಗಿದೆ",
+    "அனுப்பப்பட்டது",
+    "रवाना झाले"
+  ],
+  "delivered": [
+    "Delivered",
+    "అందించారు",
+    "डिलीवरी हुई",
+    "ತಲುಪಿಸಲಾಗಿದೆ",
+    "வழங்கப்பட்டது",
+    "पोहोचले"
+  ],
+  "dispatch van": [
+    "Dispatch Van",
+    "వ్యాన్ పంపండి",
+    "वैन रवाना करें",
+    "ವ್ಯಾನ್ ರವಾನಿಸಿ",
+    "வாகனத்தை அனுப்புங்கள்",
+    "व्हॅन रवाना करा"
+  ],
+  "mark delivered": [
+    "Mark Delivered",
+    "అందించినట్లు గుర్తించండి",
+    "डिलीवरी पूरी दर्ज करें",
+    "ತಲುಪಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+    "வழங்கியதாகக் குறிக்கவும்",
+    "पोहोचल्याची नोंद करा"
+  ],
+  "no input orders yet.": [
+    "No input orders yet.",
+    "ఇంకా సామగ్రి ఆర్డర్లు లేవు.",
+    "अभी कोई कृषि सामग्री ऑर्डर नहीं है।",
+    "ಇನ್ನೂ ಕೃಷಿ ಸಾಮಗ್ರಿ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.",
+    "இன்னும் இடுபொருள் ஆர்டர்கள் இல்லை.",
+    "अजून निविष्ठांची ऑर्डर नाही."
+  ],
+  "log in to view your input orders.": [
+    "Log in to view your input orders.",
+    "మీ సామగ్రి ఆర్డర్లను చూడటానికి లాగిన్ చేయండి.",
+    "अपने कृषि सामग्री ऑर्डर देखने के लिए लॉग इन करें।",
+    "ನಿಮ್ಮ ಕೃಷಿ ಸಾಮಗ್ರಿ ಆರ್ಡರ್‌ಗಳನ್ನು ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ.",
+    "உங்கள் இடுபொருள் ஆர்டர்களைக் காண உள்நுழையுங்கள்.",
+    "तुमच्या निविष्ठा ऑर्डर पाहण्यासाठी लॉग इन करा."
+  ],
+  "no delivery requests yet.": [
+    "No delivery requests yet.",
+    "ఇంకా సరఫరా అభ్యర్థనలు లేవు.",
+    "अभी कोई डिलीवरी अनुरोध नहीं है।",
+    "ಇನ್ನೂ ವಿತರಣಾ ವಿನಂತಿಗಳಿಲ್ಲ.",
+    "இன்னும் விநியோகக் கோரிக்கைகள் இல்லை.",
+    "अजून वितरण विनंत्या नाहीत."
+  ],
+  "your input order was placed.": [
+    "Your input order was placed.",
+    "మీ సామగ్రి ఆర్డర్ నమోదైంది.",
+    "आपका कृषि सामग्री ऑर्डर दर्ज हो गया।",
+    "ನಿಮ್ಮ ಕೃಷಿ ಸಾಮಗ್ರಿ ಆರ್ಡರ್ ದಾಖಲಾಗಿದೆ.",
+    "உங்கள் இடுபொருள் ஆர்டர் பதிவானது.",
+    "तुमची निविष्ठा ऑर्डर नोंदवली गेली."
+  ],
+  "could not save the order. please try again.": [
+    "Could not save the order. Please try again.",
+    "ఆర్డర్‌ను సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "ऑर्डर सहेजा नहीं जा सका। फिर कोशिश करें।",
+    "ಆರ್ಡರ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "ஆர்டரைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+    "ऑर्डर जतन करता आली नाही. पुन्हा प्रयत्न करा."
+  ]
+});
+  const languages = ['en', 'te', 'hi', 'kn', 'ta', 'mr'];
+  let language = localStorage.getItem('kd-lang');
+  const originals = new WeakMap();
+  const attributes = new WeakMap();
+  window.kdText = (source, values = {}) => {
+    const row = dictionary[source.trim().toLowerCase()];
+    const text = language === "en" ? source : row?.[languages.indexOf(language)] ?? source;
+    return text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+  };
+  window.setKdLang = selected => {
+    language = languages.includes(selected) ? selected : 'en';
+    localStorage.setItem('kd-lang', language);
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-language-select]').forEach(select => { select.value = language; });
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.nodeValue.trim() || node.parentElement.closest('script,style,[data-rendered],[data-language-select]')) continue;
+      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      const original = originals.get(node);
+      node.nodeValue = original.replace(original.trim(), window.kdText(original.trim()));
+    }
+    document.querySelectorAll('[placeholder],[aria-label]').forEach(element => {
+      if (!attributes.has(element)) attributes.set(element, Object.fromEntries(
+        ['placeholder', 'aria-label'].filter(name => element.hasAttribute(name)).map(name => [name, element.getAttribute(name)])
+      ));
+      for (const [name, original] of Object.entries(attributes.get(element))) {
+        element.setAttribute(name, window.kdText(original));
+      }
+    });
+    document.dispatchEvent(new Event('kd-language'));
+  };
+  window.setKdLang(language);
+})();
+})();
+</script>
+<script>
+(() => {
+  const numberLocale = () => document.documentElement.lang + '-IN';
+  const formatNumber = n => new Intl.NumberFormat(numberLocale()).format(n);
+  const money = n => new Intl.NumberFormat(numberLocale(), {style:'currency', currency:'INR', minimumFractionDigits:0, maximumFractionDigits:2}).format(Number(n) || 0);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pageOpenedAt = Date.now();
+  const samples = [
+    {id:'KD-2041',name:'Lakshmi Devi',village:'Warangal',state:'Telangana',crop:'Chilli',quantity:8,price:14800,status:'truck',sample:true,farmerPhone:'0000002814',created:'Today, 9:42 AM',truck:{vehicle:'TS 03 AB 1042',driver:'Ravi Kumar'}},
+    {id:'KD-2040',name:'Ramesh Kumar',village:'Guntur',state:'Andhra Pradesh',crop:'Cotton',quantity:12,price:7200,status:'open',sample:true,farmerPhone:'0000004321',created:'Today, 8:15 AM'},
+    {id:'KD-2039',name:'Vijay Patil',village:'Nashik',state:'Maharashtra',crop:'Red Gram',quantity:20,price:6800,status:'pickup',sample:true,farmerPhone:'0000006052',created:'Today, 7:50 AM',truck:{vehicle:'MH 15 AB 2050',driver:'Sanjay Patil'}},
+    {id:'KD-2038',name:'Basavaraj H',village:'Hubballi',state:'Karnataka',crop:'Paddy',quantity:15,price:2350,status:'paid',sample:true,farmerPhone:'0000001148',created:'Yesterday, 4:30 PM'}
+  ];
+  const statusInfo = {open:{label:'Listed',class:'bg-amber-50 text-amber-700',step:0},truck:{label:'Assigned',class:'bg-blue-50 text-blue-700',step:1},pickup:{label:'Picked Up',class:'bg-violet-50 text-violet-700',step:2},paid:{label:'Paid',class:'bg-emerald-50 text-emerald-700',step:3}};
+  const $ = s => document.querySelector(s);
+  const t = window.kdText;
+  const label = (source, values) => esc(t(source, values));
+  const validPhone = phone => /^[0-9]{10}$/.test(phone);
+  const orderKey = 'kd-orders';
+  const autoKey = 'kd-autopilot';
+  const autopilotOn = () => localStorage.getItem(autoKey) !== 'off';
+  const isManaged = order => order.autopilot === true && autopilotOn();
+  const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
+  const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
+    Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500};
+  const advertisedCrops = ['Cotton', 'Paddy', 'Red Gram', 'Chilli', 'Maize'];
+  const harvestFields = $('#farmerForm').elements;
+  let rateDay;
+  let mandiRates = {};
+
+  function hash(text) {
+    let hashValue = 2166136261;
+    for (const char of text) hashValue = Math.imul(hashValue ^ char.codePointAt(0), 16777619);
+    return hashValue >>> 0;
+  }
+
+  function estimatedRate(crop, day) {
+    const season = Math.sin(day / 22 + hash(crop) % 31) * 0.045;
+    const demand = (hash(crop + ':' + day) % 101 - 50) / 2000;
+    return Math.round(mandiBaselines[crop] * (1 + season + demand));
+  }
+
+  function refreshMandiRates() {
+    const today = rateDateFormat.format(new Date());
+    if (today === rateDay) return false;
+    rateDay = today;
+    const day = Date.parse(today) / 86400000;
+    mandiRates = Object.fromEntries(Object.keys(mandiBaselines).map(crop => {
+      const rate = estimatedRate(crop, day);
+      const previous = estimatedRate(crop, day - 1);
+      return [crop, {rate, trend:(rate / previous - 1) * 100}];
+    }));
+    return true;
+  }
+
+  function renderEstimate() {
+    const rate = mandiRates[harvestFields.crop.value].rate;
+    const quantity = harvestFields.quantity.valueAsNumber;
+    $('#aiEstimateRate').textContent = t("Today's mandi rate: {rate} per quintal", {rate:money(rate)});
+    $('#aiEstimatePayout').textContent = quantity > 0
+      ? t('Estimated payout: {payout}', {payout:money(quantity * rate)})
+      : t('Enter quintals to estimate your payout.');
+  }
+
+  function renderRates() {
+    refreshMandiRates();
+    const cards = advertisedCrops.map(crop => {
+      const {rate, trend} = mandiRates[crop];
+      const percentage = new Intl.NumberFormat(numberLocale(), {style:'percent', signDisplay:'exceptZero', minimumFractionDigits:1, maximumFractionDigits:1}).format(trend / 100);
+      const demand = trend >= 1.5 ? 'High demand' : trend <= -1.5 ? 'Lower demand' : 'Steady demand';
+      return `<div><dt class="text-sm text-slate-600">${label(crop)}</dt><dd class="font-bold text-leaf-800">${esc(money(rate))}</dd><dd class="text-xs font-semibold ${trend < 0 ? 'text-amber-800' : 'text-leaf-700'}">${esc(percentage)} · ${label(demand)}</dd></div>`;
+    }).join('');
+    $('#farmerRates').innerHTML = $('#buyerRates').innerHTML = cards;
+    renderEstimate();
+  }
+
+  $('#farmerForm').addEventListener('input', renderEstimate);
+  $('#farmerForm').addEventListener('change', renderEstimate);
+  window.addEventListener('focus', renderRates);
+
+  document.querySelectorAll('[data-autopilot]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!session) return;
+      localStorage.setItem(autoKey, autopilotOn() ? 'off' : 'on');
+      render();
+      processFulfillment();
+    });
+  });
+
+  function renderAutopilot() {
+    const enabled = autopilotOn();
+    document.querySelectorAll('[data-autopilot]').forEach(button => {
+      button.setAttribute('aria-pressed', enabled);
+      button.textContent = t(enabled ? 'Automatic input delivery: On' : 'Automatic input delivery: Off');
+    });
+  }
+
+  const roleKey = 'userRole';
+  const farmerPhoneKey = 'farmerPhone';
+  const buyerPhoneKey = 'userPhone';
+  const legacyPhoneKey = 'kd-farmer-phone';
+  function readSession() {
+    const role = localStorage.getItem(roleKey);
+    if (role !== 'farmer' && role !== 'buyer') return null;
+    const phone = localStorage.getItem(role === 'farmer' ? farmerPhoneKey : buyerPhoneKey);
+    return validPhone(phone) ? {role, phone} : null;
+  }
+  function readOrders() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(orderKey));
+      if (Array.isArray(stored)) return stored;
+    } catch { /* Recover sample data if stored JSON is invalid. */ }
+    return samples;
+  }
+  let orders = readOrders();
+  if (orders === samples) localStorage.setItem(orderKey, JSON.stringify(samples));
+  let session = readSession();
+  let farmerPhone = session?.role === 'farmer' ? session.phone : '';
+  let otp, error, notice;
+  let verifiedPhone = '';
+  let rolePrompt = '';
+  function saveOrders(next) {
+    localStorage.setItem(orderKey, JSON.stringify(next));
+    orders = next;
+    render();
+  }
+  function toast(source, values) {
+    notice = {source, values};
+    const box = $('#toast');
+    box.textContent = t(source, values);
+    box.classList.remove('hidden');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => box.classList.add('hidden'), 2800);
+  }
+  function loginText() {
+    $('#phoneBadge').hidden = !session;
+    $('#phoneBadge').textContent = session
+      ? t(session.role === 'farmer' ? '👨‍🌾 Farmer: +91 {phone}' : '🏭 Buyer: +91 {phone}', session) : '';
+    $('#switchNumber').textContent = t(session ? 'Switch Number / Logout' : 'Log in');
+    $('#roleQuestion').textContent = rolePrompt ? t(rolePrompt) : '';
+    $('#kdSmsText').textContent = otp ? t('Simulated SMS: Your KisanDirect OTP is {code}', otp) : '';
+    $('#loginError').textContent = error ? t(error) : '';
+  }
+  function showRolePrompt(prompt) {
+    rolePrompt = prompt;
+    $('#loginCredentials').hidden = Boolean(prompt);
+    $('#loginRole').hidden = !prompt;
+    loginText();
+    if (prompt) $('#roleQuestion').focus();
+  }
+  function showLogin(open) {
+    $('#login-overlay').hidden = !open;
+    $('#appShell').hidden = open;
+    $('#appShell').inert = open;
+    otp = error = undefined;
+    verifiedPhone = '';
+    $('#kdPhoneInput').value = $('#kdOtpInput').value = '';
+    $('#kdOtpWrap').hidden = true;
+    showRolePrompt('');
+    $(open ? '#login-title' : '#switchNumber').focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  $('#switchNumber').onclick = () => {
+    localStorage.removeItem(roleKey);
+    localStorage.removeItem(farmerPhoneKey);
+    localStorage.removeItem(buyerPhoneKey);
+    localStorage.removeItem(legacyPhoneKey);
+    session = null;
+    farmerPhone = '';
+    resetCart();
+    $('#farmerForm').reset();
+    $('#orderFilter').value = 'all';
+    $('#cropFilter').value = '';
+    $('#villageFilter').value = '';
+    routeAccount();
+    render();
+    showLogin(true);
+  };
+  $('#login-overlay').onkeydown = event => {
+    if (event.key === 'Enter' && event.target.matches('input')) {
+      event.preventDefault();
+      $(event.target.id === 'kdPhoneInput' ? '#sendOtp' : '#verifyOtp').click();
+    }
+  };
+  $('#sendOtp').onclick = () => {
+    if ($('#login-overlay').hidden || rolePrompt) return;
+    const phone = $('#kdPhoneInput').value.trim();
+    if (!validPhone(phone)) {
+      error = 'Please enter a valid 10-digit mobile number';
+      loginText();
+      return;
+    }
+    otp = {phone, code:String(Math.floor(1000 + Math.random() * 9000))};
+    error = undefined;
+    $('#kdOtpWrap').hidden = false;
+    $('#kdOtpInput').value = '';
+    loginText();
+    $('#kdOtpInput').focus();
+  };
+  $('#verifyOtp').onclick = () => {
+    if ($('#login-overlay').hidden || rolePrompt) return;
+    if (!otp || otp.phone !== $('#kdPhoneInput').value.trim()) {
+      error = 'Send an OTP to this mobile number first.';
+    } else if (otp.code !== $('#kdOtpInput').value.trim()) {
+      error = 'Enter the OTP shown in the SMS banner.';
+    } else {
+      verifiedPhone = otp.phone;
+      otp = error = undefined;
+      $('#kdOtpInput').value = '';
+      showRolePrompt('Are you a farmer?');
+      return;
+    }
+    loginText();
+  };
+  $('#roleNo').onclick = () => {
+    if (!verifiedPhone) return;
+    error = undefined;
+    if (rolePrompt === 'Are you a farmer?') showRolePrompt('Proceed with Buyer / Mill Account?');
+    else showLogin(true);
+  };
+  $('#roleYes').onclick = () => {
+    if (!verifiedPhone || !rolePrompt) return;
+    const role = rolePrompt === 'Are you a farmer?' ? 'farmer' : 'buyer';
+    const phone = verifiedPhone;
+    try {
+      if (role === 'farmer') {
+        const guestCart = readCart('');
+        if (guestCart.length) {
+          const mergedCart = guestCart.reduce((items, item) => addCartQuantity(items, item.productId, item.quantity), readCart(phone));
+          localStorage.setItem(cartKey(phone), JSON.stringify(mergedCart));
+          localStorage.removeItem(cartKey(''));
+        }
+      }
+      localStorage.setItem(role === 'farmer' ? farmerPhoneKey : buyerPhoneKey, phone);
+      localStorage.removeItem(role === 'farmer' ? buyerPhoneKey : farmerPhoneKey);
+      localStorage.removeItem(legacyPhoneKey);
+      localStorage.setItem(roleKey, role);
+    } catch {
+      error = 'Could not save your session. Please try again.';
+      loginText();
+      return;
+    }
+    session = {role, phone};
+    farmerPhone = role === 'farmer' ? phone : '';
+    cart = readCart(farmerPhone);
+    if (role === 'buyer') checkoutLogin = false;
+    showLogin(false);
+    routeAccount();
+    renderCart();
+    render();
+    resumeCartCheckout();
+  };
+  const empty = msg => '<p class="rounded-xl bg-stone-50 p-4 text-sm text-slate-500">' + label(msg) + '</p>';
+  function createdLabel(value) {
+    const locale = document.documentElement.lang + '-IN';
+    const timeLabel = date => esc(date.toLocaleTimeString(locale, {hour:'numeric', minute:'2-digit', hour12:false}));
+    if (typeof value !== 'number') {
+      const [day, hours, minutes, period] = (value || '').match(/^(.+?), (\d+):(\d+) (AM|PM)$/)?.slice(1) ?? [];
+      if (!day) return label('Just now');
+      return label(day) + ', ' + timeLabel(new Date(2000, 0, 1, Number(hours) % 12 + (period === 'PM' ? 12 : 0), Number(minutes)));
+    }
+    const now = new Date();
+    if (now.getTime() - value < 60000) return label('Just now');
+    const date = new Date(value);
+    if (date.toDateString() === now.toDateString()) return label('Today') + ', ' + timeLabel(date);
+    now.setDate(now.getDate() - 1);
+    if (date.toDateString() === now.toDateString()) return label('Yesterday') + ', ' + timeLabel(date);
+    return esc(date.toLocaleDateString(locale));
+  }
+  const cropStages = Object.values(statusInfo);
+  const cropActions = {
+    truck:{action:'pickup', next:'pickup', text:'📦 Confirm Truck Pickup (Scan)'},
+    pickup:{action:'paid', next:'paid', text:'💰 Confirm Payment Sent (Mark Paid)'}
+  };
+  const pickupVerified = "Pickup verified • Payment processing within 30 mins";
+
+  function cropAssignmentDetails(order) {
+    const truck = order.assignment ?? order.truck;
+    if (!truck || order.status === "open") return "";
+    const windowStart = truck.pickupStart;
+    const dateFormat = new Intl.DateTimeFormat(numberLocale(), {
+      timeZone:"Asia/Kolkata", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"
+    });
+    const schedule = Number.isFinite(windowStart)
+      ? label("Scheduled pickup: {window} (IST)", {window:dateFormat.formatRange(windowStart, windowStart + pickupWindowLength)})
+      : label("Pickup window pending");
+    return `<p class="mt-3 text-xs font-bold text-leaf-800">🚚 ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>
+      ${order.status === "truck" ? `<p class="mt-1 text-xs text-slate-600">${schedule}</p>` : ""}`;
+  }
+
+  function card(o, buyer = false) {
+    const si = statusInfo[o.status];
+    const progress = buyer ? "" : `<ol class="delivery-progress crop-progress mt-4">${cropStages.map(stage =>
+      `<li class="${stage.step <= si.step ? "reached" : ""}" ${stage === si ? 'aria-current="step"' : ""}>${label(stage.label)}</li>`
+    ).join("")}</ol>`;
+    const next = cropActions[o.status];
+    const action = next ? `<button type="button" data-action="${next.action}" data-id="${esc(o.id)}" class="market-action">${label(next.text)}</button>` : "";
+    return `<article class="rounded-2xl border border-stone-100 bg-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-leaf-50 text-lg">${o.crop==='Cotton'?'☁️':o.crop==='Chilli'?'🌶️':'🌾'}</span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${esc(o.name)}</h4><span class="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">${esc(o.id)}</span></div><p class="mt-0.5 text-xs text-slate-500">📍 ${esc(o.village)}${o.state?' — '+esc(o.state):''} <span class="mx-1 text-stone-300">•</span>${createdLabel(o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold text-slate-800">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="text-slate-500">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="text-slate-400">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${o.status === "pickup" ? automationNote(pickupVerified) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3"><span class="text-xs text-slate-400">📱 ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action}</div>`:progress}</article>`;
+  }
+  function render(){
+    renderAutopilot();
+    renderRates();
+    const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && o.farmerPhone === farmerPhone) : [];
+    $("#farmerOrders").innerHTML = seller.length ? seller.reverse().map(o => card(o)).join("")
+      : empty(validPhone(farmerPhone) ? "No orders yet. List your first crop to get started." : "Log in to view your orders and list a crop.");
+    const active = seller.filter(o => o.status !== "paid").length;
+    $("#activeCount").textContent = t("{count} active", {count:active});
+    renderInputOrders();
+    if (session?.role !== 'buyer') {
+      $('#buyerOrders').replaceChildren();
+      $('#villageSummary').replaceChildren();
+      return;
+    }
+    const open = orders.filter(order => order.status === 'open');
+    $('#statOpen').textContent = formatNumber(orders.filter(order => order.status === 'open' || order.status === 'truck').length);
+    $('#statQuantity').textContent = formatNumber(orders.reduce((sum, order) => sum + Number(order.quantity), 0));
+    $('#statValue').textContent = money(orders.reduce((sum, order) => sum + order.quantity * order.price, 0));
+    const villages=Object.create(null);open.forEach(o=>{if(!villages[o.village])villages[o.village]={qty:0,crops:{}};villages[o.village].qty+=Number(o.quantity);villages[o.village].crops[o.crop]=(villages[o.village].crops[o.crop]||0)+Number(o.quantity)});
+    const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold">📍 ${esc(v)}</span><span class="text-sm font-extrabold text-leaf-700">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md bg-stone-100 px-2 py-1 text-[10px] font-semibold text-slate-600">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
+    renderCropFilter();
+    renderBuyerOrders();
+  }
+
+  function renderCropFilter() {
+    const filter = $('#cropFilter');
+    const selected = filter.value;
+    const crops = new Set([...$('#farmerForm [name="crop"]').options].map(option => option.value));
+    orders.forEach(order => crops.add(order.crop));
+    filter.replaceChildren(new Option(t('All crops'), ''), ...[...crops].map(crop => new Option(t(crop), crop)));
+    filter.value = crops.has(selected) ? selected : '';
+  }
+
+  function renderBuyerOrders() {
+    if (session?.role !== 'buyer') return;
+    const status = $('#orderFilter').value;
+    const crop = $('#cropFilter').value;
+    const village = $('#villageFilter').value.trim().normalize().toLocaleLowerCase();
+    const statuses = {open:['open'], active:['truck', 'pickup'], done:['paid']};
+    const shown = orders.filter(order =>
+      (status === 'all' || statuses[status].includes(order.status)) &&
+      (!crop || order.crop === crop) &&
+      (!village || order.village.normalize().toLocaleLowerCase().includes(village))
+    );
+    $('#buyerOrders').innerHTML = shown.length ? shown.reverse().map(order => card(order, true)).join('') : empty('No orders in this view.');
+  }
+  $('#quickSms').addEventListener('click',()=>{ $('#smsText').value='Ramesh, Warangal, 12 Quintals Cotton';$('#smsForm [name="phone"]').value='9876543210';$('#smsText').focus() });
+  $('#smsForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const raw=d.get('message').trim();const match=raw.match(/^\s*([^,]+),\s*([^,]+),\s*(\d+(?:\.\d+)?)\s*(?:quintals?\s*)?(.+?)\s*$/i);const box=$('#smsFeedback');box.classList.remove('hidden','bg-rose-50','text-rose-700','bg-emerald-50','text-emerald-800');if(!match){box.classList.add('bg-rose-50','text-rose-700');box.textContent='We could not read that message. Use: Name, Village, 12 Quintals Cotton';return}const cropName=match[4].trim().toLowerCase();const aliases={Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};const crop=Object.keys(aliases).find(c=>aliases[c].some(a=>cropName.includes(a.toLowerCase())));if(!crop){box.classList.add('bg-rose-50','text-rose-700');box.textContent='Crop not recognized. Please use Cotton, Kandulu or Mirchi.';return}const o=addOrder({name:match[1].trim(),village:match[2].trim(),quantity:match[3],crop:crop[0].toUpperCase()+crop.slice(1),phone:d.get('phone'),source:'sms'});box.classList.add('bg-emerald-50','text-emerald-800');box.innerHTML=`✓ Pickup request <strong>${esc(o.id)}</strong> received for ${esc(o.quantity)} quintals of ${esc(o.crop)} from ${esc(o.village)}. It is now visible to buyers.`;e.currentTarget.reset();toast('SMS received. New pickup order created.');});
+  $('#orderFilter').addEventListener('change', renderBuyerOrders);
+  $('#cropFilter').addEventListener('change', renderBuyerOrders);
+  $('#villageFilter').addEventListener('input', renderBuyerOrders);
+
+  const catalog = [
+    {id:'urea', category:'fertilizer', icon:'🪴', name:'Neem-Coated Urea', size:45, measure:'kg', pack:'bag', price:266, market:290},
+    {id:'dap', category:'fertilizer', icon:'🌿', name:'DAP Fertilizer', size:50, measure:'kg', pack:'bag', price:1350, market:1500},
+    {id:'paddy', category:'seeds', icon:'🌾', name:'Certified Paddy Seeds – BPT 5204', size:10, measure:'kg', pack:'bag', price:580, market:650},
+    {id:'cotton', category:'seeds', icon:'☁️', name:'Bt Cotton Hybrid Seeds', size:450, measure:'g', pack:'packet', price:864, market:950},
+    {id:'tur', category:'seeds', icon:'🌱', name:'Red Gram / Tur High-Yield Seeds', size:5, measure:'kg', pack:'bag', price:650, market:750},
+    {id:'neem', category:'protection', icon:'🍃', name:'Organic Bio-Pesticide / Neem Oil', size:1, measure:'Litre', price:340, market:400}
+  ];
+  const inputPrefix = 'kd-input-order:';
+  const deliveryStates = ['Order Placed', 'Dispatched', 'Delivered'];
+  const quantities = new Map();
+  let cart = readCart(farmerPhone);
+  const checkout = $('#inputCheckout');
+  const inputForm = $('#inputForm');
+  const addressFields = ['name', 'village', 'districtState', 'pincode'];
+  const paymentMethods = ['Pay Online', 'Pay Cash'];
+  const fields = inputForm.elements;
+  const onlinePayment = $('#onlinePayment');
+  let processingPayment = false;
+  let upiFeedback = '';
+  let checkoutError = '';
+  let category = 'all';
+  let checkoutLogin = false;
+
+  const packSize = product => [product.size, label(product.measure), product.pack && label(product.pack)].filter(Boolean).join(' ');
+  const quantityOf = id => quantities.get(id) ?? 1;
+  const productById = id => catalog.find(product => product.id === id);
+  const subtotal = item => item.quantity * item.unitPrice;
+  const totalOf = items => items.reduce((total, item) => total + subtotal(item), 0);
+
+  function cartKey(phone) {
+    return 'kd-cart:' + (validPhone(phone) ? phone : 'guest');
+  }
+
+  function readCart(phone) {
+    try {
+      const items = JSON.parse(localStorage.getItem(cartKey(phone)));
+      if (!Array.isArray(items)) return [];
+      return items.flatMap(item => {
+        const product = item && catalog.find(entry => entry.id === item.productId);
+        return product && Number.isSafeInteger(item.quantity) && item.quantity > 0
+          ? [{productId:product.id, quantity:item.quantity, unitPrice:product.price}] : [];
+      });
+    } catch {
+      return [];
+    }
+  }
+
+  function addCartQuantity(items, productId, delta) {
+    const existing = items.find(item => item.productId === productId);
+    if (existing) return items.map(item => item === existing
+      ? {...item, quantity:Math.max(1, item.quantity + delta)} : item);
+    return [...items, {productId, quantity:delta, unitPrice:productById(productId).price}];
+  }
+
+  function saveCart(items) {
+    try {
+      localStorage.setItem(cartKey(farmerPhone), JSON.stringify(items));
+    } catch {
+      const message = 'Could not save the cart. Please try again.';
+      if (checkout.open) {
+        checkoutError = message;
+        renderPayment();
+      }
+      else toast(message);
+      return false;
+    }
+    checkoutError = '';
+    cart = items;
+    renderCart();
+    return true;
+  }
+
+  function renderProducts() {
+    $('#products').innerHTML = catalog.filter(product => category === 'all' || category === product.category).map(product => `
+      <article class="product-card" data-category="${product.category}" data-product="${product.id}">
+        <div class="product-art" aria-hidden="true">${product.icon}</div>
+        <h3>${label(product.name)}</h3>
+        <p class="product-meta">${packSize(product)}</p>
+        <span class="product-price">${money(product.price)}</span>
+        <span class="saving">${label('Save {amount}', {amount:money(product.market - product.price)})}</span>
+        <div class="quantity">
+          <button type="button" data-delta="-1" aria-label="${label('Decrease quantity')}" ${quantityOf(product.id) === 1 ? 'disabled' : ''}>−</button>
+          <output aria-live="polite">${quantityOf(product.id)}</output>
+          <button type="button" data-delta="1" aria-label="${label('Increase quantity')}" ${quantityOf(product.id) === 999 ? 'disabled' : ''}>+</button>
+        </div>
+        <button type="button" class="market-action" data-add-to-cart>${label('Add to Cart')}</button>
+      </article>`).join('');
+  }
+
+  function readInputOrder(key) {
+    try {
+      const order = JSON.parse(localStorage.getItem(key));
+      if (!order || !deliveryStates[order.step]) return null;
+      const {productId, quantity, unitPrice} = order;
+      const items = order.items ?? [{productId, quantity, unitPrice}];
+      if (!Array.isArray(items) || !items.length || !items.every(item => item && productById(item.productId))) return null;
+      return {...order, items};
+    } catch {
+      return null;
+    }
+  }
+
+  function inputCard(order, partner) {
+    const action = order.step === 0 ? 'Dispatch Van' : 'Mark Delivered';
+    const address = typeof order.address === 'string' ? order.address
+      : addressFields.map(field => order.address?.[field]).filter(Boolean).join(', ');
+    return `<article class="delivery-card">
+      <span class="delivery-state">${label(deliveryStates[order.step])}</span>
+      <h3>${label('Agri-Input Order')}</h3>
+      <ul class="space-y-2">${order.items.map(item => `<li>${inputItemDetails(item)}</li>`).join('')}</ul>
+      <p class="product-meta">📍 ${esc(address)}</p>
+      ${order.paymentMethod ? `<span class="delivery-state">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</span>` : ''}
+      ${order.assignment ? assignmentBadge(order.assignment) : ''}
+      ${order.autoCompleted ? automationNote('Delivery recorded automatically') : ''}
+      ${partner ? `<p class="product-meta">📱 +91 ${esc(order.farmerPhone)}</p>` : ''}
+      <p class="font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
+      ${partner ? (order.step < 2 && !isManaged(order) ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-step="${order.step}">${label(action)}</button>` : '') : `
+        <ol class="delivery-progress">${deliveryStates.map((state, step) => `<li class="${step <= order.step ? 'reached' : ''}" ${step === order.step ? 'aria-current="step"' : ''}>${label(state)}</li>`).join('')}</ol>`}
+    </article>`;
+  }
+
+  const fleet = {
+    truck:[['TS-07-UB-4821','Ravi Kumar'], ['TS-08-UC-3196','Lakshmi Rao'], ['AP-39-TA-5928','Suresh Reddy'], ['MH-15-FV-7461','Sanjay Patil']],
+    van:[['TS-09-UD-2604','Anil Kumar'], ['TS-07-UA-8452','Kavitha Rao'], ['KA-25-MC-3781','Basavaraj Hegde'], ['AP-16-TD-6259','Vijay Babu']]
+  };
+  const dispatchDelay = 5000;
+  const pickupWindowLength = 2 * 60 * 60 * 1000;
+  const completionDelay = 12000;
+
+  function assignmentBadge(assignment) {
+    return `<p class="mt-3 rounded-lg bg-leaf-50 px-3 py-2 text-xs font-bold text-leaf-800">${label('Vehicle assigned: {vehicle} • {distance} km away', {...assignment, distance:formatNumber(assignment.distance)})} · ${label('Driver: {driver}', assignment)}</p>`;
+  }
+
+  function automationNote(message) {
+    return `<p class="mt-2 text-xs font-semibold text-leaf-700">${label(message)}</p>`;
+  }
+
+  function nearestAvailableVehicle(type, village, occupied, now) {
+    const nearest = fleet[type]
+      .filter(([vehicle]) => !occupied.has(vehicle))
+      .map(([vehicle, driver]) => ({vehicle, driver, distance:(12 + hash(village.normalize().toLowerCase() + vehicle) % 74) / 10}))
+      .sort((a, b) => a.distance - b.distance)[0];
+    if (!nearest) return null;
+    occupied.add(nearest.vehicle);
+    return {...nearest, assignedAt:now};
+  }
+
+  function readyToComplete(order, now) {
+    return now >= Math.max(order.created + completionDelay,
+      (order.assignment?.assignedAt ?? order.created) + completionDelay - dispatchDelay);
+  }
+
+  function advanceCropOrders(latest, now) {
+    const occupied = new Set(latest.filter(order => order.status === 'truck')
+      .map(order => order.assignment?.vehicle ?? order.truck?.vehicle));
+    let changed = false;
+    const updated = latest.map(order => {
+      if (order.status !== 'open') return order;
+      const listedAt = order.sample ? pageOpenedAt : order.created;
+      if (!Number.isFinite(listedAt) || now < listedAt + dispatchDelay) return order;
+      const assignment = nearestAvailableVehicle('truck', order.village, occupied, now);
+      if (!assignment) return order;
+      const hour = 60 * 60 * 1000;
+      const indiaOffset = 5.5 * hour;
+      assignment.pickupStart = Math.ceil((now + hour + indiaOffset) / hour) * hour - indiaOffset;
+      changed = true;
+      return {...order, status:'truck', truck:assignment, assignment};
+    });
+    if (changed) {
+      localStorage.setItem(orderKey, JSON.stringify(updated));
+      orders = updated;
+    }
+    return changed;
+  }
+
+  function advanceInputOrders(inputOrders, now) {
+    const occupied = new Set(inputOrders.filter(order => order.step === 1).map(order => order.assignment?.vehicle));
+    let changed = false;
+    function write(order) {
+      localStorage.setItem(inputPrefix + order.id, JSON.stringify(order));
+      changed = true;
+    }
+    inputOrders.filter(order => order.autopilot && order.step === 1 && readyToComplete(order, now)).forEach(order => {
+      occupied.delete(order.assignment?.vehicle);
+      write({...order, step:2, status:deliveryStates[2], autoCompleted:true});
+    });
+    inputOrders.slice().reverse().filter(order => order.autopilot && order.step === 0 && now >= order.created + dispatchDelay).forEach(order => {
+      const village = typeof order.address === 'string' ? order.address : order.address?.village ?? '';
+      const assignment = nearestAvailableVehicle('van', village, occupied, now);
+      if (assignment) write({...order, step:1, status:deliveryStates[1], assignment});
+    });
+    return changed;
+  }
+
+  function processFulfillment() {
+    if (refreshMandiRates()) renderRates();
+    const now = Date.now();
+    const cropsChanged = advanceCropOrders(readOrders(), now);
+    const inputsChanged = autopilotOn() && advanceInputOrders(listInputOrders(), now);
+    if (cropsChanged || inputsChanged) render();
+  }
+
+  function listInputOrders() {
+    return Object.keys(localStorage).filter(key => key.startsWith(inputPrefix))
+      .map(readInputOrder).filter(Boolean).sort((a,b) => (b.created || 0) - (a.created || 0));
+  }
+
+  function renderInputOrders() {
+    const inputOrders = listInputOrders();
+    $('#statDeliveries').textContent = formatNumber(inputOrders.filter(order => order.step < 2).length);
+    const mine = validPhone(farmerPhone) ? inputOrders.filter(order => order.farmerPhone === farmerPhone) : [];
+    $('#myInputOrdersCount').textContent = t('My Orders ({count})', {count:mine.length});
+    $('#inputOrders').innerHTML = mine.length ? mine.map(order => inputCard(order, false)).join('')
+      : empty(validPhone(farmerPhone) ? 'No input orders yet.' : 'Log in to view your input orders.');
+    $('#deliveryOrders').innerHTML = session?.role !== 'buyer' ? ''
+      : inputOrders.length ? inputOrders.map(order => inputCard(order, true)).join('') : empty('No delivery requests yet.');
+  }
+
+  let trackerHighlightTimer;
+  $('#myInputOrders').onclick = () => {
+    const tracker = $('#inputTracker');
+    const header = $('.market-header');
+    const headerOffset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('#inputTrackerTitle').focus({preventScroll:true});
+    window.scrollTo({top:window.scrollY + tracker.getBoundingClientRect().top - headerOffset - 16,
+      behavior:reducedMotion ? 'instant' : 'smooth'});
+    clearTimeout(trackerHighlightTimer);
+    tracker.classList.remove('tracker-highlight');
+    void tracker.offsetWidth;
+    tracker.classList.add('tracker-highlight');
+    trackerHighlightTimer = setTimeout(() => tracker.classList.remove('tracker-highlight'), 2400);
+  };
+
+  function inputItemDetails(item) {
+    const product = productById(item.productId);
+    return `<p class="font-bold">${label(product.name)}</p>
+      <p class="product-meta">${esc(item.quantity)} × ${packSize(product)} · ${money(subtotal(item))}</p>`;
+  }
+
+  function renderCart() {
+    const items = cart;
+    const count = items.reduce((sum, item) => sum + item.quantity, 0);
+    $('#cartCount').textContent = t('Cart ({count})', {count});
+    $('#cartItems').innerHTML = items.length ? items.map(item => `<li class="cart-item" data-cart-product="${item.productId}">
+      <div>${inputItemDetails(item)}</div>
+      <div class="quantity">
+        <button type="button" data-delta="-1" aria-label="${label('Decrease quantity')} · ${label(productById(item.productId).name)}" ${item.quantity <= 1 ? 'disabled' : ''}>−</button>
+        <output aria-live="polite">${item.quantity}</output>
+        <button type="button" data-delta="1" aria-label="${label('Increase quantity')} · ${label(productById(item.productId).name)}">+</button>
+      </div>
+      <button type="button" data-remove="${item.productId}" aria-label="${label('Remove')} · ${label(productById(item.productId).name)}"><span aria-hidden="true">🗑</span> ${label('Remove')}</button>
+    </li>`).join('') : `<li>${empty('Your cart is empty.')}</li>`;
+    $('#cartTotal').textContent = t('Grand Total {price}', {price:money(totalOf(items))});
+    $('#checkoutTotal').textContent = $('#cartTotal').textContent;
+    $('#buyCart').disabled = !items.length;
+    renderPayment();
+  }
+
+  function renderPayment() {
+    const online = fields.paymentMethod.value === 'Pay Online';
+    onlinePayment.toggleAttribute('data-open', online);
+    onlinePayment.inert = !online;
+    onlinePayment.querySelectorAll('[data-mode]').forEach(details => {
+      details.hidden = details.dataset.mode !== fields.onlineMode.value;
+    });
+    $('#confirmInputLabel').textContent = processingPayment ? t('Processing Payment...')
+      : online ? t('Pay {price} & Confirm Order', {price:money(totalOf(cart))}) : t('Confirm Order');
+    $('#paymentSpinner').hidden = !processingPayment;
+    $('#confirmInputOrder').disabled = processingPayment;
+    $('#backToCart').disabled = processingPayment;
+    $('#cancelInput').disabled = processingPayment;
+    inputForm.querySelectorAll(':scope > fieldset').forEach(fieldset => { fieldset.disabled = processingPayment; });
+    $('#checkoutError').textContent = checkoutError ? t(checkoutError) : '';
+    $('#upiFeedback').textContent = upiFeedback ? t(upiFeedback) : '';
+  }
+
+  function resetCart() {
+    if (checkout.open) checkout.close();
+    checkoutLogin = false;
+    cart = readCart(farmerPhone);
+    quantities.clear();
+    inputForm.reset();
+    upiFeedback = '';
+    checkoutError = '';
+    renderProducts();
+    renderCart();
+  }
+
+  function resumeCartCheckout() {
+    if (!checkoutLogin) return;
+    checkoutLogin = false;
+    $('#openCart').click();
+    if (validPhone(farmerPhone)) beginCheckout();
+  }
+
+  function showCartStep(showForm) {
+    $('#cartStep').hidden = showForm;
+    inputForm.hidden = !showForm;
+    const title = showForm ? 'checkoutStepTitle' : 'checkoutTitle';
+    checkout.setAttribute('aria-labelledby', title);
+    $('.checkout-card').scrollTop = 0;
+    checkoutError = '';
+    renderPayment();
+    $('#' + title).focus({preventScroll:true});
+  }
+
+  function beginCheckout() {
+    if (!cart.length) return;
+    if (!validPhone(farmerPhone)) {
+      checkoutLogin = true;
+      checkout.close();
+      showLogin(true);
+      return;
+    }
+    const saved = listInputOrders().find(order => order.farmerPhone === farmerPhone && order.address)?.address;
+    const savedFields = typeof saved === 'string' ? {village:saved} : saved;
+    addressFields.forEach(field => {
+      const input = inputForm.elements.namedItem(field);
+      if (!input.value) input.value = savedFields?.[field] ?? '';
+    });
+    showCartStep(true);
+  }
+
+  $('#storeFilters').addEventListener('click', event => {
+    const button = event.target.closest('button[data-category]');
+    if (!button) return;
+    category = button.dataset.category;
+    $('#storeFilters').querySelectorAll('button').forEach(filter => filter.setAttribute('aria-pressed', filter === button));
+    renderProducts();
+  });
+
+  $('#products').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const card = button.closest('[data-product]');
+    const id = card.dataset.product;
+    if (button.hasAttribute('data-add-to-cart')) {
+      if (saveCart(addCartQuantity(readCart(farmerPhone), id, quantityOf(id)))) toast('Added to cart.');
+      return;
+    }
+    const quantity = Math.max(1, Math.min(999, quantityOf(id) + Number(button.dataset.delta)));
+    quantities.set(id, quantity);
+    card.querySelector('output').value = quantity;
+    card.querySelector('[data-delta="-1"]').disabled = quantity === 1;
+    card.querySelector('[data-delta="1"]').disabled = quantity === 999;
+    if (button.disabled) card.querySelector('.quantity button:not(:disabled)').focus();
+  });
+
+  $('#openCart').onclick = () => {
+    if (session?.role === 'buyer' || checkout.open || processingPayment) return;
+    cart = readCart(farmerPhone);
+    renderCart();
+    $('#cartStep').hidden = false;
+    inputForm.hidden = true;
+    checkout.showModal();
+    showCartStep(false);
+  };
+  $('#buyCart').onclick = beginCheckout;
+  $('#backToCart').onclick = () => showCartStep(false);
+  $('#cancelInput').onclick = () => checkout.close();
+  checkout.addEventListener('click', event => { if (event.target === checkout && !processingPayment) checkout.close(); });
+  checkout.addEventListener('cancel', event => { if (processingPayment) event.preventDefault(); });
+  $('#cartItems').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const {cartProduct} = button.closest('[data-cart-product]').dataset;
+    const latest = readCart(farmerPhone);
+    if (!latest.some(item => item.productId === cartProduct)) {
+      cart = latest;
+      renderCart();
+      return;
+    }
+    const updated = button.hasAttribute('data-remove') ? latest.filter(item => item.productId !== cartProduct)
+      : addCartQuantity(latest, cartProduct, Number(button.dataset.delta));
+    if (!saveCart(updated)) return;
+    const row = '[data-cart-product="' + cartProduct + '"]';
+    const control = button.dataset.delta && $(row + ' [data-delta="' + button.dataset.delta + '"]:not(:disabled)');
+    (control || $(row + ' [data-delta="1"]') || $('#cartItems button:not(:disabled)') || $('#cancelInput')).focus();
+  });
+  const validUpiId = () => /^[a-z0-9._-]+@[a-z0-9]+$/i.test(fields.upiId.value.trim());
+  const chooseUpi = 'Choose a UPI app or enter a valid UPI ID.';
+  fields.upiId.addEventListener('input', () => {
+    const app = inputForm.querySelector('[name="upiApp"]:checked');
+    if (app) app.checked = false;
+    upiFeedback = '';
+    checkoutError = '';
+    renderPayment();
+  });
+  $('#verifyUpi').onclick = () => {
+    upiFeedback = validUpiId() ? 'UPI ID format verified.' : chooseUpi;
+    renderPayment();
+  };
+  inputForm.addEventListener('change', event => {
+    if (event.target.name === 'upiApp') {
+      fields.upiId.value = '';
+      upiFeedback = '';
+    }
+    checkoutError = '';
+    renderPayment();
+  });
+
+  function onlinePaymentDetail() {
+    switch (fields.onlineMode.value) {
+      case 'UPI':
+        if (fields.upiApp.value || validUpiId()) return {detail:'UPI'};
+        return {error:chooseUpi, control:fields.upiId};
+      case 'Net Banking':
+        if (fields.bank.value) return {detail:`Net Banking (${fields.bank.value})`};
+        return {error:'Select a bank', control:fields.bank};
+      case 'Wallets':
+        if (fields.wallet.value) return {detail:`Wallets (${fields.wallet.value})`};
+        return {error:'Select a wallet.', control:fields.wallet[0]};
+      default:
+        return {error:'Choose an online payment mode.', control:fields.onlineMode[0]};
+    }
+  }
+
+  inputForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (processingPayment || !checkout.open || inputForm.hidden || !cart.length || !validPhone(farmerPhone)) return;
+    const {elements} = inputForm;
+    const address = Object.fromEntries(addressFields.map(field => [field, elements.namedItem(field).value.trim()]));
+    let paymentMethod = elements.namedItem('paymentMethod').value;
+    if (!inputForm.checkValidity() || !Object.values(address).every(Boolean) || !paymentMethods.includes(paymentMethod)) {
+      checkoutError = 'Enter all address fields, a valid 6-digit pincode, and a payment method.';
+      renderPayment();
+      inputForm.querySelector('input:invalid')?.focus();
+      return;
+    }
+    const items = cart;
+    const orderPhone = farmerPhone;
+    if (paymentMethod === 'Pay Online') {
+      const {detail, error, control} = onlinePaymentDetail();
+      checkoutError = error || '';
+      if (error) {
+        renderPayment();
+        control.focus();
+        return;
+      }
+      processingPayment = true;
+      renderPayment();
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      processingPayment = false;
+      if (!checkout.open || farmerPhone !== orderPhone || JSON.stringify(items) !== JSON.stringify(readCart(orderPhone))) {
+        if (checkout.open) checkoutError = 'Your cart changed. Review it and try again.';
+        renderPayment();
+        return;
+      }
+      paymentMethod += ' • ' + detail;
+      renderPayment();
+    }
+    const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    const order = {id, farmerPhone, address, items, totalAmount:totalOf(items), paymentMethod,
+      status:deliveryStates[0], created:Date.now(), step:0, autopilot:true};
+    try {
+      localStorage.setItem(inputPrefix + id, JSON.stringify(order));
+    } catch {
+      checkoutError = 'Could not save the order. Please try again.';
+      renderPayment();
+      return;
+    }
+    localStorage.removeItem(cartKey(farmerPhone));
+    resetCart();
+    renderInputOrders();
+    selectTab('store');
+    $('#inputTrackerTitle').focus();
+    toast('Your input order was placed.');
+  });
+
+  $('#deliveryOrders').addEventListener('click', event => {
+    if (session?.role !== 'buyer') return;
+    const button = event.target.closest('button[data-input-id]');
+    if (!button) return;
+    const key = inputPrefix + button.dataset.inputId;
+    const order = readInputOrder(key);
+    if (!order || isManaged(order) || order.step >= 2 || order.step !== Number(button.dataset.step)) {
+      renderInputOrders();
+      return;
+    }
+    order.step += 1;
+    order.status = deliveryStates[order.step];
+    try {
+      localStorage.setItem(key, JSON.stringify(order));
+    } catch {
+      toast('Could not save the order. Please try again.');
+      return;
+    }
+    renderInputOrders();
+    toast(deliveryStates[order.step]);
+  });
+
+  const portalTabs = {farmer:$('#farmerTabs'), partner:$('#partnerTabs')};
+
+  function selectTab(id) {
+    const portal = session?.role === 'buyer' ? 'partner' : 'farmer';
+    if (!portalTabs[portal].querySelector(`[data-tab="${id}"]`)) return;
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      const selected = button.dataset.tab === id;
+      button.setAttribute('aria-selected', selected);
+      button.tabIndex = selected ? 0 : -1;
+      $('#' + button.dataset.tab + '-panel').classList.toggle('active', selected);
+    });
+  }
+
+  function routeAccount() {
+    const buyer = session?.role === 'buyer';
+    $('#buyerOverview').hidden = !buyer;
+    portalTabs.farmer.hidden = !session || buyer;
+    portalTabs.partner.hidden = !buyer;
+    $('#farmerCartBar').hidden = buyer;
+    $('#kdHelplineBadge').hidden = buyer;
+    selectTab(buyer ? 'buyer' : checkoutLogin ? 'store' : 'farmer');
+  }
+
+  Object.values(portalTabs).forEach(nav => {
+    nav.addEventListener('click', event => {
+      const button = event.target.closest('[data-tab]');
+      if (button) selectTab(button.dataset.tab);
+    });
+    nav.addEventListener('keydown', event => {
+      const tabs = Array.from(nav.querySelectorAll('[data-tab]'));
+      const index = tabs.indexOf(event.target);
+      const target = {ArrowLeft:(index + tabs.length - 1) % tabs.length, ArrowRight:(index + 1) % tabs.length, Home:0, End:tabs.length - 1}[event.key];
+      if (index < 0 || target === undefined) return;
+      event.preventDefault();
+      selectTab(tabs[target].dataset.tab);
+      tabs[target].focus();
+    });
+  });
+
+  function addOrder({name, village, crop, quantity, phone, source = 'app'}) {
+    const id = 'KD-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    refreshMandiRates();
+    const order = {id, name, village, crop, quantity:Number(quantity), price:mandiRates[crop].rate,
+      farmerPhone:phone, source, status:'open', created:Date.now()};
+    saveOrders([...readOrders(), order]);
+    return order;
+  }
+  $('#farmerForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!validPhone(farmerPhone)) { showLogin(true); return; }
+    const data = new FormData(event.currentTarget);
+    const order = addOrder({name:data.get('name').trim(), village:data.get('village').trim(),
+      crop:data.get('crop'), quantity:data.get('quantity'), phone:farmerPhone});
+    event.currentTarget.reset();
+    renderEstimate();
+    toast('{id} listed. Buyers can now see your harvest.', {id:order.id});
+  });
+  $('#buyerOrders').addEventListener('click', event => {
+    if (session?.role !== 'buyer') return;
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const latest = readOrders();
+    const order = latest.find(o => o.id === button.dataset.id && cropActions[o.status]?.action === button.dataset.action);
+    if (!order) { orders = latest; render(); return; }
+    const {next} = cropActions[order.status];
+    const timestamp = next === 'pickup' ? 'pickedUpAt' : 'paidAt';
+    saveOrders(latest.map(o => o === order ? {...o, status:next, [timestamp]:Date.now()} : o));
+    toast(next === 'pickup' ? pickupVerified : statusInfo[next].label);
+  });
+  document.addEventListener('kd-language', () => {
+    loginText();
+    renderProducts();
+    renderCart();
+    if (notice) $('#toast').textContent = t(notice.source, notice.values);
+    render();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === orderKey || event.key === null) orders = readOrders();
+    if ([roleKey, farmerPhoneKey, buyerPhoneKey, null].includes(event.key)) {
+      const next = readSession();
+      if (next?.role !== session?.role || next?.phone !== session?.phone) {
+        session = next;
+        farmerPhone = session?.role === 'farmer' ? session.phone : '';
+        resetCart();
+        $('#farmerForm').reset();
+        routeAccount();
+        showLogin(!session);
+      }
+    } else if (event.key === cartKey(farmerPhone)) {
+      cart = readCart(farmerPhone);
+      renderCart();
+      if (checkout.open && !cart.length) showCartStep(false);
+    }
+    render();
+  });
+  routeAccount();
+  showLogin(!session);
+  renderProducts();
+  renderCart();
+  render();
+  processFulfillment();
+  setInterval(processFulfillment, 250);
+})();
+</script>
+</body>
+</html>
