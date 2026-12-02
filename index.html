@@ -3,139 +3,172 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f8f2" />
+  <meta name="theme-color" content="#F0FDF4" />
+  <meta name="kisandirect-network" content="" />
   <title>KisanDirect — Farm to Mill, Fair and Direct</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>if (window.tailwind) window.tailwind.config={theme:{extend:{colors:{leaf:{50:'#f1f6ed',100:'#e4eedb',200:'#cbdcb9',500:'#5c8b46',600:'#477336',700:'#365b2b',800:'#294621'},saffron:{100:'#fff2d4',400:'#e9aa35',500:'#d9921d'}},fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif']},boxShadow:{soft:'0 12px 40px rgba(39,67,34,.07)'}}}}</script>
+  <script>if (window.tailwind) window.tailwind.config={theme:{extend:{fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif']}}}}</script>
   <style>
-    *{scroll-behavior:smooth} body{background:#f7f8f2} .tab-btn[aria-selected="true"]{background:#365b2b;color:#fff;box-shadow:0 5px 14px #365b2b25}.tab-panel{display:none}.tab-panel.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} input,select,textarea{outline:none} input:focus,select:focus,textarea:focus{border-color:#5c8b46!important;box-shadow:0 0 0 3px #5c8b4620}.step-line{background:linear-gradient(90deg,#5c8b46 0%,#5c8b46 55%,#e4eedb 55%)}
-    .login-overlay { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px; background:radial-gradient(ellipse at top left,#dae9cd,transparent 65%),#f7f8f2; box-sizing:border-box; }
-    .login-card { width:min(100%,440px); box-sizing:border-box; padding:clamp(20px,5vw,36px); border:1px solid #d5dfcc; border-radius:24px; background:#fff; box-shadow:0 18px 48px #29462118; }
-    .login-brand { display:flex; gap:12px; align-items:center; margin-bottom:24px; color:#294621; }
-    .login-brand-icon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:14px; background:#e4eedb; font-size:24px; }
+    :root {
+      --white:#FFFFFF;
+      --canvas:#F0FDF4; --green-tint:#DCFCE7; --green:#16A34A;
+      --blue-tint:#E0F2FE; --blue:#0284C7;
+      --yellow-tint:#FEF9C3; --yellow:#CA8A04;
+      --ink:#111827; --secondary:#374151;
+      color-scheme:light;
+      accent-color:var(--green);
+    }
+    .surface-white { background:var(--white); }
+    .surface-green { background:var(--canvas); }
+    .surface-highlight { background:var(--green-tint); }
+    .surface-primary { background:var(--green); }
+    .surface-blue { background:var(--blue-tint); }
+    .surface-notice { background:var(--yellow-tint); }
+    .hover-primary:hover { background:var(--green-tint); }
+    .palette-border { border-color:var(--green-tint); }
+    .palette-shadow { box-shadow:0 12px 40px rgb(17 24 39 / 7%); }
+    .ink-primary { color:var(--ink); }
+    .ink-secondary { color:var(--secondary); }
+    .rate-grid > div { background:var(--yellow-tint); border:1px solid var(--yellow); border-radius:12px; padding:10px; }
+    .mandi-price { color:var(--ink); font-weight:800; }
+    .truck-details { margin-top:12px; padding:8px 12px; border-inline-start:3px solid var(--blue); border-radius:8px; background:var(--blue-tint); color:var(--ink); font-size:.75rem; font-weight:700; }
+    input:not([type="radio"]), select, textarea { background:var(--white); color:var(--ink); }
+    ::placeholder { color:var(--secondary); opacity:1; }
+    button:focus-visible, a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+    *{scroll-behavior:smooth} body{background:var(--canvas)} .tab-btn[aria-selected="true"]{background:var(--green);color:var(--white);box-shadow:0 5px 14px rgb(17 24 39 / 14%)}.tab-panel{display:none}.tab-panel.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} input,select,textarea{outline:none} input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px var(--blue-tint)}.step-line{background:linear-gradient(90deg,var(--green) 0%,var(--green) 55%,var(--green-tint) 55%)}
+    .login-overlay { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px; background:radial-gradient(ellipse at top left,var(--green-tint),transparent 65%),var(--canvas); box-sizing:border-box; }
+    .login-card { width:min(100%,440px); box-sizing:border-box; padding:clamp(20px,5vw,36px); border:1px solid var(--green-tint); border-radius:24px; background:var(--white); box-shadow:0 18px 48px rgb(17 24 39 / 9%); }
+    .login-brand { display:flex; gap:12px; align-items:center; margin-bottom:24px; color:var(--ink); }
+    .login-brand-icon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:14px; background:var(--green-tint); font-size:24px; }
     .login-brand strong { display:block; font-size:24px; line-height:1.2; }
     .login-brand small { font-size:12px; font-weight:600; }
-    .login-card h1 { color:#294621; font-size:1.45rem; font-weight:800; }
+    .login-card h1 { color:var(--ink); font-size:1.45rem; font-weight:800; }
     .login-card label { display:block; margin-bottom:6px; font-size:.875rem; font-weight:700; }
-    .login-field { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #b9c7b3; border-radius:10px; background:#fff; }
+    .login-field { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--green-tint); border-radius:10px; background:var(--white); }
     .rate-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr)); gap:12px; }
-    .role-question { margin:0 0 12px; color:#1b4332; font-size:1.125rem; font-weight:800; }
+    .role-question { margin:0 0 12px; color:var(--ink); font-size:1.125rem; font-weight:800; }
     .role-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .role-answers button { min-height:48px; padding:10px; border:1px solid #b9c7b3; border-radius:10px; background:#f1f6ed; color:#294621; font-weight:800; cursor:pointer; }
-    .role-answers [data-answer="yes"] { border-color:#2d5a27; background:#2d5a27; color:#fff; }
+    .role-answers button { min-height:48px; padding:10px; border:1px solid var(--green-tint); border-radius:10px; background:var(--canvas); color:var(--ink); font-weight:800; cursor:pointer; }
+    .role-answers [data-answer="yes"] { border-color:var(--green); background:var(--green); color:var(--white); }
 
     body { margin:0; }
     [hidden] { display:none!important; }
-    .market-header { background:#fff; }
+    .market-header { background:var(--white); }
+    .network-badge { display:inline-block; border-radius:999px; padding:4px 9px; background:var(--yellow-tint); color:var(--ink); font-size:.75rem; font-weight:700; }
+    .network-badge[data-live] { background:var(--blue-tint); box-shadow:inset 0 0 0 1px var(--blue); }
+    .status-listed { background:var(--yellow-tint); box-shadow:inset 0 0 0 1px var(--yellow); }
+    .status-logistics { background:var(--blue-tint); box-shadow:inset 0 0 0 1px var(--blue); }
+    .status-paid { background:var(--green); }
     .portal-tabs { display:flex; flex-wrap:wrap; gap:6px; }
-    .portal-tabs button { flex:1 1 max-content; padding:10px 14px; border-radius:12px; font-weight:700; background:#eef4eb; color:#294621; }
-    .portal-tabs button[aria-selected="true"] { background:#365b2b; color:#fff; }
-    .store-banner { padding:clamp(20px,4vw,42px); border-radius:24px; background:linear-gradient(115deg,#294621,#477336); color:white; }
+    .portal-tabs button { flex:1 1 max-content; padding:10px 14px; border-radius:12px; font-weight:700; background:var(--canvas); color:var(--ink); }
+    .portal-tabs button[aria-selected="true"] { background:var(--green); color:var(--white); }
+    .store-banner { padding:clamp(20px,4vw,42px); border-radius:24px; background:var(--green-tint); color:var(--ink); border:1px solid var(--green); }
     .store-banner h2 { font-size:clamp(1.5rem,4vw,2.25rem); font-weight:800; }
     .store-banner p { margin-top:6px; }
     .store-banner-with-orders { display:flex; align-items:center; justify-content:space-between; gap:18px; }
-    #myInputOrders { flex-shrink:0; min-height:48px; padding:12px 18px; border-radius:12px; background:#fff; color:#294621; font-weight:800; }
-    #myInputOrders:hover { background:#e4eedb; }
-    #myInputOrders:focus-visible { outline:3px solid #f4cf78; outline-offset:4px; }
+    #myInputOrders { flex-shrink:0; min-height:48px; padding:12px 18px; border-radius:12px; background:var(--white); color:var(--ink); font-weight:800; }
+    #myInputOrders:hover { background:var(--blue-tint); }
+    #myInputOrders:focus-visible { outline:3px solid var(--yellow); outline-offset:4px; }
     #inputTracker { border-radius:12px; }
     #inputTracker.tracker-highlight { animation:tracker-highlight 2.4s ease-out; }
     @keyframes tracker-highlight {
-      0%, 45% { box-shadow:0 0 0 5px #f4cf78; }
+      0%, 45% { box-shadow:0 0 0 5px var(--yellow); }
       100% { box-shadow:0 0 0 5px transparent; }
     }
     @media(max-width:640px) { .store-banner-with-orders { flex-direction:column; align-items:stretch; } }
     @media(prefers-reduced-motion:reduce) {
-      #inputTracker.tracker-highlight { animation:none; box-shadow:0 0 0 5px #f4cf78; }
+      #inputTracker.tracker-highlight { animation:none; box-shadow:0 0 0 5px var(--yellow); }
     }
     .store-filters { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
-    .store-filters button,.quantity button { border:1px solid #cbdcb9; border-radius:10px; background:#fff; min-height:44px; padding:6px 12px; font-weight:700; }
-    .store-filters button[aria-pressed="true"] { background:#e4eedb; color:#294621; }
+    .product-search { margin-bottom:16px; max-width:34rem; }
+    .store-filters button,.quantity button { border:1px solid var(--green-tint); border-radius:10px; background:var(--white); min-height:44px; padding:6px 12px; font-weight:700; }
+    .store-filters button[aria-pressed="true"] { background:var(--green-tint); color:var(--ink); }
     .product-grid,.delivery-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
-    .product-card,.delivery-card { display:flex; flex-direction:column; gap:10px; padding:18px; background:#fff; border:1px solid #e2e8df; border-radius:18px; box-shadow:0 5px 18px #2946210c; }
-    .product-art { display:grid; min-height:92px; place-items:center; border-radius:12px; background:#edf4e7; font-size:3rem; }
-    .product-card[data-category="seeds"] .product-art { background:#fff4df; }
-    .product-card[data-category="protection"] .product-art { background:#e6f4f1; }
+    .product-card,.delivery-card { display:flex; flex-direction:column; gap:10px; padding:18px; background:var(--white); border:1px solid var(--green-tint); border-radius:18px; box-shadow:0 5px 18px rgb(17 24 39 / 5%); }
     .product-card h3,.delivery-card h3 { font-size:1.125rem; font-weight:800; }
     .product-price { font-size:1.5rem; font-weight:800; }
-    .product-meta,.market-note { color:#475569; font-size:.875rem; }
-    .saving,.delivery-state { align-self:flex-start; border-radius:8px; padding:4px 8px; background:#e4eedb; color:#294621; font-size:.875rem; font-weight:700; }
+    .product-meta,.market-note { color:var(--secondary); font-size:.875rem; }
+    .product-category,.delivery-state { align-self:flex-start; border-radius:8px; padding:4px 8px; background:var(--green-tint); color:var(--ink); font-size:.875rem; font-weight:700; }
+    .product-card[data-category="seeds"] .product-category { background:var(--blue-tint); }
+    #backToCart,#cancelInput { color:var(--ink); background:var(--blue-tint); border:1px solid var(--blue); border-radius:10px; }
     .quantity { display:flex; align-items:center; gap:12px; margin-top:auto; }
     .quantity button { min-width:44px; font-size:1.25rem; }
     .quantity button:disabled { opacity:.5; }
-    .market-action { min-height:44px; padding:10px 14px; background:#287143; color:white; border-radius:10px; font-weight:800; }
-    .market-action:hover { background:#205936; }
-    .market-action:focus-visible,.role-answers button:focus-visible,.portal-tabs button:focus-visible,.quantity button:focus-visible,.store-filters button:focus-visible { outline:3px solid #bd7219; outline-offset:2px; }
+    .market-action { min-height:44px; padding:10px 14px; background:var(--green); color:var(--ink); border-radius:10px; font-weight:800; }
+    .market-action:hover { background:var(--green-tint); box-shadow:inset 0 0 0 2px var(--green); }
+    .market-action:focus-visible,.role-answers button:focus-visible,.portal-tabs button:focus-visible,.quantity button:focus-visible,.store-filters button:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
     .market-heading { font-size:1.5rem; font-weight:800; margin:24px 0 12px; }
     .delivery-progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; text-align:center; font-size:.875rem; }
     .crop-progress { grid-template-columns:repeat(4,minmax(0,1fr)); font-size:.75rem; }
-    .delivery-progress li { border-top:4px solid #dde4dc; padding-top:6px; overflow-wrap:anywhere; }
+    .delivery-progress li { border-top:4px solid var(--green-tint); padding-top:6px; overflow-wrap:anywhere; }
     .delivery-progress time { display:block; margin-top:4px; font-size:.7rem; font-weight:400; }
-    .delivery-progress .reached { border-color:#477336; }
+    .delivery-progress .reached { border-color:var(--green); }
     .delivery-progress [aria-current="step"] { font-weight:800; }
-    #inputCheckout { box-sizing:border-box; position:fixed; inset:0; z-index:9999; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:12px; border:0; background:transparent; color:#1e293b; }
+    #inputCheckout { box-sizing:border-box; position:fixed; inset:0; z-index:9999; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:12px; border:0; background:transparent; color:var(--ink); }
     #inputCheckout:not([open]) { display:none; }
     #inputCheckout[open] { display:flex; align-items:center; justify-content:center; }
-    #inputCheckout::backdrop { background:#20332099; }
-    .checkout-card { box-sizing:border-box; width:min(100%,560px); max-height:90vh; max-height:90dvh; padding:clamp(16px,4vw,24px); overflow:auto; overscroll-behavior:contain; border-radius:18px; background:white; }
-    #toast { position:fixed; left:50%; bottom:20px; z-index:50; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:#0f172a; color:white; pointer-events:none; }
+    #inputCheckout::backdrop { background:rgb(17 24 39 / 60%); }
+    .checkout-card { box-sizing:border-box; width:min(100%,560px); max-height:90vh; max-height:90dvh; padding:clamp(16px,4vw,24px); overflow:auto; overscroll-behavior:contain; border-radius:18px; background:var(--white); }
+    #toast { position:fixed; left:50%; bottom:20px; z-index:50; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--ink); color:var(--white); pointer-events:none; }
     #toast.hidden { display:none; }
     #inputCheckout form { display:grid; gap:12px; }
-    #inputCheckout input:not([type="radio"]) { width:100%; margin-top:5px; border:1px solid #b9c7b3; padding:11px; border-radius:10px; }
+    #inputCheckout input:not([type="radio"]) { width:100%; margin-top:5px; border:1px solid var(--green-tint); padding:11px; border-radius:10px; }
     @media(max-width:640px) { .market-header { position:static; } }
 
     #cartItems { display:grid; gap:8px; }
-    .cart-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px; border:1px solid #e2e8df; border-radius:12px; }
-    .cart-item [data-remove] { min-height:44px; padding:6px 10px; color:#365b2b; font-weight:700; text-decoration:underline; }
+    .cart-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px; border:1px solid var(--green-tint); border-radius:12px; }
+    .cart-item [data-remove] { min-height:44px; padding:6px 10px; color:var(--green); font-weight:700; text-decoration:underline; }
     .cart-step,.address-fields,.payment-choices { display:grid; gap:12px; }
-    .payment-choices label { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #b9c7b3; border-radius:10px; cursor:pointer; }
-    .payment-choices input { accent-color:#287143; }
-    .payment-choices label:has(input:checked) { border-color:#287143; background:#edf7ef; }
+    .payment-choices label { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--green-tint); border-radius:10px; cursor:pointer; }
+    .payment-choices input { accent-color:var(--green); }
+    .payment-choices label:has(input:checked) { border-color:var(--green); background:var(--green-tint); }
     .online-payment { display:grid; grid-template-rows:0fr; opacity:0; margin-block:-6px; transition:grid-template-rows .22s ease, opacity .22s ease, margin .22s ease; }
     .online-payment[data-open] { grid-template-rows:1fr; opacity:1; margin-block:0; }
     .online-payment > div { overflow:hidden; min-width:0; }
-    .payment-modes { display:grid; gap:8px; min-width:0; padding:10px; border:1px solid #dbe6d8; border-radius:12px; background:#f7faf6; }
+    .payment-modes { display:grid; gap:8px; min-width:0; padding:10px; border:1px solid var(--green-tint); border-radius:12px; background:var(--canvas); }
     .payment-modes legend { font-weight:700; }
     .payment-pills { display:flex; flex-wrap:wrap; gap:6px; }
     .payment-pills label { min-height:44px; padding:6px 10px; border-radius:24px; font-size:.875rem; }
     .payment-details { padding:4px; }
     .payment-details[hidden] { display:none; }
-    .payment-details select,.upi-entry input { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid #b9c7b3; border-radius:8px; background:white; }
+    .payment-details select,.upi-entry input { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid var(--green-tint); border-radius:8px; background:var(--white); }
     .upi-entry { display:flex; align-items:center; gap:8px; margin-top:8px; }
-    .upi-entry button { min-height:44px; padding:4px 10px; border-radius:20px; background:#e4eedb; color:#294621; font-weight:700; }
+    .upi-entry button { min-height:44px; padding:4px 10px; border-radius:20px; background:var(--green-tint); color:var(--ink); font-weight:700; }
     .payment-spinner { display:inline-block; width:1em; height:1em; margin-inline-end:8px; border:2px solid currentColor; border-inline-end-color:transparent; border-radius:50%; vertical-align:-.1em; animation:payment-spin .7s linear infinite; }
     .payment-spinner[hidden] { display:none; }
     @keyframes payment-spin { to { transform:rotate(360deg); } }
     @media (prefers-reduced-motion:reduce) { .online-payment { transition:none; } .payment-spinner { animation:none; } }
     #buyCart:disabled { opacity:.55; cursor:not-allowed; }
-    #kdHelplineBadge { display:block; padding:10px 14px; margin-top:8px; border:1px solid #f4cf78; border-radius:12px; background:#fff2d4; color:#78350f; text-align:center; font-weight:800; }
+    #kdHelplineBadge { display:block; padding:10px 14px; margin-top:8px; border:1px solid var(--yellow); border-radius:12px; background:var(--yellow-tint); color:var(--ink); text-align:center; font-weight:800; }
   </style>
 </head>
-<body class="font-sans text-slate-800 antialiased">
+<body class="font-sans ink-primary antialiased">
   <div id="appShell" hidden inert class="min-h-screen">
-    <header class="sticky top-0 z-20 border-b border-stone-200/80 market-header">
+    <header class="sticky top-0 z-20 border-b palette-border market-header">
+      <div class="mx-auto max-w-6xl px-4 pt-2"><span id="networkBadge" class="network-badge" role="status" data-rendered>Local Mode</span></div>
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#top" class="flex items-center gap-3" aria-label="KisanDirect home">
-          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-leaf-700 text-xl text-white shadow-soft">🌾</span>
-          <span><span class="block font-display text-lg font-extrabold tracking-tight text-leaf-800">KisanDirect</span><span class="block text-[11px] font-semibold tracking-wide text-slate-500">FARM TO MILL. FAIR & DIRECT.</span></span>
+          <span class="grid h-11 w-11 place-items-center rounded-2xl surface-primary text-xl ink-primary palette-shadow">◆</span>
+          <span><span class="block font-display text-lg font-extrabold tracking-tight ink-primary">KisanDirect</span><span class="block text-[11px] font-semibold tracking-wide ink-secondary">FARM TO MILL. FAIR & DIRECT.</span></span>
         </a>
-        <select data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="rounded-xl border border-stone-200 bg-white px-2 py-2 text-xs font-bold"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select><div id="farmerAccount" class="flex flex-wrap items-center gap-2"><span id="phoneBadge" data-rendered class="rounded-full bg-leaf-100 px-2 py-1 text-xs font-bold"></span><button id="switchNumber" data-rendered type="button" class="rounded-xl border border-stone-200 px-2 py-2 text-xs font-bold">Switch Number / Logout</button></div>
+        <select data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="rounded-xl border palette-border surface-white px-2 py-2 text-xs font-bold"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select><div id="farmerAccount" class="flex flex-wrap items-center gap-2"><span id="phoneBadge" data-rendered class="rounded-full surface-highlight px-2 py-1 text-xs font-bold"></span><button id="switchNumber" data-rendered type="button" class="rounded-xl border palette-border px-2 py-2 text-xs font-bold">Switch Number / Logout</button></div>
       </div>
       <div class="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
         <div id="farmerCartBar" class="mb-2 flex justify-end">
-          <button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><span aria-hidden="true">🛒</span> <span id="cartCount" data-rendered>Cart (0)</span></button>
+          <button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><span aria-hidden="true">□</span> <span id="cartCount" data-rendered>Cart (0)</span></button>
         </div>
         <nav id="farmerTabs" class="portal-tabs" role="tablist" aria-label="Farmer tools">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="farmer-panel" id="farmer-tab" data-tab="farmer"><span aria-hidden="true">🌱</span> <span>Sell Harvest</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="store-panel" id="store-tab" data-tab="store"><span aria-hidden="true">🛒</span> <span>Buy Seeds & Fertilizers</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="call-panel" id="call-tab" data-tab="call"><span aria-hidden="true">📞</span> <span>Toll-Free Help</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="farmer-panel" id="farmer-tab" data-tab="farmer"><span aria-hidden="true">◆</span> <span>Sell Harvest</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="store-panel" id="store-tab" data-tab="store"><span aria-hidden="true">□</span> <span>Buy Seeds & Fertilizers</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="call-panel" id="call-tab" data-tab="call"><span aria-hidden="true">☎</span> <span>Toll-Free Help</span></button>
         </nav>
-        <a id="kdHelplineBadge" href="tel:18001801551"><span aria-hidden="true">📞</span> <span>Toll-Free Helpline Number for Farmers: 1800-180-1551</span></a>
+        <a id="kdHelplineBadge" href="tel:18001801551"><span aria-hidden="true">☎</span> <span>Toll-Free Helpline Number for Farmers: 1800-180-1551</span></a>
         <nav id="partnerTabs" class="portal-tabs" role="tablist" aria-label="Partner tools" hidden>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="buyer-panel" id="buyer-tab" data-tab="buyer"><span aria-hidden="true">🌾</span> <span>Crop Pickup Requests</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="delivery-panel" id="delivery-tab" data-tab="delivery"><span aria-hidden="true">📦</span> <span>Agri-Input Delivery Requests</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="buyer-panel" id="buyer-tab" data-tab="buyer"><span aria-hidden="true">◆</span> <span>Crop Pickup Requests</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="delivery-panel" id="delivery-tab" data-tab="delivery"><span aria-hidden="true">□</span> <span>Agri-Input Delivery Requests</span></button>
         </nav>
       </div>
     </header>
@@ -143,57 +176,62 @@
     <main id="top" class="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
       <section class="tab-panel active" id="farmer-panel" tabindex="0" role="tabpanel" aria-labelledby="farmer-tab">
         <div class="store-banner mb-6"><h2>Sell your harvest directly</h2><p>Share your crop details. Nearby buyers can arrange the pickup.</p></div>
-        <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm mb-6" aria-labelledby="farmerRateTitle">
+        <section class="rounded-2xl border palette-border surface-white p-5 shadow-sm mb-6" aria-labelledby="farmerRateTitle">
           <h2 id="farmerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
-          <p class="mb-3 text-sm text-slate-600">(₹ per quintal)</p>
+          <p class="mb-3 text-sm ink-secondary">(₹ per quintal)</p>
           <dl id="farmerRates" data-rendered class="rate-grid"></dl>
-          <p class="mt-3 text-xs text-slate-500">Simulated daily mandi rates and demand trends</p>
+          <p class="mt-3 text-xs ink-secondary">Simulated daily mandi rates and demand trends</p>
         </section>
         <div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
-          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7">
-            <div class="mb-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl bg-leaf-50 text-lg">🧺</span><div><h3 class="font-display text-lg font-extrabold">List your produce</h3><p class="text-xs text-slate-500">Takes less than a minute</p></div></div>
+          <div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-7">
+            <div class="mb-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl surface-green text-lg">□</span><div><h3 class="font-display text-lg font-extrabold">List your produce</h3><p class="text-xs ink-secondary">Takes less than a minute</p></div></div>
             <form id="farmerForm" class="space-y-4">
-              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Farmer name">Farmer name<input required name="name" placeholder="e.g. Ramesh Kumar" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></label><label class="block text-sm font-semibold" data-i18n="Village">Village<input required name="village" placeholder="e.g. Warangal" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></label></div>
-              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Crop">Crop<select name="crop" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-white px-3.5 py-3 text-sm font-normal"><option value="Cotton">Cotton</option><option value="Red Gram">Red Gram</option><option value="Chilli">Chilli</option><option value="Paddy">Paddy</option><option value="Chickpea">Chickpea</option><option value="Maize">Maize</option><option value="Groundnut">Groundnut</option><option value="Turmeric">Turmeric</option><option value="Green Gram">Green Gram</option><option value="Black Gram">Black Gram</option></select></label><label class="block text-sm font-semibold" data-i18n="Quantity (quintals)">Quantity (quintals)<input required name="quantity" type="number" min="0.01" step="0.01" placeholder="e.g. 12" class="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></label></div>
-              <section class="rounded-2xl border border-leaf-200 bg-leaf-50 p-4" aria-labelledby="aiEstimateTitle">
-                <h4 id="aiEstimateTitle" class="font-extrabold text-leaf-800">Fair Price &amp; Payout Estimate</h4>
-                <p id="aiEstimateRate" data-rendered class="mt-2 text-sm text-slate-600"></p>
-                <p id="aiEstimatePayout" data-rendered class="mt-1 text-lg font-extrabold text-leaf-800" aria-live="polite"></p>
+              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Farmer name">Farmer name<input required name="name" placeholder="e.g. Ramesh Kumar" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label><label class="block text-sm font-semibold" data-i18n="Village">Village<input required name="village" placeholder="e.g. Warangal" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
+              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Crop">Crop<select name="crop" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"><option value="Cotton">Cotton</option><option value="Red Gram">Red Gram</option><option value="Chilli">Chilli</option><option value="Paddy">Paddy</option><option value="Chickpea">Chickpea</option><option value="Maize">Maize</option><option value="Groundnut">Groundnut</option><option value="Turmeric">Turmeric</option><option value="Green Gram">Green Gram</option><option value="Black Gram">Black Gram</option><option value="Soybean">Soybean</option><option value="Bengal Gram">Bengal Gram</option><option value="Wheat">Wheat</option></select></label><label class="block text-sm font-semibold" data-i18n="Quantity (quintals)">Quantity (quintals)<input required name="quantity" type="number" min="0.01" step="0.01" placeholder="e.g. 12" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
+              <section class="rounded-2xl border palette-border surface-green p-4" aria-labelledby="aiEstimateTitle">
+                <h4 id="aiEstimateTitle" class="font-extrabold ink-primary">Fair Price &amp; Payout Estimate</h4>
+                <p id="aiEstimateRate" data-rendered class="mt-2 text-sm ink-secondary"></p>
+                <p id="aiEstimatePayout" data-rendered class="mt-1 text-lg font-extrabold ink-primary" aria-live="polite"></p>
               </section>
-              <button class="group flex w-full items-center justify-center gap-2 rounded-xl bg-leaf-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-leaf-800" type="submit" data-i18n="Find a buyer">Find a buyer <span class="transition group-hover:translate-x-1">→</span></button>
-              <p class="text-center text-xs text-slate-400" data-i18n="No commission. You stay in control of your price.">No commission. You stay in control of your price.</p>
+              <button class="group flex w-full items-center justify-center gap-2 rounded-xl surface-primary px-4 py-3.5 text-sm font-bold ink-primary transition hover-primary" type="submit" data-i18n="Find a buyer">Find a buyer <span class="transition group-hover:translate-x-1">→</span></button>
+              <p class="text-center text-xs ink-secondary" data-i18n="No commission. You stay in control of your price.">No commission. You stay in control of your price.</p>
             </form>
           </div>
-          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Pickup tracker</h3><p class="mt-1 text-xs text-slate-500">Follow each order from farm to payment</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700"><span class="mr-1">●</span><span id="activeCount" data-rendered></span></span></div><div id="farmerOrders" data-rendered class="mt-5 space-y-3"></div><div class="mt-4 flex items-center gap-2 rounded-xl bg-saffron-100/70 px-3.5 py-3 text-xs leading-5 text-amber-900"><span class="text-base">💡</span><span>Pickup, delivery, and payment updates are simulated.</span></div></div>
+          <div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Pickup tracker</h3><p class="mt-1 text-xs ink-secondary">Follow each order from farm to payment</p></div><span class="rounded-full surface-highlight px-2.5 py-1 text-xs font-bold ink-primary"><span class="mr-1">●</span><span id="activeCount" data-rendered></span></span></div><div id="farmerOrders" data-rendered class="mt-5 space-y-3"></div><div class="mt-4 flex items-center gap-2 rounded-xl surface-notice px-3.5 py-3 text-xs leading-5 ink-primary"><span class="text-base">●</span><span>Pickup, delivery, and payment updates are simulated.</span></div></div>
         </div>
       </section>
 
-      <section class="tab-panel" id="call-panel" role="tabpanel" aria-labelledby="call-tab" tabindex="0"><div id="kdOperatorExplanation" class="mb-5 rounded-2xl border border-leaf-200 bg-leaf-50 p-4 text-sm font-semibold leading-6 text-leaf-900" data-i18n="operatorExplanation">For farmers without smartphones: call or SMS 1800-180-1551. A KisanDirect support operator enters your crop details here and connects you directly with mills.</div>
-        <div class="mb-6"><p class="text-xs font-bold uppercase tracking-[.17em] text-leaf-600">No smartphone? No problem.</p><h2 class="mt-1 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">Call or text to book a pickup</h2><p class="mt-2 text-sm text-slate-500">Try the simple SMS flow below. A real service would accept these details over a toll-free number.</p></div>
+      <section class="tab-panel" id="call-panel" role="tabpanel" aria-labelledby="call-tab" tabindex="0"><div id="kdOperatorExplanation" class="mb-5 rounded-2xl border palette-border surface-green p-4 text-sm font-semibold leading-6 ink-primary" data-i18n="operatorExplanation">For farmers without smartphones: call or SMS 1800-180-1551. A KisanDirect support operator enters your crop details here and connects you directly with mills.</div>
+        <div class="mb-6"><p class="text-xs font-bold uppercase tracking-[.17em] ink-primary">No smartphone? No problem.</p><h2 class="mt-1 font-display text-2xl font-extrabold ink-primary sm:text-3xl">Call or text to book a pickup</h2><p class="mt-2 text-sm ink-secondary">Try the simple SMS flow below. A real service would accept these details over a toll-free number.</p></div>
         <div class="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
-          <div class="rounded-3xl bg-leaf-800 p-6 text-white shadow-soft sm:p-8"><div class="mx-auto max-w-xs text-center"><div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white/10 text-3xl">📱</div><p class="mt-4 text-xs font-bold uppercase tracking-[.18em] text-leaf-200">KisanDirect SMS</p><h3 class="mt-2 font-display text-2xl font-extrabold">One message away.</h3><p class="mt-2 text-sm leading-6 text-leaf-100/80">Send your name, village, quantity and crop. Your pickup request gets shared with nearby buyers.</p><div class="mt-6 rounded-2xl bg-white/10 p-4 text-left"><p class="text-[10px] font-bold uppercase tracking-wider text-leaf-200">Example format</p><p class="mt-2 font-mono text-sm">Name, Village, Quantity Crop</p><p class="mt-1 text-xs text-leaf-100/70">Ramesh, Warangal, 12 Quintals Cotton</p></div><div class="mt-4 flex items-center justify-center gap-2 text-xs text-leaf-100"><span class="grid h-6 w-6 place-items-center rounded-full bg-white/10">☎</span> Toll-free support, every step of the way</div></div></div>
-          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">SMS simulator</h3><p class="mt-1 text-xs text-slate-500">Send a sample message to create a live order</p></div><span class="rounded-full bg-leaf-50 px-2.5 py-1 text-xs font-bold text-leaf-700">DEMO</span></div><form id="smsForm" class="mt-6 space-y-4"><label class="block text-sm font-semibold">Your phone number<div class="mt-1.5 flex overflow-hidden rounded-xl border border-stone-200"><span class="flex items-center gap-1 border-r border-stone-200 bg-stone-50 px-3 text-sm text-slate-500">🇮🇳 +91</span><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="98765 43210" class="w-full px-3.5 py-3 text-sm font-normal" /></div><span class="mt-1 block text-xs font-normal text-slate-400">Enter a 10-digit mobile number</span></label><label class="block text-sm font-semibold">SMS message<textarea id="smsText" name="message" required rows="3" placeholder="Ramesh, Warangal, 12 Quintals Cotton" class="mt-1.5 w-full resize-none rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm font-normal"></textarea><span class="mt-1 block text-xs font-normal text-slate-400">Format: Name, Village, Quantity Quintals Crop</span></label><button class="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-leaf-800" type="submit"><span>➤</span> Send SMS & create pickup</button></form><div id="smsFeedback" data-rendered class="mt-4 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div><div class="mt-5 border-t border-stone-100 pt-4"><p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Quick-fill an example</p><button id="quickSms" class="rounded-lg border border-stone-200 px-3 py-2 text-xs font-semibold text-leaf-700 hover:bg-leaf-50">Ramesh • Warangal • 12 Cotton</button></div></div>
+          <div class="rounded-3xl surface-highlight p-6 ink-primary palette-shadow sm:p-8"><div class="mx-auto max-w-xs text-center"><div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl surface-highlight text-3xl">☎</div><p class="mt-4 text-xs font-bold uppercase tracking-[.18em] ink-secondary">KisanDirect SMS</p><h3 class="mt-2 font-display text-2xl font-extrabold">One message away.</h3><p class="mt-2 text-sm leading-6 ink-secondary">Send your name, village, quantity and crop. Your pickup request gets shared with nearby buyers.</p><div class="mt-6 rounded-2xl surface-highlight p-4 text-left"><p class="text-[10px] font-bold uppercase tracking-wider ink-secondary">Example format</p><p class="mt-2 font-mono text-sm">Name, Village, Quantity Crop</p><p class="mt-1 text-xs ink-secondary">Ramesh, Warangal, 12 Quintals Cotton</p></div><div class="mt-4 flex items-center justify-center gap-2 text-xs ink-primary"><span class="grid h-6 w-6 place-items-center rounded-full surface-highlight">☎</span> Toll-free support, every step of the way</div></div></div>
+          <div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">SMS simulator</h3><p class="mt-1 text-xs ink-secondary">Send a sample message to create a live order</p></div><span class="rounded-full surface-green px-2.5 py-1 text-xs font-bold ink-primary">DEMO</span></div><form id="smsForm" class="mt-6 space-y-4"><label class="block text-sm font-semibold">Your phone number<div class="mt-1.5 flex overflow-hidden rounded-xl border palette-border"><span class="flex items-center gap-1 border-r palette-border surface-green px-3 text-sm ink-secondary"> +91</span><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="98765 43210" class="w-full px-3.5 py-3 text-sm font-normal" /></div><span class="mt-1 block text-xs font-normal ink-secondary">Enter a 10-digit mobile number</span></label><label class="block text-sm font-semibold">SMS message<textarea id="smsText" name="message" required rows="3" placeholder="Ramesh, Warangal, 12 Quintals Cotton" class="mt-1.5 w-full resize-none rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></textarea><span class="mt-1 block text-xs font-normal ink-secondary">Format: Name, Village, Quantity Quintals Crop</span></label><button class="flex w-full items-center justify-center gap-2 rounded-xl surface-primary px-4 py-3.5 text-sm font-bold ink-primary transition hover-primary" type="submit"><span>➤</span> Send SMS & create pickup</button></form><div id="smsFeedback" data-rendered class="mt-4 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div><div class="mt-5 border-t palette-border pt-4"><p class="mb-2 text-xs font-bold uppercase tracking-wide ink-secondary">Quick-fill an example</p><button id="quickSms" class="rounded-lg border palette-border px-3 py-2 text-xs font-semibold ink-primary hover-primary">Ramesh • Warangal • 12 Cotton</button></div></div>
         </div>
       </section>
 
       <section id="buyerOverview" hidden aria-labelledby="buyerTitle">
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-3"><h1 id="buyerTitle" class="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">Buyer / Mill Portal</h1></div>
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3"><h1 id="buyerTitle" class="font-display text-2xl font-extrabold ink-primary sm:text-3xl">Buyer / Mill Portal</h1></div>
         <p class="market-note mb-4">Pickup, delivery, and payment updates are simulated.</p>
         <div class="mb-6 grid gap-4 sm:grid-cols-3">
-          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Pending Crop Pickups</h2><p id="statOpen" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
-          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Total Harvest Volume (Quintals)</h2><p id="statQuantity" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p><p class="mt-1 text-sm font-semibold text-leaf-700"><span>Harvest Value</span> <span id="statValue" data-rendered></span></p><p class="mt-1 text-sm"><span>Paid</span> <span id="statPaid" data-rendered></span></p></article>
-          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Active Agri-Input Deliveries</h2><p id="statDeliveries" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
+          <article class="rounded-2xl border palette-border surface-white p-5 shadow-sm"><h2 class="text-sm font-medium ink-secondary">Pending Crop Pickups</h2><p id="statOpen" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
+          <article class="rounded-2xl border palette-border surface-white p-5 shadow-sm"><h2 class="text-sm font-medium ink-secondary">Total Harvest Volume (Quintals)</h2><p id="statQuantity" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p><p class="mt-1 text-sm font-semibold ink-primary"><span>Harvest Value</span> <span id="statValue" data-rendered></span></p><p class="mt-1 text-sm"><span>Paid</span> <span id="statPaid" data-rendered></span></p></article>
+          <article class="rounded-2xl border palette-border surface-white p-5 shadow-sm"><h2 class="text-sm font-medium ink-secondary">Active Agri-Input Deliveries</h2><p id="statDeliveries" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
         </div>
-        <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm mb-6" aria-labelledby="buyerRateTitle">
+        <section class="rounded-2xl border palette-border surface-white p-5 shadow-sm mb-6" aria-labelledby="buyerRateTitle">
           <h2 id="buyerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
-          <p class="mb-3 text-sm text-slate-600">(₹ per quintal)</p>
+          <p class="mb-3 text-sm ink-secondary">(₹ per quintal)</p>
           <dl id="buyerRates" data-rendered class="rate-grid"></dl>
-          <p class="mt-3 text-xs text-slate-500">Simulated daily mandi rates and demand trends</p>
+          <form id="millRateForm" class="flex flex-wrap items-end gap-3 mt-3">
+            <select name="crop" class="login-field" aria-label="Crop" required data-rendered></select>
+            <label>Rate per quintal<input class="login-field" name="rate" type="number" min="1" max="1000000" step="1" required></label>
+            <button type="submit" class="market-action">Update mill rate</button>
+          </form>
+          <p class="mt-3 text-xs ink-secondary">Simulated daily mandi rates and demand trends</p>
         </section>
       </section>
 
       <section class="tab-panel" id="buyer-panel" role="tabpanel" aria-labelledby="buyer-tab" tabindex="0">
-        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs text-slate-500">Current supply on the network</p></div><span class="text-xl">📍</span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl bg-leaf-50 p-3 text-xs leading-5 text-leaf-800">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs ink-secondary">Current supply on the network</p></div><span class="text-xl">◇</span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl surface-green p-3 text-xs leading-5 ink-primary">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border palette-border surface-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
           <label class="text-sm font-semibold"><span>Filter by crop</span><select id="cropFilter" data-rendered class="login-field mt-1"></select></label>
           <label class="text-sm font-semibold"><span>Search by village</span><input id="villageFilter" type="search" class="login-field mt-1" placeholder="Village name"></label>
         </div><div id="buyerOrders" data-rendered class="mt-5 space-y-3"></div></div></div>
@@ -205,16 +243,19 @@
             <h2>Agri-Input Store</h2>
             <p>Choose a pack and confirm your village for delivery.</p>
           </div>
-          <button id="myInputOrders" type="button" aria-controls="inputTracker"><span aria-hidden="true">📦</span> <span id="myInputOrdersCount" data-rendered>My Orders (0)</span></button>
+          <button id="myInputOrders" type="button" aria-controls="inputTracker"><span aria-hidden="true">□</span> <span id="myInputOrdersCount" data-rendered>My Orders (0)</span></button>
         </div>
         <div id="storeFilters" class="store-filters" role="group" aria-label="Product categories">
           <button type="button" data-category="all" aria-pressed="true">All</button>
           <button type="button" data-category="seeds" aria-pressed="false">Seeds</button>
-          <button type="button" data-category="fertilizer" aria-pressed="false">Fertilizers (Urea / DAP)</button>
+          <button type="button" data-category="fertilizer" aria-pressed="false">Fertilizers</button>
           <button type="button" data-category="protection" aria-pressed="false">Crop Protection</button>
+          <button type="button" data-category="irrigation" aria-pressed="false">Irrigation &amp; Pipes</button>
+          <button type="button" data-category="tools" aria-pressed="false">Farm Tools</button>
         </div>
+        <input id="productSearch" class="login-field product-search" type="search" aria-label="Search farm supplies" placeholder="Search farm supplies" />
         <div id="products" class="product-grid" data-rendered></div>
-        <p class="market-note mt-3">Savings use illustrative market prices.</p>
+        <p class="market-note mt-3">Prices shown are for this demo.</p>
         <section id="inputTracker" aria-labelledby="inputTrackerTitle">
           <h2 id="inputTrackerTitle" class="market-heading" tabindex="-1">Input Order Tracker</h2>
           <p class="market-note mb-3">Pickup, delivery, and payment updates are simulated.</p>
@@ -226,22 +267,22 @@
         <h2 class="market-heading">Agri-Input Delivery Requests</h2>
         <div id="deliveryOrders" class="delivery-grid" data-rendered></div>
       </section>
-      <footer class="mt-10 flex flex-col justify-between gap-2 border-t border-stone-200 py-5 text-xs text-slate-400 sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>🌱 Fair prices. Direct connections. Stronger harvests.</span></footer>
+      <footer class="mt-10 flex flex-col justify-between gap-2 border-t palette-border py-5 text-xs ink-secondary sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>◆ Fair prices. Direct connections. Stronger harvests.</span></footer>
     </main>
     <div id="toast" data-rendered class="hidden" role="status"></div>
   </div>
 <main id="login-overlay" class="login-overlay" aria-labelledby="login-title">
   <section class="login-card">
-    <div class="login-brand"><span class="login-brand-icon" aria-hidden="true">🌾</span><div><strong>KisanDirect</strong><small>Farm to mill. Fair and direct.</small></div></div>
+    <div class="login-brand"><span class="login-brand-icon" aria-hidden="true">◆</span><div><strong>KisanDirect</strong><small>Farm to mill. Fair and direct.</small></div></div>
     <div class="mb-5"><label for="gateLanguage">Select your preferred language</label><select id="gateLanguage" data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="login-field"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
     <h1 id="login-title" class="mb-2" tabindex="-1">Welcome to your farm market</h1>
     <div id="loginCredentials">
-      <p class="mb-4 text-sm text-slate-600">Enter your 10-digit mobile number to continue.</p>
+      <p class="mb-4 text-sm ink-secondary">Enter your 10-digit mobile number to continue.</p>
       <label for="kdPhoneInput">10-digit Mobile Number</label>
       <input id="kdPhoneInput" class="login-field" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter 10-digit mobile number">
       <button type="button" class="market-action mt-3 w-full" id="sendOtp">Send OTP</button>
       <div id="kdOtpWrap" class="mt-4" hidden>
-        <p id="kdSmsText" data-rendered role="status" class="mb-3 rounded-xl bg-leaf-50 p-3 text-sm font-semibold text-leaf-800"></p>
+        <p id="kdSmsText" data-rendered role="status" class="mb-3 rounded-xl surface-green p-3 text-sm font-semibold ink-primary"></p>
         <label for="kdOtpInput">Enter 4-digit OTP</label>
         <input id="kdOtpInput" class="login-field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="Enter 4-digit OTP">
         <button type="button" class="market-action mt-3 w-full" id="verifyOtp">Verify &amp; Continue</button>
@@ -254,7 +295,7 @@
         <button type="button" id="roleNo" data-answer="no">No</button>
       </div>
     </div>
-    <p id="loginError" data-rendered role="alert" class="mt-2 text-sm text-rose-700"></p>
+    <p id="loginError" data-rendered role="alert" class="mt-2 text-sm ink-primary"></p>
   </section>
 </main>
 
@@ -322,13 +363,103 @@
     <button type="submit" id="confirmInputOrder" class="market-action"><span id="paymentSpinner" class="payment-spinner" aria-hidden="true" hidden></span><span id="confirmInputLabel" data-rendered aria-live="polite">Confirm Order</span></button>
     <button type="button" id="backToCart" class="min-h-11 font-bold">Back to Cart</button>
   </form>
-  <p id="checkoutError" class="text-red-700" data-rendered role="alert"></p>
+  <p id="checkoutError" class="ink-primary" data-rendered role="alert"></p>
   <button type="button" id="cancelInput" class="mt-2 min-h-11 w-full font-bold">Close</button>
   </div>
 </dialog>
 <script id="kd-i18n">
 (() => {
   const dictionary = {
+    "irrigation & pipes": ["Irrigation & Pipes","నీటిపారుదల, పైపులు","सिंचाई और पाइप","ನೀರಾವರಿ ಮತ್ತು ಕೊಳವೆಗಳು","நீர்ப்பாசனம், குழாய்கள்","सिंचन आणि पाईप"],
+    "farm tools": ["Farm Tools","వ్యవసాయ పనిముట్లు","खेती के औज़ार","ಕೃಷಿ ಉಪಕರಣಗಳು","விவசாயக் கருவிகள்","शेतीची अवजारे"],
+    "search farm supplies": ["Search farm supplies","వ్యవసాయ సరుకులు వెతకండి","खेती का सामान खोजें","ಕೃಷಿ ಸಾಮಗ್ರಿ ಹುಡುಕಿ","விவசாயப் பொருட்களைத் தேடுங்கள்","शेतीचे साहित्य शोधा"],
+    "no products match your search.": ["No products match your search.","వెతికిన సరుకులు దొరకలేదు.","कोई सामान नहीं मिला।","ಹೊಂದುವ ಉತ್ಪನ್ನಗಳು ಸಿಗಲಿಲ್ಲ.","பொருந்தும் பொருட்கள் இல்லை.","जुळणारे साहित्य सापडले नाही."],
+    "soybean": ["Soybean","సోయాబీన్","सोयाबीन","ಸೋಯಾಬೀನ್","சோயாபீன்","सोयाबीन"],
+    "bengal gram": ["Bengal Gram","శనగ","चना","ಕಡಲೆ","கொண்டைக்கடலை","हरभरा"],
+    "wheat": ["Wheat","గోధుమ","गेहूँ","ಗೋಧಿ","கோதுமை","गहू"],
+    "ml": ["ml","మి.లీ.","मिली","ಮಿಲಿ","மிலி","मिली"],
+    "m": ["m","మీ.","मी.","ಮೀ.","மீ.","मी."],
+    "inch": ["inch","అంగుళం","इंच","ಇಂಚು","அங்குலம்","इंच"],
+    "piece": ["piece","ముక్క","नग","ನಗ","எண்ணிக்கை","नग"],
+    "pieces": ["pieces","ముక్కలు","नग","ನಗಗಳು","எண்ணிக்கை","नग"],
+    "set": ["set","సెట్","सेट","ಸೆಟ್","தொகுப்பு","संच"],
+    "roll": ["roll","రోల్","रोल","ರೋಲ್","சுருள்","गुंडाळी"],
+    "bottle": ["bottle","సీసా","बोतल","ಬಾಟಲಿ","பாட்டில்","बाटली"],
+    "npk 19:19:19 water soluble fertilizer": ["NPK 19:19:19 Water Soluble Fertilizer","నీటిలో కరిగే ఎన్‌పీకే 19:19:19 ఎరువు","पानी में घुलनशील एनपीके 19:19:19 खाद","ನೀರಿನಲ್ಲಿ ಕರಗುವ ಎನ್‌ಪಿಕೆ 19:19:19 ಗೊಬ್ಬರ","நீரில் கரையும் என்பிகே 19:19:19 உரம்","पाण्यात विरघळणारे एनपीके 19:19:19 खत"],
+    "for sowing or planting a new crop.": ["For sowing or planting a new crop.","కొత్త పంట విత్తడానికి లేదా నాటడానికి.","नई फसल की बुवाई या रोपाई के लिए।","ಹೊಸ ಬೆಳೆಯ ಬಿತ್ತನೆ ಅಥವಾ ನಾಟಿಗೆ.","புதிய பயிரை விதைக்க அல்லது நடுவதற்கு.","नवीन पिकाच्या पेरणीसाठी किंवा लागवडीसाठी."],
+    "for use in a crop nutrition plan.": ["For use in a crop nutrition plan.","పంట పోషణ ప్రణాళికలో ఉపయోగించడానికి.","फसल पोषण योजना में उपयोग के लिए।","ಬೆಳೆ ಪೋಷಣಾ ಯೋಜನೆಯಲ್ಲಿ ಬಳಕೆಗೆ.","பயிர் ஊட்டத் திட்டத்தில் பயன்படுத்த.","पीक पोषण योजनेत वापरण्यासाठी."],
+    "for crop protection as directed on the label.": ["For crop protection as directed on the label.","లేబుల్ సూచనల ప్రకారం పంట రక్షణకు.","लेबल के निर्देशों के अनुसार फसल सुरक्षा के लिए।","ಲೇಬಲ್ ಸೂಚನೆಯಂತೆ ಬೆಳೆ ರಕ್ಷಣೆಗೆ.","லேபிள் வழிமுறைப்படி பயிர் பாதுகாப்புக்கு.","लेबलवरील निर्देशांनुसार पीक संरक्षणासाठी."],
+    "helps monitor pest activity in the field.": ["Helps monitor pest activity in the field.","పొలంలో పురుగుల కదలికను గమనించడానికి.","खेत में कीटों की गतिविधि पर नज़र रखने के लिए।","ಹೊಲದ ಕೀಟ ಚಟುವಟಿಕೆ ಗಮನಿಸಲು.","வயலில் பூச்சிகளைக் கண்காணிக்க உதவும்.","शेतातील किडींच्या हालचालींवर लक्ष ठेवण्यासाठी."],
+    "for a compatible irrigation setup.": ["For a compatible irrigation setup.","అనుకూల నీటిపారుదల వ్యవస్థ కోసం.","अनुकूल सिंचाई व्यवस्था के लिए।","ಹೊಂದುವ ನೀರಾವರಿ ವ್ಯವಸ್ಥೆಗೆ.","பொருத்தமான பாசன அமைப்புக்கு.","सुसंगत सिंचन व्यवस्थेसाठी."],
+    "carries water between irrigation points.": ["Carries water between irrigation points.","నీటిపారుదల భాగాల మధ్య నీటిని చేరవేస్తుంది.","सिंचाई बिंदुओं के बीच पानी पहुँचाता है।","ನೀರಾವರಿ ಬಿಂದುಗಳ ನಡುವೆ ನೀರು ಸಾಗಿಸುತ್ತದೆ.","பாசனப் புள்ளிகளுக்கு நீரைக் கொண்டு செல்லும்.","सिंचन बिंदूंदरम्यान पाणी पोहोचवते."],
+    "distributes water over the growing area.": ["Distributes water over the growing area.","సాగు ప్రాంతంలో నీటిని చల్లుతుంది.","खेती वाले क्षेत्र में पानी फैलाता है।","ಬೆಳೆ ಪ್ರದೇಶದಲ್ಲಿ ನೀರು ಹಂಚುತ್ತದೆ.","சாகுபடிப் பகுதியில் நீரைப் பரப்பும்.","लागवड क्षेत्रावर पाणी पसरवते."],
+    "for everyday field work.": ["For everyday field work.","పొలంలో రోజువారీ పనులకు.","खेत के रोज़मर्रा के काम के लिए।","ದೈನಂದಿನ ಹೊಲದ ಕೆಲಸಕ್ಕೆ.","அன்றாட வயல் வேலைக்கு.","शेतातील नियमित कामासाठी."],
+    "for quick measurements in the field.": ["For quick measurements in the field.","పొలంలో వెంటనే కొలతలు తీసేందుకు.","खेत में जल्दी माप लेने के लिए।","ಹೊಲದಲ್ಲಿ ಶೀಘ್ರ ಅಳತೆಗೆ.","வயலில் விரைவாக அளவிட.","शेतात झटपट मोजमापासाठी."],
+    "hands-free light for work in low light.": ["Hands-free light for work in low light.","తక్కువ వెలుతురులో చేతులు ఖాళీగా ఉంచి పని చేయడానికి.","कम रोशनी में हाथ खाली रखकर काम करने के लिए।","ಕಡಿಮೆ ಬೆಳಕಿನಲ್ಲಿ ಕೈಗಳನ್ನು ಮುಕ್ತವಾಗಿಟ್ಟು ಕೆಲಸ ಮಾಡಲು.","குறைந்த வெளிச்சத்தில் கைகள் தடையின்றி வேலை செய்ய.","कमी प्रकाशात हात मोकळे ठेवून काम करण्यासाठी."],
+    "salem turmeric rhizomes": ["Salem Turmeric Rhizomes","సేలం పసుపు దుంపలు","सेलम हल्दी की गाँठें","ಸೇಲಂ ಅರಿಶಿನ ಗೆಡ್ಡೆಗಳು","சேலம் மஞ்சள் கிழங்குகள்","सेलम हळदीची कंदे"],
+    "soybean js-335 seeds": ["Soybean JS-335 Seeds","జేఎస్-335 సోయాబీన్ విత్తనాలు","जेएस-335 सोयाबीन बीज","ಜೆಎಸ್-335 ಸೋಯಾಬೀನ್ ಬೀಜಗಳು","ஜேஎஸ்-335 சோயாபீன் விதைகள்","जेएस-335 सोयाबीन बियाणे"],
+    "bengal gram jg-11 seeds": ["Bengal Gram JG-11 Seeds","జేజీ-11 శనగ విత్తనాలు","जेजी-11 चना बीज","ಜೆಜಿ-11 ಕಡಲೆ ಬೀಜಗಳು","ஜேஜி-11 கொண்டைக்கடலை விதைகள்","जेजी-11 हरभरा बियाणे"],
+    "okra / bhindi f1 hybrid seeds": ["Okra / Bhindi F1 Hybrid Seeds","ఎఫ్1 సంకర బెండ విత్తనాలు","एफ1 संकर भिंडी के बीज","ಎಫ್1 ಸಂಕರ ಬೆಂಡೆ ಬೀಜಗಳು","எஃப்1 கலப்பின வெண்டை விதைகள்","एफ1 संकरित भेंडीचे बियाणे"],
+    "single super phosphate (ssp)": ["Single Super Phosphate (SSP)","సింగిల్ సూపర్ ఫాస్ఫేట్ (ఎస్‌ఎస్‌పీ)","सिंगल सुपर फॉस्फेट (एसएसपी)","ಸಿಂಗಲ್ ಸೂಪರ್ ಫಾಸ್ಫೇಟ್ (ಎಸ್‌ಎಸ್‌ಪಿ)","சிங்கிள் சூப்பர் பாஸ்பேட் (எஸ்எஸ்பி)","सिंगल सुपर फॉस्फेट (एसएसपी)"],
+    "magnesium sulphate": ["Magnesium Sulphate","మెగ్నీషియం సల్ఫేట్","मैग्नीशियम सल्फेट","ಮೆಗ್ನೀಸಿಯಂ ಸಲ್ಫೇಟ್","மக்னீசியம் சல்பேட்","मॅग्नेशियम सल्फेट"],
+    "boron 20% micronutrient": ["Boron 20% Micronutrient","బోరాన్ 20% సూక్ష్మ పోషకం","बोरॉन 20% सूक्ष्म पोषक","ಬೋರಾನ್ 20% ಸೂಕ್ಷ್ಮ ಪೋಷಕಾಂಶ","போரான் 20% நுண்ணூட்டம்","बोरॉन 20% सूक्ष्म अन्नद्रव्य"],
+    "bio-humic acid granules": ["Bio-Humic Acid Granules","బయో హ్యూమిక్ ఆమ్ల గుళికలు","जैव ह्यूमिक अम्ल के दाने","ಜೈವಿಕ ಹ್ಯೂಮಿಕ್ ಆಮ್ಲದ ಕಣಗಳು","உயிரி ஹியூமிக் அமிலத் துகள்கள்","जैव ह्युमिक आम्लाच्या दाण्या"],
+    "neem oil 1500 ppm organic spray": ["Neem Oil 1500 PPM Organic Spray","వేప నూనె 1500 పీపీఎం సేంద్రియ స్ప్రే","नीम तेल 1500 पीपीएम जैविक स्प्रे","ಬೇವಿನ ಎಣ್ಣೆ 1500 ಪಿಪಿಎಂ ಸಾವಯವ ಸಿಂಪಡಣೆ","வேப்பெண்ணெய் 1500 பிபிஎம் இயற்கைத் தெளிப்பு","कडुनिंब तेल 1500 पीपीएम सेंद्रिय फवारणी"],
+    "imidacloprid 17.8% sl for sucking pests": ["Imidacloprid 17.8% SL for Sucking Pests","రసం పీల్చే పురుగులకు ఇమిడాక్లోప్రిడ్ 17.8% ఎస్‌ఎల్","रस चूसने वाले कीटों के लिए इमिडाक्लोप्रिड 17.8% एसएल","ರಸ ಹೀರುವ ಕೀಟಗಳಿಗೆ ಇಮಿಡಾಕ್ಲೋಪ್ರಿಡ್ 17.8% ಎಸ್‌ಎಲ್","சாறு உறிஞ்சும் பூச்சிகளுக்கு இமிடாகுளோபிரிட் 17.8% எஸ்எல்","रस शोषणाऱ्या किडींसाठी इमिडाक्लोप्रिड 17.8% एसएल"],
+    "chlorantraniliprole for bollworm and stem borer": ["Chlorantraniliprole for Bollworm and Stem Borer","కాయ తొలుచు, కాండం తొలుచు పురుగులకు క్లోరాంట్రానిలిప్రోల్","बोलवर्म और तना छेदक के लिए क्लोरैन्ट्रानिलिप्रोल","ಕಾಯಿ ಮತ್ತು ಕಾಂಡ ಕೊರೆಯುವ ಹುಳಿಗೆ ಕ್ಲೋರಾಂಟ್ರಾನಿಲಿಪ್ರೋಲ್","காய்ப்புழு, தண்டுத்துளைப்பானுக்கான குளோரான்ட்ரானிலிப்ரோல்","बोंडअळी व खोडकिडीसाठी क्लोरॅन्ट्रानिलिप्रोल"],
+    "mancozeb 75% wp fungicide": ["Mancozeb 75% WP Fungicide","మాంకోజెబ్ 75% డబ్ల్యూపీ శిలీంద్రనాశిని","मैंकोजेब 75% डब्ल्यूपी फफूंदनाशी","ಮ್ಯಾಂಕೋಜೆಬ್ 75% ಡಬ್ಲ್ಯುಪಿ ಶಿಲೀಂಧ್ರನಾಶಕ","மான்கோசெப் 75% டபிள்யூபி பூஞ்சைக்கொல்லி","मॅन्कोझेब 75% डब्ल्यूपी बुरशीनाशक"],
+    "glyphosate non-selective herbicide": ["Glyphosate Non-Selective Herbicide","ఎంపికలేని గ్లైఫోసేట్ కలుపునాశిని","ग्लाइफोसेट गैर-चयनात्मक खरपतवारनाशी","ಗ್ಲೈಫೋಸೇಟ್ ಆಯ್ಕೆರಹಿತ ಕಳೆನಾಶಕ","கிளைபோசேட் தேர்வற்ற களைக்கொல்லி","ग्लायफोसेट निवडरहित तणनाशक"],
+    "pendimethalin pre-emergence herbicide": ["Pendimethalin Pre-Emergence Herbicide","కలుపు మొలకకు ముందే వాడే పెండిమెథాలిన్","अंकुरण से पहले के लिए पेंडीमेथालिन खरपतवारनाशी","ಕಳೆ ಮೊಳೆಯುವ ಮೊದಲಿನ ಪೆಂಡಿಮೆಥಾಲಿನ್ ಕಳೆನಾಶಕ","முளைப்புக்கு முந்தைய பெண்டிமெத்தலின் களைக்கொல்லி","तण उगवणीपूर्वीचे पेंडीमेथालिन तणनाशक"],
+    "sulphur 80% wdg miticide / fungicide": ["Sulphur 80% WDG Miticide / Fungicide","సల్ఫర్ 80% డబ్ల్యూడీజీ నల్లి, శిలీంద్ర నియంత్రణ","सल्फर 80% डब्ल्यूडीजी घुन और फफूंद नियंत्रण","ಗಂಧಕ 80% ಡಬ್ಲ್ಯುಡಿಜಿ ನುಸಿ ಮತ್ತು ಶಿಲೀಂಧ್ರ ನಿಯಂತ್ರಣ","கந்தகம் 80% டபிள்யூடிஜி சிலந்திப்பூச்சி, பூஞ்சைக் கட்டுப்பாடு","गंधक 80% डब्ल्यूडीजी कोळी व बुरशी नियंत्रण"],
+    "trichoderma viride bio-fungicide": ["Trichoderma Viride Bio-Fungicide","ట్రైకోడెర్మా విరిడే జీవ శిలీంద్రనాశిని","ट्राइकोडर्मा विरिडी जैव फफूंदनाशी","ಟ್ರೈಕೋಡರ್ಮಾ ವಿರಿಡೆ ಜೈವಿಕ ಶಿಲೀಂಧ್ರನಾಶಕ","டிரைக்கோடெர்மா விரிடி உயிரிப் பூஞ்சைக்கொல்லி","ट्रायकोडर्मा व्हिरिडी जैव बुरशीनाशक"],
+    "yellow sticky pest traps": ["Yellow Sticky Pest Traps","పసుపు రంగు జిగురు పురుగు ఉచ్చులు","पीले चिपचिपे कीट जाल","ಹಳದಿ ಅಂಟು ಕೀಟ ಬಲೆಗಳು","மஞ்சள் ஒட்டுப் பூச்சிப் பொறிகள்","पिवळे चिकट कीड सापळे"],
+    "pheromone trap and lure": ["Pheromone Trap and Lure","ఫెరోమోన్ ఉచ్చు, ఎర","फेरोमोन जाल और ल्यूअर","ಫೆರೋಮೋನ್ ಬಲೆ ಮತ್ತು ಆಮಿಷ","பெரோமோன் பொறி, கவர்பொருள்","फेरोमोन सापळा आणि आमिष"],
+    "16 mm inline drip lateral pipe": ["16 mm Inline Drip Lateral Pipe","16 మి.మీ. ఇన్‌లైన్ బిందు సేద్యం పైపు","16 मिमी इनलाइन ड्रिप लेटरल पाइप","16 ಮಿಮೀ ಇನ್‌ಲೈನ್ ಹನಿ ಕೊಳವೆ","16 மிமீ இன்லைன் சொட்டுநீர்க் குழாய்","16 मिमी इनलाइन ठिबक नळी"],
+    "2.5-inch pvc agricultural water pipe": ["2.5-inch PVC Agricultural Water Pipe","2.5 అంగుళాల పీవీసీ వ్యవసాయ నీటి పైపు","2.5 इंच पीवीसी कृषि जल पाइप","2.5 ಇಂಚಿನ ಪಿವಿಸಿ ಕೃಷಿ ನೀರಿನ ಕೊಳವೆ","2.5 அங்குல பிவிசி விவசாய நீர்க்குழாய்","2.5 इंच पीव्हीसी शेतीचा पाण्याचा पाईप"],
+    "2-inch hdpe flexible delivery hose": ["2-inch HDPE Flexible Delivery Hose","2 అంగుళాల హెచ్‌డీపీఈ వంగే నీటి గొట్టం","2 इंच एचडीपीई लचीली जल नली","2 ಇಂಚಿನ ಎಚ್‌ಡಿಪಿಇ ಬಾಗುವ ನೀರಿನ ನಳಿ","2 அங்குல எச்டிபிஇ நெகிழ் நீர்க்குழாய்","2 इंच एचडीपीई लवचिक पाण्याची नळी"],
+    "brass rotating impact sprinkler nozzle": ["Brass Rotating Impact Sprinkler Nozzle","తిరిగే ఇత్తడి ఇంపాక్ట్ స్ప్రింక్లర్ నాజిల్","घूमने वाला पीतल का इम्पैक्ट स्प्रिंकलर नोज़ल","ತಿರುಗುವ ಹಿತ್ತಾಳೆಯ ಇಂಪ್ಯಾಕ್ಟ್ ಸ್ಪ್ರಿಂಕ್ಲರ್ ನಾಜಲ್","சுழலும் பித்தளை இம்பாக்ட் தெளிப்பான் முனை","फिरणारे पितळी इम्पॅक्ट तुषार नोझल"],
+    "venturi fertilizer injector assembly": ["Venturi Fertilizer Injector Assembly","వెంచురి ఎరువు ఇంజెక్టర్ అమరిక","वेंचुरी खाद इंजेक्टर असेंबली","ವೆಂಚುರಿ ಗೊಬ್ಬರ ಇಂಜೆಕ್ಟರ್ ಘಟಕ","வென்ச்சுரி உர உட்செலுத்தி தொகுப்பு","व्हेंचुरी खत इंजेक्टर संच"],
+    "drip screen water filter": ["Drip Screen Water Filter","బిందు సేద్యం జల్లెడ నీటి వడపోత","ड्रिप स्क्रीन जल फ़िल्टर","ಹನಿ ನೀರಾವರಿ ಜಾಲರಿ ನೀರಿನ ಫಿಲ್ಟರ್","சொட்டுநீர்ப் பாசன வலை வடிகட்டி","ठिबक जाळी पाणी फिल्टर"],
+    "3-core flat submersible pump cable": ["3-Core Flat Submersible Pump Cable","3 కోర్ ఫ్లాట్ సబ్‌మర్సిబుల్ పంపు కేబుల్","3-कोर फ्लैट सबमर्सिबल पंप केबल","3 ಕೋರ್ ಚಪ್ಪಟೆ ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್ ಕೇಬಲ್","3 கோர் தட்டையான நீர்மூழ்கிப் பம்ப் கேபிள்","3-कोर सपाट सबमर्सिबल पंप केबल"],
+    "drip end caps and joiner kit": ["Drip End Caps and Joiner Kit","బిందు సేద్యం చివరి మూతలు, జాయినర్ల కిట్","ड्रिप एंड कैप और जोड़ किट","ಹನಿ ಕೊಳವೆ ತುದಿ ಮುಚ್ಚಳ ಮತ್ತು ಜೋಡಣೆ ಕಿಟ್","சொட்டுநீர்க் குழாய் முனை மூடிகள், இணைப்பான் தொகுப்பு","ठिबक शेवटची झाकणे आणि जोडणी संच"],
+    "micro-sprinkler fogger kit": ["Micro-Sprinkler Fogger Kit","సూక్ష్మ స్ప్రింక్లర్ పొగమంచు కిట్","माइक्रो स्प्रिंकलर फॉगर किट","ಮೈಕ್ರೋ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮಂಜು ಕಿಟ್","நுண் தெளிப்பான் மூடுபனித் தொகுப்பு","सूक्ष्म तुषार धुके फवारणी संच"],
+    "rain gun irrigation sprinkler": ["Rain Gun Irrigation Sprinkler","రెయిన్ గన్ నీటిపారుదల స్ప్రింక్లర్","रेन गन सिंचाई स्प्रिंकलर","ರೇನ್ ಗನ್ ನೀರಾವರಿ ಸ್ಪ್ರಿಂಕ್ಲರ್","ரெயின் கன் நீர்ப்பாசனத் தெளிப்பான்","रेन गन सिंचन तुषार यंत्र"],
+    "battery-operated knapsack sprayer": ["Battery-Operated Knapsack Sprayer","బ్యాటరీతో నడిచే వీపు స్ప్రేయర్","बैटरी से चलने वाला पीठ का स्प्रेयर","ಬ್ಯಾಟರಿ ಚಾಲಿತ ಬೆನ್ನಿನ ಸಿಂಪಡಣಾ ಯಂತ್ರ","பேட்டரியில் இயங்கும் முதுகுத் தெளிப்பான்","बॅटरीवर चालणारा पाठीवरील फवारणी पंप"],
+    "manual brass compression sprayer": ["Manual Brass Compression Sprayer","చేతితో నడిపే ఇత్తడి ఒత్తిడి స్ప్రేయర్","हाथ से चलने वाला पीतल का दबाव स्प्रेयर","ಕೈಚಾಲಿತ ಹಿತ್ತಾಳೆಯ ಒತ್ತಡ ಸಿಂಪಡಣಾ ಯಂತ್ರ","கையால் இயக்கும் பித்தளை அழுத்தத் தெளிப்பான்","हाताने चालवायचा पितळी दाब फवारणी पंप"],
+    "heavy-duty uv tarpaulin sheet, 18 × 12 ft": ["Heavy-Duty UV Tarpaulin Sheet, 18 × 12 ft","18 × 12 అడుగుల దృఢమైన యూవీ టార్పాలిన్","18 × 12 फ़ुट की मज़बूत यूवी तिरपाल","18 × 12 ಅಡಿಯ ಬಾಳಿಕೆ ಬರುವ ಯುವಿ ಟಾರ್ಪಾಲಿನ್","18 × 12 அடி வலுவான புறஊதாக் கதிர் தடுப்புத் தார்ப்பாய்","18 × 12 फूट मजबूत यूव्ही ताडपत्री"],
+    "carbon steel sickle / koduval": ["Carbon Steel Sickle / Koduval","కార్బన్ స్టీల్ కొడవలి","कार्बन स्टील की दरांती","ಕಾರ್ಬನ್ ಸ್ಟೀಲ್ ಕುಡುಗೋಲು","கார்பன் எஃகு கொடுவாள்","कार्बन स्टीलचा विळा"],
+    "long-handle hand weeder / hoe": ["Long-Handle Hand Weeder / Hoe","పొడవైన పిడి గల కలుపు తీసే పనిముట్టు","लंबे हत्थे वाली निराई खुरपी","ಉದ್ದ ಹಿಡಿಕೆಯ ಕೈ ಕಳೆ ತೆಗೆಯುವ ಗುದ್ದಲಿ","நீண்ட கைப்பிடியுள்ள களைக்கொத்தி","लांब दांड्याचे खुरपे"],
+    "digital hanging scale, 100 kg capacity": ["Digital Hanging Scale, 100 kg Capacity","100 కిలోల సామర్థ్యం గల డిజిటల్ వేలాడే త్రాసు","100 किलो क्षमता वाला डिजिटल लटकता तराज़ू","100 ಕೆಜಿ ಸಾಮರ್ಥ್ಯದ ಡಿಜಿಟಲ್ ನೇತು ತಕ್ಕಡಿ","100 கிலோ திறனுள்ள மின்னணுத் தொங்குதராசு","100 किलो क्षमतेचा डिजिटल टांगता काटा"],
+    "soil moisture and ph meter": ["Soil Moisture and pH Meter","నేల తేమ, పీహెచ్ కొలత పరికరం","मिट्टी की नमी और पीएच मीटर","ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಪಿಎಚ್ ಮೀಟರ್","மண் ஈரப்பதம், பிஎச் மீட்டர்","जमिनीतील ओलावा आणि पीएच मीटर"],
+    "heavy-duty jute harvest gunny bags": ["Heavy-Duty Jute Harvest Gunny Bags","పంట కోసం బలమైన జనపనార గోనె సంచులు","उपज के लिए मज़बूत जूट की बोरियाँ","ಕೊಯ್ಲಿಗೆ ಗಟ್ಟಿಯಾದ ಸೆಣಬಿನ ಗೋಣಿಚೀಲಗಳು","அறுவடைக்கான வலுவான சணல் சாக்குகள்","कापणीसाठी मजबूत तागाची पोती"],
+    "pruning secateurs / cutter": ["Pruning Secateurs / Cutter","కొమ్మలు కత్తిరించే కత్తెర","छँटाई की कैंची","ರೆಂಬೆ ಕತ್ತರಿಸುವ ಕತ್ತರಿ","கிளை கத்தரிக்கும் கத்தரி","फांद्या छाटण्याची कात्री"],
+    "rechargeable led farmer head torch": ["Rechargeable LED Farmer Head Torch","రీఛార్జ్ చేయగల రైతు ఎల్‌ఈడీ హెడ్ టార్చ్","रीचार्ज करने वाली एलईडी हेड टॉर्च","ಮರುಚಾರ್ಜ್ ಮಾಡಬಹುದಾದ ಎಲ್‌ಇಡಿ ತಲೆ ಟಾರ್ಚ್","மீண்டும் மின்னேற்றக்கூடிய எல்இடி தலைவிளக்கு","रीचार्ज होणारी एलईडी हेड टॉर्च"],
+    "hybrid cotton seed for sowing during the cotton season.": ["Hybrid cotton seed for sowing during the cotton season.","పత్తి సీజన్‌లో విత్తడానికి సంకర పత్తి విత్తనాలు.","कपास के मौसम में बुवाई के लिए संकर बीज।","ಹತ್ತಿ ಹಂಗಾಮಿನಲ್ಲಿ ಬಿತ್ತಲು ಸಂಕರ ಬೀಜಗಳು.","பருத்திப் பருவத்தில் விதைக்க ஏற்ற கலப்பின விதைகள்.","कापूस हंगामात पेरणीसाठी संकरित बियाणे."],
+    "paddy bpt-5204 / sona masoori seeds": ["Paddy BPT-5204 / Sona Masoori Seeds","బీపీటీ-5204 / సోనా మసూరి వరి విత్తనాలు","बीपीटी-5204 / सोना मसूरी धान के बीज","ಬಿಪಿಟಿ-5204 / ಸೋನಾ ಮಸೂರಿ ಭತ್ತದ ಬೀಜಗಳು","பிபிடி-5204 / சோனா மசூரி நெல் விதைகள்","बीपीटी-5204 / सोना मसुरी भाताचे बियाणे"],
+    "fine-grain paddy seed for raising a nursery.": ["Fine-grain paddy seed for raising a nursery.","నారు పెంచడానికి సన్న గింజల వరి విత్తనాలు.","नर्सरी तैयार करने के लिए महीन दाने वाले धान के बीज।","ಸಸಿ ಮಡಿ ತಯಾರಿಸಲು ಸಣ್ಣ ಕಾಳಿನ ಭತ್ತದ ಬೀಜಗಳು.","நாற்றங்கால் அமைக்க ஏற்ற சன்ன ரக நெல் விதைகள்.","रोपवाटिकेसाठी बारीक दाण्याच्या भाताचे बियाणे."],
+    "hybrid maize / corn seeds": ["Hybrid Maize / Corn Seeds","సంకర మొక్కజొన్న విత్తనాలు","संकर मक्का के बीज","ಸಂಕರ ಮೆಕ್ಕೆಜೋಳದ ಬೀಜಗಳು","கலப்பின மக்காச்சோள விதைகள்","संकरित मक्याचे बियाणे"],
+    "hybrid maize seed for grain production.": ["Hybrid maize seed for grain production.","గింజల ఉత్పత్తి కోసం సంకర మొక్కజొన్న విత్తనాలు.","दाने की फसल के लिए संकर मक्का के बीज।","ಕಾಳಿನ ಉತ್ಪಾದನೆಗಾಗಿ ಸಂಕರ ಮೆಕ್ಕೆಜೋಳದ ಬೀಜಗಳು.","மணிகள் உற்பத்திக்கான கலப்பின மக்காச்சோள விதைகள்.","दाण्याच्या उत्पादनासाठी संकरित मक्याचे बियाणे."],
+    "teja red chilli hybrid seeds": ["Teja Red Chilli Hybrid Seeds","తేజా ఎర్ర మిరప సంకర విత్తనాలు","तेजा लाल मिर्च के संकर बीज","ತೇಜಾ ಕೆಂಪು ಮೆಣಸಿನಕಾಯಿ ಸಂಕರ ಬೀಜಗಳು","தேஜா சிவப்பு மிளகாய் கலப்பின விதைகள்","तेजा लाल मिरचीचे संकरित बियाणे"],
+    "teja hybrid seed for growing hot red chillies.": ["Teja hybrid seed for growing hot red chillies.","ఘాటైన ఎర్ర మిరప పండించడానికి తేజా సంకర విత్తనాలు.","तीखी लाल मिर्च उगाने के लिए तेजा संकर बीज।","ಖಾರದ ಕೆಂಪು ಮೆಣಸಿನಕಾಯಿ ಬೆಳೆಯಲು ತೇಜಾ ಸಂಕರ ಬೀಜಗಳು.","காரமான சிவப்பு மிளகாய் வளர்க்க தேஜா கலப்பின விதைகள்.","तिखट लाल मिरची पिकवण्यासाठी तेजा संकरित बियाणे."],
+    "red gram / tur icpl-87119 seeds": ["Red Gram / Tur ICPL-87119 Seeds","ఐసీపీఎల్-87119 కంది విత్తనాలు","आईसीपीएल-87119 अरहर / तूर के बीज","ಐಸಿಪಿಎಲ್-87119 ತೊಗರಿ ಬೀಜಗಳು","ஐசிபிஎல்-87119 துவரை விதைகள்","आयसीपीएल-87119 तुरीचे बियाणे"],
+    "icpl-87119 seed for growing a tur dal crop.": ["ICPL-87119 seed for growing a tur dal crop.","కంది పంట సాగుకు ఐసీపీఎల్-87119 విత్తనాలు.","अरहर की फसल के लिए आईसीपीएल-87119 बीज।","ತೊಗರಿ ಬೆಳೆಗೆ ಐಸಿಪಿಎಲ್-87119 ಬೀಜಗಳು.","துவரை சாகுபடிக்கான ஐசிபிஎல்-87119 விதைகள்.","तुरीच्या लागवडीसाठी आयसीपीएल-87119 बियाणे."],
+    "groundnut k-6 quality seeds": ["Groundnut K-6 Quality Seeds","కే-6 నాణ్యమైన వేరుశనగ విత్తనాలు","के-6 किस्म के गुणवत्तापूर्ण मूंगफली बीज","ಕೆ-6 ತಳಿಯ ಗುಣಮಟ್ಟದ ಕಡಲೆಕಾಯಿ ಬೀಜಗಳು","கே-6 தரமான நிலக்கடலை விதைகள்","के-6 वाणाचे दर्जेदार भुईमूग बियाणे"],
+    "k-6 groundnut seed for oilseed cultivation.": ["K-6 groundnut seed for oilseed cultivation.","నూనెగింజల సాగుకు కే-6 వేరుశనగ విత్తనాలు.","तिलहन की खेती के लिए के-6 मूंगफली बीज।","ಎಣ್ಣೆಕಾಳು ಬೆಳೆಗೆ ಕೆ-6 ಕಡಲೆಕಾಯಿ ಬೀಜಗಳು.","எண்ணெய்வித்துப் பயிராக வளர்க்க கே-6 நிலக்கடலை விதைகள்.","तेलबिया लागवडीसाठी के-6 भुईमूग बियाणे."],
+    "neem coated urea 46% n": ["Neem Coated Urea 46% N","వేప పూత యూరియా 46% నత్రజని","नीम-लेपित यूरिया 46% नाइट्रोजन","ಬೇವಿನ ಲೇಪಿತ ಯೂರಿಯಾ 46% ಸಾರಜನಕ","வேப்புப் பூச்சிட்ட யூரியா 46% தழைச்சத்து","निंबोळी-लेपित युरिया 46% नत्र"],
+    "neem-coated nitrogen fertilizer for crop growth.": ["Neem-coated nitrogen fertilizer for crop growth.","పంట ఎదుగుదలకు వేప పూతతో కూడిన నత్రజని ఎరువు.","फसल की बढ़वार के लिए नीम-लेपित नाइट्रोजन खाद।","ಬೆಳೆಯ ಬೆಳವಣಿಗೆಗೆ ಬೇವಿನ ಲೇಪಿತ ಸಾರಜನಕ ಗೊಬ್ಬರ.","பயிர் வளர்ச்சிக்கான வேப்புப் பூச்சிட்ட தழைச்சத்து உரம்.","पिकाच्या वाढीसाठी निंबोळी-लेपित नत्रखत."],
+    "dap 18-46-0 fertilizer": ["DAP 18-46-0 Fertilizer","డీఏపీ 18-46-0 ఎరువు","डीएपी 18-46-0 खाद","ಡಿಎಪಿ 18-46-0 ಗೊಬ್ಬರ","டிஏபி 18-46-0 உரம்","डीएपी 18-46-0 खत"],
+    "supplies nitrogen and phosphorus for early crop growth.": ["Supplies nitrogen and phosphorus for early crop growth.","పంట తొలి దశ ఎదుగుదలకు నత్రజని, భాస్వరం అందిస్తుంది.","फसल की शुरुआती बढ़वार के लिए नाइट्रोजन और फॉस्फोरस देता है।","ಆರಂಭಿಕ ಬೆಳೆ ಬೆಳವಣಿಗೆಗೆ ಸಾರಜನಕ ಮತ್ತು ರಂಜಕ ಒದಗಿಸುತ್ತದೆ.","பயிரின் ஆரம்ப வளர்ச்சிக்குத் தழைச்சத்தும் மணிச்சத்தும் அளிக்கிறது.","पिकाच्या सुरुवातीच्या वाढीसाठी नत्र आणि स्फुरद पुरवते."],
+    "npk 19:19:19 complex fertilizer": ["NPK 19:19:19 Complex Fertilizer","ఎన్‌పీకే 19:19:19 మిశ్రమ ఎరువు","एनपीके 19:19:19 मिश्रित खाद","ಎನ್‌ಪಿಕೆ 19:19:19 ಸಂಯುಕ್ತ ಗೊಬ್ಬರ","என்பிகே 19:19:19 கூட்டு உரம்","एनपीके 19:19:19 संयुक्त खत"],
+    "provides nitrogen, phosphorus and potassium in equal proportions.": ["Provides nitrogen, phosphorus and potassium in equal proportions.","నత్రజని, భాస్వరం, పొటాషియంను సమపాళ్లలో అందిస్తుంది.","नाइट्रोजन, फॉस्फोरस और पोटैशियम बराबर अनुपात में देता है।","ಸಾರಜನಕ, ರಂಜಕ ಮತ್ತು ಪೊಟ್ಯಾಸಿಯಂ ಅನ್ನು ಸಮಪ್ರಮಾಣದಲ್ಲಿ ಒದಗಿಸುತ್ತದೆ.","தழைச்சத்து, மணிச்சத்து, சாம்பல்சத்தைச் சம அளவில் அளிக்கிறது.","नत्र, स्फुरद आणि पालाश समान प्रमाणात पुरवते."],
+    "mop / muriate of potash": ["MOP / Muriate of Potash","ఎంఓపీ / మ్యూరియేట్ ఆఫ్ పొటాష్","एमओपी / म्यूरेट ऑफ पोटाश","ಎಂಒಪಿ / ಮ್ಯೂರಿಯೇಟ್ ಆಫ್ ಪೊಟ್ಯಾಶ್","எம்ஓபி / மியூரியேட் ஆஃப் பொட்டாஷ்","एमओपी / म्युरिएट ऑफ पोटॅश"],
+    "potassium fertilizer for crops that need extra potash.": ["Potassium fertilizer for crops that need extra potash.","అదనపు పొటాష్ అవసరమైన పంటలకు పొటాషియం ఎరువు.","अतिरिक्त पोटाश की जरूरत वाली फसलों के लिए पोटैशियम खाद।","ಹೆಚ್ಚುವರಿ ಪೊಟ್ಯಾಶ್ ಬೇಕಾದ ಬೆಳೆಗಳಿಗೆ ಪೊಟ್ಯಾಸಿಯಂ ಗೊಬ್ಬರ.","கூடுதல் சாம்பல்சத்து தேவைப்படும் பயிர்களுக்கான உரம்.","जादा पालाशाची गरज असलेल्या पिकांसाठी पालाश खत."],
+    "zinc sulphate micronutrient": ["Zinc Sulphate Micronutrient","జింక్ సల్ఫేట్ సూక్ష్మ పోషకం","जिंक सल्फेट सूक्ष्म पोषक","ಜಿಂಕ್ ಸಲ್ಫೇಟ್ ಸೂಕ್ಷ್ಮ ಪೋಷಕಾಂಶ","துத்தநாக சல்பேட் நுண்ணூட்டம்","झिंक सल्फेट सूक्ष्म अन्नद्रव्य"],
+    "supplies zinc where a soil test shows a deficiency.": ["Supplies zinc where a soil test shows a deficiency.","నేల పరీక్షలో జింక్ లోపం తేలితే జింక్‌ను అందిస్తుంది.","मिट्टी की जाँच में जिंक की कमी मिलने पर जिंक की पूर्ति करता है।","ಮಣ್ಣು ಪರೀಕ್ಷೆಯಲ್ಲಿ ಕೊರತೆ ಕಂಡಲ್ಲಿ ಸತುವನ್ನು ಒದಗಿಸುತ್ತದೆ.","மண் பரிசோதனையில் குறைபாடு தெரிந்தால் துத்தநாகத்தை அளிக்கிறது.","माती परीक्षणात कमतरता आढळल्यास झिंक पुरवते."],
+    "organic vermicompost manure": ["Organic Vermicompost Manure","సేంద్రియ వానపాముల ఎరువు","जैविक केंचुआ खाद","ಸಾವಯವ ಎರೆಹುಳು ಗೊಬ್ಬರ","இயற்கை மண்புழு உரம்","सेंद्रिय गांडूळ खत"],
+    "earthworm compost that adds organic matter to the soil.": ["Earthworm compost that adds organic matter to the soil.","నేలకు సేంద్రియ పదార్థాన్ని చేర్చే వానపాముల ఎరువు.","मिट्टी में जैविक पदार्थ बढ़ाने वाली केंचुआ खाद।","ಮಣ್ಣಿಗೆ ಸಾವಯವ ಪದಾರ್ಥ ಸೇರಿಸುವ ಎರೆಹುಳು ಗೊಬ್ಬರ.","மண்ணில் கரிமப் பொருளைச் சேர்க்கும் மண்புழு உரம்.","जमिनीतील सेंद्रिय घटक वाढवणारे गांडूळ खत."],
+    "fertilizers": ["Fertilizers","ఎరువులు","उर्वरक","ಗೊಬ್ಬರಗಳು","உரங்கள்","खते"],
+    "government-rate bag": ["government-rate bag","ప్రభుత్వ ధర సంచి","सरकारी दर की बोरी","ಸರ್ಕಾರಿ ದರದ ಚೀಲ","அரசு விலை மூட்டை","सरकारी दराची गोणी"],
+    "prices shown are for this demo.": ["Prices shown are for this demo.","చూపిన ధరలు ఈ నమూనా కోసం మాత్రమే.","दिखाए गए दाम इस डेमो के लिए हैं।","ತೋರಿಸಿರುವ ಬೆಲೆಗಳು ಈ ಮಾದರಿಗೆ ಮಾತ್ರ.","காட்டப்பட்ட விலைகள் இந்த மாதிரிக்கானவை.","दाखवलेले दर या प्रात्यक्षिकापुरते आहेत."],
     "pickup, delivery, and payment updates are simulated.": ["Pickup, delivery, and payment updates are simulated.","పికప్, సరఫరా, చెల్లింపు స్థితులు నమూనా కోసం మాత్రమే.","उठान, डिलीवरी और भुगतान के अपडेट केवल डेमो के लिए हैं।","ಪಿಕಪ್, ವಿತರಣೆ ಮತ್ತು ಪಾವತಿಯ ಸ್ಥಿತಿಗಳು ಮಾದರಿಗಾಗಿ ಮಾತ್ರ.","சரக்கு எடுத்தல், விநியோகம் மற்றும் பணம் செலுத்துதல் பற்றிய நிலைகள் மாதிரிக்காக மட்டுமே.","उचल, वितरण आणि पेमेंटची स्थिती केवळ प्रात्यक्षिकासाठी आहे."],
     "fair price & payout estimate": ["Fair Price & Payout Estimate","సరసమైన ధర, చెల్లింపు అంచనా","उचित मूल्य और भुगतान का अनुमान","ನ್ಯಾಯಯುತ ಬೆಲೆ ಮತ್ತು ಪಾವತಿ ಅಂದಾಜು","நியாய விலை மற்றும் பணத் தொகை மதிப்பீடு","वाजवी भाव आणि देय रकमेचा अंदाज"],
     "today's mandi rate: {rate} per quintal": ["Today's mandi rate: {rate} per quintal","నేటి మండీ ధర: క్వింటాల్‌కు {rate}","आज की मंडी दर: {rate} प्रति क्विंटल","ಇಂದಿನ ಮಂಡಿ ದರ: ಕ್ವಿಂಟಲ್‌ಗೆ {rate}","இன்றைய மண்டி விலை: குவிண்டாலுக்கு {rate}","आजचा मंडी दर: प्रति क्विंटल {rate}"],
@@ -372,8 +503,8 @@
     "proceed with buyer / partner account?": ["Proceed with Buyer / Partner Account?","కొనుగోలుదారు / భాగస్వామి ఖాతాతో కొనసాగాలా?","खरीदार / साझेदार खाते से आगे बढ़ें?","ಖರೀದಿದಾರ / ಪಾಲುದಾರ ಖಾತೆಯೊಂದಿಗೆ ಮುಂದುವರಿಯಬೇಕೇ?","வாங்குபவர் / கூட்டாளர் கணக்குடன் தொடரவா?","खरेदीदार / भागीदार खात्यासह पुढे जायचे का?"],
     "yes": ["Yes","అవును","हाँ","ಹೌದು","ஆம்","होय"],
     "no": ["No","కాదు","नहीं","ಇಲ್ಲ","இல்லை","नाही"],
-    "👨‍🌾 farmer: +91 {phone}": ["👨‍🌾 Farmer: +91 {phone}","👨‍🌾 రైతు: +91 {phone}","👨‍🌾 किसान: +91 {phone}","👨‍🌾 ರೈತ: +91 {phone}","👨‍🌾 விவசாயி: +91 {phone}","👨‍🌾 शेतकरी: +91 {phone}"],
-    "🏭 buyer: +91 {phone}": ["🏭 Buyer: +91 {phone}","🏭 కొనుగోలుదారు: +91 {phone}","🏭 खरीदार: +91 {phone}","🏭 ಖರೀದಿದಾರ: +91 {phone}","🏭 வாங்குபவர்: +91 {phone}","🏭 खरेदीदार: +91 {phone}"],
+    "●‍◆ farmer: +91 {phone}": ["●‍◆ Farmer: +91 {phone}","●‍◆ రైతు: +91 {phone}","●‍◆ किसान: +91 {phone}","●‍◆ ರೈತ: +91 {phone}","●‍◆ விவசாயி: +91 {phone}","●‍◆ शेतकरी: +91 {phone}"],
+    "■ buyer: +91 {phone}": ["■ Buyer: +91 {phone}","■ కొనుగోలుదారు: +91 {phone}","■ खरीदार: +91 {phone}","■ ಖರೀದಿದಾರ: +91 {phone}","■ வாங்குபவர்: +91 {phone}","■ खरेदीदार: +91 {phone}"],
     "could not save your session. please try again.": ["Could not save your session. Please try again.","మీ సెషన్‌ను సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.","आपका सत्र सहेजा नहीं जा सका। फिर कोशिश करें।","ನಿಮ್ಮ ಸೆಷನ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","உங்கள் அமர்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.","तुमचे सत्र जतन करता आले नाही. पुन्हा प्रयत्न करा."],
     "enter your 10-digit mobile number to continue.": ["Enter your 10-digit mobile number to continue.","కొనసాగడానికి మీ 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.","जारी रखने के लिए अपना 10 अंकों का मोबाइल नंबर दर्ज करें।","ಮುಂದುವರಿಯಲು ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.","தொடர உங்கள் 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்.","पुढे जाण्यासाठी तुमचा 10 अंकी मोबाइल क्रमांक भरा."],
     "mobile number": ["Mobile Number","మొబైల్ నంబర్","मोबाइल नंबर","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","கைபேசி எண்","मोबाइल क्रमांक"],
@@ -402,7 +533,7 @@
     "open": ["Open","అందుబాటులో","उपलब्ध","ಲಭ್ಯ","கிடைக்கும்","उपलब्ध"],
     "work with farmers directly and agree on a fair price for every lot.": ["Work with farmers directly and agree on a fair price for every lot.","రైతులతో నేరుగా మాట్లాడి ప్రతి పంట మొత్తానికి న్యాయమైన ధర నిర్ణయించండి.","किसानों से सीधे बात करें और हर खेप के लिए उचित कीमत तय करें।","ರೈತರೊಂದಿಗೆ ನೇರವಾಗಿ ಮಾತನಾಡಿ ಪ್ರತಿ ಸರಕಿಗೂ ನ್ಯಾಯಯುತ ಬೆಲೆ ನಿಗದಿಪಡಿಸಿ.","விவசாயிகளுடன் நேரடியாகப் பேசி ஒவ்வொரு தொகுதிக்கும் நியாயமான விலையை முடிவு செய்யுங்கள்.","शेतकऱ्यांशी थेट बोला आणि प्रत्येक खेपेसाठी योग्य किंमत ठरवा."],
     "© 2025 kisandirect demo • made for the people who grow our food.": ["© 2025 KisanDirect demo • Made for the people who grow our food.","© 2025 KisanDirect డెమో • మన ఆహారాన్ని పండించే వారి కోసం.","© 2025 KisanDirect डेमो • हमारा अन्न उगाने वालों के लिए।","© 2025 KisanDirect ಮಾದರಿ • ನಮ್ಮ ಆಹಾರ ಬೆಳೆಯುವವರಿಗಾಗಿ.","© 2025 KisanDirect மாதிரி • நமது உணவை விளைவிப்பவர்களுக்காக.","© 2025 KisanDirect डेमो • आपले अन्न पिकवणाऱ्यांसाठी."],
-    "🌱 fair prices. direct connections. stronger harvests.": ["🌱 Fair prices. Direct connections. Stronger harvests.","🌱 న్యాయమైన ధరలు. నేరుగా సంబంధాలు. మెరుగైన పంటలు.","🌱 उचित कीमतें। सीधे संपर्क। बेहतर फसलें।","🌱 ನ್ಯಾಯಯುತ ಬೆಲೆ. ನೇರ ಸಂಪರ್ಕ. ಉತ್ತಮ ಬೆಳೆ.","🌱 நியாயமான விலை. நேரடித் தொடர்பு. சிறந்த விளைச்சல்.","🌱 योग्य दर. थेट संपर्क. उत्तम पीक."],
+    "◆ fair prices. direct connections. stronger harvests.": ["◆ Fair prices. Direct connections. Stronger harvests.","◆ న్యాయమైన ధరలు. నేరుగా సంబంధాలు. మెరుగైన పంటలు.","◆ उचित कीमतें। सीधे संपर्क। बेहतर फसलें।","◆ ನ್ಯಾಯಯುತ ಬೆಲೆ. ನೇರ ಸಂಪರ್ಕ. ಉತ್ತಮ ಬೆಳೆ.","◆ நியாயமான விலை. நேரடித் தொடர்பு. சிறந்த விளைச்சல்.","◆ योग्य दर. थेट संपर्क. उत्तम पीक."],
     "your harvest deserves": ["Your harvest deserves","మీ పంటకు అర్హమైనది","आपकी फसल की हकदार है","ನಿಮ್ಮ ಬೆಳೆಗೆ ಅರ್ಹವಾದುದು","உங்கள் விளைச்சலுக்குத் தகுதியானது","तुमच्या पिकाचा हक्क"],
     "a direct route to market.": ["a direct route to market.","మార్కెట్‌కు నేరుగా చేరే మార్గం.","बाज़ार तक सीधा रास्ता।","ಮಾರುಕಟ್ಟೆಗೆ ನೇರ ದಾರಿ.","சந்தைக்கு நேரடி வழி.","बाजारपेठेपर्यंत थेट मार्ग."],
     "connect with trusted mills, arrange a pickup, and keep every rupee and every update in view.": ["Connect with trusted mills, arrange a pickup, and keep every rupee and every update in view.","నమ్మకమైన మిల్లులతో కలవండి, పికప్ ఏర్పాటు చేసుకోండి, ప్రతి రూపాయి మరియు సమాచారాన్ని తెలుసుకోండి.","भरोसेमंद मिलों से जुड़ें, पिकअप तय करें और हर रुपये व अपडेट पर नज़र रखें।","ನಂಬಿಕಸ್ಥ ಗಿರಣಿಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ, ಪಿಕಪ್ ಏರ್ಪಡಿಸಿ ಮತ್ತು ಪ್ರತಿ ರೂಪಾಯಿ ಹಾಗೂ ಮಾಹಿತಿಯನ್ನು ಗಮನದಲ್ಲಿಡಿ.","நம்பகமான ஆலைகளுடன் இணைந்து, சரக்கு எடுப்பை ஏற்பாடு செய்து, ஒவ்வொரு ரூபாயையும் புதுப்பிப்பையும் அறியுங்கள்.","विश्वासू गिरण्यांशी जोडा, पिकअप ठरवा आणि प्रत्येक रुपया व अपडेट जाणून घ्या."],
@@ -478,6 +609,12 @@
     "searching nearby trucks • est. assignment in ~1 hr 30 mins": ["Searching nearby trucks • Est. assignment in ~1 hr 30 mins","సమీపంలోని ట్రక్కుల కోసం వెతుకుతున్నాం • సుమారు 1 గంట 30 నిమిషాల్లో కేటాయింపు","आस-पास के ट्रक खोज रहे हैं • लगभग 1 घंटे 30 मिनट में ट्रक तय होगा","ಹತ್ತಿರದ ಟ್ರಕ್‌ಗಳನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇವೆ • ಸುಮಾರು 1 ಗಂಟೆ 30 ನಿಮಿಷಗಳಲ್ಲಿ ನಿಯೋಜನೆ","அருகிலுள்ள லாரிகளைத் தேடுகிறோம் • சுமார் 1 மணி 30 நிமிடங்களில் ஒதுக்கப்படும்","जवळचे ट्रक शोधत आहोत • सुमारे १ तास ३० मिनिटांत ट्रक नेमला जाईल"],
     "truck assigned • scheduled farm pickup within 24 hrs": ["Truck assigned • Scheduled farm pickup within 24 hrs","ట్రక్కు కేటాయించాం • 24 గంటల్లో పొలం నుంచి పంట సేకరణ","ट्रक तय हो गया • 24 घंटे के भीतर खेत से फसल उठाने का समय तय है","ಟ್ರಕ್ ನಿಯೋಜಿಸಲಾಗಿದೆ • 24 ಗಂಟೆಗಳೊಳಗೆ ಹೊಲದಿಂದ ಬೆಳೆ ಸಂಗ್ರಹ ನಿಗದಿಯಾಗಿದೆ","லாரி ஒதுக்கப்பட்டது • 24 மணி நேரத்திற்குள் வயலிலிருந்து விளைபொருள் எடுக்கப்படும்","ट्रक नेमला आहे • २४ तासांच्या आत शेतातून पीक उचलण्याचे नियोजन आहे"],
     "scheduled": ["Scheduled","నిర్ణయించిన సమయం","निर्धारित समय","ನಿಗದಿತ ಸಮಯ","திட்டமிட்ட நேரம்","नियोजित वेळ"],
+    "assign truck": ["Assign truck","ట్రక్కును కేటాయించండి","ट्रक तय करें","ಟ್ರಕ್ ನಿಯೋಜಿಸಿ","லாரியை ஒதுக்கவும்","ट्रक नेमा"],
+    "live network": ["Live Network","ప్రత్యక్ష నెట్‌వర్క్","लाइव नेटवर्क","ನೇರ ಸಂಪರ್ಕ","நேரலை இணைப்பு","थेट नेटवर्क"],
+    "local mode": ["Local Mode","స్థానిక విధానం","स्थानीय मोड","ಸ್ಥಳೀಯ ಮೋಡ್","உள்ளூர் முறை","स्थानिक मोड"],
+    "shared listing": ["Shared listing","పంచుకున్న పంట నమోదు","साझा फसल सूची","ಹಂಚಿದ ಬೆಳೆ ಪಟ್ಟಿ","பகிரப்பட்ட பயிர்ப் பதிவு","सामायिक पीक नोंद"],
+    "update mill rate": ["Update mill rate","మిల్లు ధరను మార్చండి","मिल दर बदलें","ಮಿಲ್ ದರ ನವೀಕರಿಸಿ","ஆலை விலையைப் புதுப்பிக்கவும்","मिलचा दर बदला"],
+    "rate per quintal": ["Rate per quintal","క్వింటాలుకు ధర","प्रति क्विंटल दर","ಕ್ವಿಂಟಲ್‌ಗೆ ದರ","குவிண்டாலுக்கு விலை","प्रति क्विंटल दर"],
     "confirm pickup": ["Confirm pickup","పంట సేకరణను నిర్ధారించండి","फसल उठाने की पुष्टि करें","ಬೆಳೆ ಸಂಗ್ರಹವನ್ನು ದೃಢೀಕರಿಸಿ","விளைபொருள் எடுத்ததை உறுதிசெய்யவும்","पीक उचलल्याची पुष्टी करा"],
     "release payment": ["Release payment","చెల్లింపును పంపండి","भुगतान जारी करें","ಪಾವತಿ ಬಿಡುಗಡೆ ಮಾಡಿ","பணத்தை அனுப்பவும்","पेमेंट जारी करा"],
     "listed": ["Listed","నమోదైంది","सूचीबद्ध","ಪಟ್ಟಿಯಾಗಿದೆ","பட்டியலிடப்பட்டது","नोंदवले"],
@@ -964,17 +1101,20 @@
     {id:'KD-2039',name:'Vijay Patil',village:'Nashik',state:'Maharashtra',crop:'Red Gram',quantity:20,price:6800,status:'pickup',sample:true,farmerPhone:'0000006052',created:'Today, 7:50 AM',truck:{vehicle:'MH 15 AB 2050',driver:'Sanjay Patil'}},
     {id:'KD-2038',name:'Basavaraj H',village:'Hubballi',state:'Karnataka',crop:'Paddy',quantity:15,price:2350,status:'paid',sample:true,farmerPhone:'0000001148',created:'Yesterday, 4:30 PM'}
   ];
-  const statusInfo = {open:{label:'Listed',class:'bg-amber-50 text-amber-700',step:0},truck:{label:'Assigned',class:'bg-blue-50 text-blue-700',step:1},pickup:{label:'Picked Up',class:'bg-violet-50 text-violet-700',step:2},paid:{label:'Paid',class:'bg-emerald-50 text-emerald-700',step:3}};
+  const statusInfo = {open:{label:'Listed',class:'status-listed ink-primary',step:0},truck:{label:'Assigned',class:'status-logistics ink-primary',step:1},pickup:{label:'Picked Up',class:'status-logistics ink-primary',step:2},paid:{label:'Paid',class:'status-paid ink-primary',step:3}};
   const $ = s => document.querySelector(s);
   const t = window.kdText;
   const label = (source, values) => esc(t(source, values));
   const validPhone = phone => /^[0-9]{10}$/.test(phone);
-  const orderKey = 'kd-orders';
+  const orderKey = 'kisandirect_orders';
+  const inputOrderKey = 'kisandirect_input_orders';
+  const ratesKey = 'kisandirect_rates';
   const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
   const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
-    Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500};
-  const advertisedCrops = ['Cotton', 'Paddy', 'Red Gram', 'Chilli', 'Maize'];
+    Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500,
+    Soybean:4900, 'Bengal Gram':5650, Wheat:2550};
   const harvestFields = $('#farmerForm').elements;
+  const harvestCrops = Array.from(harvestFields.crop.options, option => option.value);
   let rateDay;
   let mandiRates = {};
 
@@ -996,7 +1136,7 @@
     rateDay = today;
     const day = Date.parse(today) / 86400000;
     mandiRates = Object.fromEntries(Object.keys(mandiBaselines).map(crop => {
-      const rate = estimatedRate(crop, day);
+      const rate = readNetworkRecord('rate', today + ':' + crop.replaceAll(' ', '_'))?.rate ?? estimatedRate(crop, day);
       const previous = estimatedRate(crop, day - 1);
       return [crop, {rate, trend:(rate / previous - 1) * 100}];
     }));
@@ -1014,13 +1154,17 @@
 
   function renderRates() {
     refreshMandiRates();
-    const cards = advertisedCrops.map(crop => {
+    const cards = harvestCrops.map(crop => {
       const {rate, trend} = mandiRates[crop];
       const percentage = new Intl.NumberFormat(numberLocale(), {style:'percent', signDisplay:'exceptZero', minimumFractionDigits:1, maximumFractionDigits:1}).format(trend / 100);
       const demand = trend >= 1.5 ? 'High demand' : trend <= -1.5 ? 'Lower demand' : 'Steady demand';
-      return `<div><dt class="text-sm text-slate-600">${label(crop)}</dt><dd class="font-bold text-leaf-800">${esc(money(rate))}</dd><dd class="text-xs font-semibold ${trend < 0 ? 'text-amber-800' : 'text-leaf-700'}">${esc(percentage)} · ${label(demand)}</dd></div>`;
+      return `<div><dt class="text-sm ink-secondary">${label(crop)}</dt><dd class="mandi-price">${esc(money(rate))}</dd><dd class="text-xs font-semibold ${trend < 0 ? 'ink-primary' : 'ink-primary'}">${esc(percentage)} · ${label(demand)}</dd></div>`;
     }).join('');
     $('#farmerRates').innerHTML = $('#buyerRates').innerHTML = cards;
+    const select = $('#millRateForm').elements.crop;
+    const selected = select.value;
+    select.replaceChildren(...harvestCrops.map(crop => new Option(t(crop), crop)));
+    if (harvestCrops.includes(selected)) select.value = selected;
     renderEstimate();
   }
 
@@ -1028,33 +1172,55 @@
   $('#farmerForm').addEventListener('change', renderEstimate);
   window.addEventListener('focus', renderRates);
 
-  const roleKey = 'userRole';
-  const farmerPhoneKey = 'farmerPhone';
-  const buyerPhoneKey = 'userPhone';
-  const legacyPhoneKey = 'kd-farmer-phone';
+  const sessionKey = 'kisandirect_session';
   function readSession() {
-    const role = localStorage.getItem(roleKey);
-    if (role !== 'farmer' && role !== 'buyer') return null;
-    const phone = localStorage.getItem(role === 'farmer' ? farmerPhoneKey : buyerPhoneKey);
-    return validPhone(phone) ? {role, phone} : null;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(sessionKey));
+      return (saved?.role === 'farmer' || saved?.role === 'buyer') && validPhone(saved.phone) ? saved : null;
+    } catch {
+      return null;
+    }
   }
   function readOrders() {
-    try {
-      const stored = JSON.parse(localStorage.getItem(orderKey));
-      if (Array.isArray(stored)) return stored;
-    } catch { /* Recover sample data if stored JSON is invalid. */ }
+    const stored = readStoredJSON(orderKey);
+    if (Array.isArray(stored)) return stored;
     return samples;
   }
+  function readStoredJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+  function readRecordMap(key) {
+    const stored = readStoredJSON(key);
+    return stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+  }
+  function migrateRecordMap(key, legacyPrefix) {
+    if (localStorage.getItem(key) !== null) return;
+    const records = Object.keys(localStorage).filter(name => name.startsWith(legacyPrefix))
+      .map(name => [name.slice(legacyPrefix.length), readStoredJSON(name)])
+      .filter(([, record]) => record && typeof record === 'object');
+    localStorage.setItem(key, JSON.stringify(Object.fromEntries(records)));
+  }
+  function writeRecord(key, record) {
+    localStorage.setItem(key, JSON.stringify({...readRecordMap(key), [record.id]:record}));
+  }
+  if (localStorage.getItem(orderKey) === null) {
+    const legacyOrders = readStoredJSON('kd-orders');
+    if (Array.isArray(legacyOrders)) localStorage.setItem(orderKey, JSON.stringify(legacyOrders));
+  }
+  migrateRecordMap(inputOrderKey, 'kd-input-order:');
+  migrateRecordMap(ratesKey, 'kd-rate:');
   let orders = readOrders();
   if (orders === samples) localStorage.setItem(orderKey, JSON.stringify(samples));
+  let renderedSharedState;
   let session = readSession();
   let farmerPhone = session?.role === 'farmer' ? session.phone : '';
   let otp, error, notice;
   let verifiedPhone = '';
   let rolePrompt = '';
-  function saveOrders(next) {
+  function saveOrders(next, broadcast) {
     localStorage.setItem(orderKey, JSON.stringify(next));
     orders = next;
+    if (broadcast) queueNetworkRecord('harvest', broadcast);
     render();
   }
   function toast(source, values) {
@@ -1068,7 +1234,7 @@
   function loginText() {
     $('#phoneBadge').hidden = !session;
     $('#phoneBadge').textContent = session
-      ? t(session.role === 'farmer' ? '👨‍🌾 Farmer: +91 {phone}' : '🏭 Buyer: +91 {phone}', session) : '';
+      ? t(session.role === 'farmer' ? '●‍◆ Farmer: +91 {phone}' : '■ Buyer: +91 {phone}', session) : '';
     $('#switchNumber').textContent = t(session ? 'Switch Number / Logout' : 'Log in');
     $('#roleQuestion').textContent = rolePrompt ? t(rolePrompt) : '';
     $('#kdSmsText').textContent = otp ? t('Simulated SMS: Your KisanDirect OTP is {code}', otp) : '';
@@ -1094,10 +1260,7 @@
     window.scrollTo({top:0, behavior:'instant'});
   }
   $('#switchNumber').onclick = () => {
-    localStorage.removeItem(roleKey);
-    localStorage.removeItem(farmerPhoneKey);
-    localStorage.removeItem(buyerPhoneKey);
-    localStorage.removeItem(legacyPhoneKey);
+    sessionStorage.removeItem(sessionKey);
     session = null;
     farmerPhone = '';
     resetCart();
@@ -1164,10 +1327,7 @@
           localStorage.removeItem(cartKey(''));
         }
       }
-      localStorage.setItem(role === 'farmer' ? farmerPhoneKey : buyerPhoneKey, phone);
-      localStorage.removeItem(role === 'farmer' ? buyerPhoneKey : farmerPhoneKey);
-      localStorage.removeItem(legacyPhoneKey);
-      localStorage.setItem(roleKey, role);
+      sessionStorage.setItem(sessionKey, JSON.stringify({role, phone}));
     } catch {
       error = 'Could not save your session. Please try again.';
       loginText();
@@ -1182,8 +1342,9 @@
     renderCart();
     render();
     resumeCartCheckout();
+    syncNetwork();
   };
-  const empty = msg => '<p class="rounded-xl bg-stone-50 p-4 text-sm text-slate-500">' + label(msg) + '</p>';
+  const empty = msg => '<p class="rounded-xl surface-green p-4 text-sm ink-secondary">' + label(msg) + '</p>';
   function createdLabel(value) {
     const locale = document.documentElement.lang + '-IN';
     const timeLabel = date => esc(date.toLocaleTimeString(locale, {hour:'numeric', minute:'2-digit', hour12:false}));
@@ -1207,6 +1368,7 @@
     pickup:'Pickup verified • Payment processing within 30 mins'
   };
   const buyerActions = {
+    open:{next:'truck', time:'assignedAt', label:'Assign truck'},
     truck:{next:'pickup', time:'pickedUpAt', label:'Confirm pickup'},
     pickup:{next:'paid', time:'paidAt', label:'Release payment'}
   };
@@ -1214,16 +1376,17 @@
   function cropAssignmentDetails(order) {
     const truck = order.assignment ?? order.truck;
     if (!truck || order.status === "open") return "";
-    return `<p class="mt-3 text-xs font-bold text-leaf-800">🚚 ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>`;
+    return `<p class="truck-details"> ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>`;
   }
 
   function card(o, buyer = false) {
     const si = statusInfo[o.status];
     const action = buyer ? buyerActions[o.status] : null;
     const progress = orderProgress(o, si.step, cropStages.map(stage => stage.label), "crop-progress mt-4");
-    return `<article class="rounded-2xl border border-stone-100 bg-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-leaf-50 text-lg">${o.crop==='Cotton'?'☁️':o.crop==='Chilli'?'🌶️':'🌾'}</span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${esc(o.name)}</h4><span class="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">${esc(o.id)}</span></div><p class="mt-0.5 text-xs text-slate-500">📍 ${esc(o.village)}${o.state?' — '+esc(o.state):''} <span class="mx-1 text-stone-300">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold text-slate-800">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="text-slate-500">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="text-slate-400">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3"><span class="text-xs text-slate-400">📱 ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
+    return `<article class="rounded-2xl border palette-border surface-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg">${o.crop==='Cotton'?'◆':o.crop==='Chilli'?'◇':'◆'}</span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary">◇ ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t palette-border pt-3"><span class="text-xs ink-secondary">☎ ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
   }
   function render(){
+    renderedSharedState = sharedState();
     renderRates();
     const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && o.farmerPhone === farmerPhone) : [];
     $("#farmerOrders").innerHTML = seller.length ? seller.reverse().map(o => card(o)).join("")
@@ -1243,7 +1406,7 @@
     $('#statPaid').textContent = money(orders.reduce((sum, order) =>
       sum + (order.status === 'paid' ? order.quantity * order.price : 0), 0));
     const villages=Object.create(null);open.forEach(o=>{if(!villages[o.village])villages[o.village]={qty:0,crops:{}};villages[o.village].qty+=Number(o.quantity);villages[o.village].crops[o.crop]=(villages[o.village].crops[o.crop]||0)+Number(o.quantity)});
-    const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold">📍 ${esc(v)}</span><span class="text-sm font-extrabold text-leaf-700">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md bg-stone-100 px-2 py-1 text-[10px] font-semibold text-slate-600">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
+    const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold">◇ ${esc(v)}</span><span class="text-sm font-extrabold ink-primary">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md surface-highlight px-2 py-1 text-[10px] font-semibold ink-secondary">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
     renderCropFilter();
     renderBuyerOrders();
   }
@@ -1271,20 +1434,69 @@
     $('#buyerOrders').innerHTML = shown.length ? shown.reverse().map(order => card(order, true)).join('') : empty('No orders in this view.');
   }
   $('#quickSms').addEventListener('click',()=>{ $('#smsText').value='Ramesh, Warangal, 12 Quintals Cotton';$('#smsForm [name="phone"]').value='9876543210';$('#smsText').focus() });
-  $('#smsForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const raw=d.get('message').trim();const match=raw.match(/^\s*([^,]+),\s*([^,]+),\s*(\d+(?:\.\d+)?)\s*(?:quintals?\s*)?(.+?)\s*$/i);const box=$('#smsFeedback');box.classList.remove('hidden','bg-rose-50','text-rose-700','bg-emerald-50','text-emerald-800');if(!match){box.classList.add('bg-rose-50','text-rose-700');box.textContent='We could not read that message. Use: Name, Village, 12 Quintals Cotton';return}const cropName=match[4].trim().toLowerCase();const aliases={Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};const crop=Object.keys(aliases).find(c=>aliases[c].some(a=>cropName.includes(a.toLowerCase())));if(!crop){box.classList.add('bg-rose-50','text-rose-700');box.textContent='Crop not recognized. Please use Cotton, Kandulu or Mirchi.';return}const o=addOrder({name:match[1].trim(),village:match[2].trim(),quantity:match[3],crop:crop[0].toUpperCase()+crop.slice(1),phone:d.get('phone'),source:'sms'});box.classList.add('bg-emerald-50','text-emerald-800');box.innerHTML=`✓ Pickup request <strong>${esc(o.id)}</strong> received for ${esc(o.quantity)} quintals of ${esc(o.crop)} from ${esc(o.village)}. It is now visible to buyers.`;e.currentTarget.reset();toast('SMS received. New pickup order created.');});
+  $('#smsForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const raw=d.get('message').trim();const match=raw.match(/^\s*([^,]+),\s*([^,]+),\s*(\d+(?:\.\d+)?)\s*(?:quintals?\s*)?(.+?)\s*$/i);const box=$('#smsFeedback');box.classList.remove('hidden','surface-notice','ink-primary','surface-highlight');if(!match){box.classList.add('surface-notice','ink-primary');box.textContent='We could not read that message. Use: Name, Village, 12 Quintals Cotton';return}const cropName=match[4].trim().toLowerCase();const aliases={Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};const crop=Object.keys(aliases).find(c=>aliases[c].some(a=>cropName.includes(a.toLowerCase())));if(!crop){box.classList.add('surface-notice','ink-primary');box.textContent='Crop not recognized. Please use Cotton, Kandulu or Mirchi.';return}const o=addOrder({name:match[1].trim(),village:match[2].trim(),quantity:match[3],crop:crop[0].toUpperCase()+crop.slice(1),phone:d.get('phone'),source:'sms'});box.classList.add('surface-highlight','ink-primary');box.innerHTML=`✓ Pickup request <strong>${esc(o.id)}</strong> received for ${esc(o.quantity)} quintals of ${esc(o.crop)} from ${esc(o.village)}. It is now visible to buyers.`;e.currentTarget.reset();toast('SMS received. New pickup order created.');});
   $('#orderFilter').addEventListener('change', renderBuyerOrders);
   $('#cropFilter').addEventListener('change', renderBuyerOrders);
   $('#villageFilter').addEventListener('input', renderBuyerOrders);
 
   const catalog = [
-    {id:'urea', category:'fertilizer', icon:'🪴', name:'Neem-Coated Urea', size:45, measure:'kg', pack:'bag', price:266, market:290},
-    {id:'dap', category:'fertilizer', icon:'🌿', name:'DAP Fertilizer', size:50, measure:'kg', pack:'bag', price:1350, market:1500},
-    {id:'paddy', category:'seeds', icon:'🌾', name:'Certified Paddy Seeds – BPT 5204', size:10, measure:'kg', pack:'bag', price:580, market:650},
-    {id:'cotton', category:'seeds', icon:'☁️', name:'Bt Cotton Hybrid Seeds', size:450, measure:'g', pack:'packet', price:864, market:950},
-    {id:'tur', category:'seeds', icon:'🌱', name:'Red Gram / Tur High-Yield Seeds', size:5, measure:'kg', pack:'bag', price:650, market:750},
-    {id:'neem', category:'protection', icon:'🍃', name:'Organic Bio-Pesticide / Neem Oil', size:1, measure:'Litre', price:340, market:400}
+    {id: "cotton", category: "seeds", name: "Bt Cotton Hybrid Seeds", size: 450, measure: "g", pack: "packet", price: 864, description: "Hybrid cotton seed for sowing during the cotton season."},
+    {id: "paddy-bpt-5204", category: "seeds", name: "Paddy BPT-5204 / Sona Masoori Seeds", size: 25, measure: "kg", pack: "bag", price: 1150, description: "Fine-grain paddy seed for raising a nursery."},
+    {id: "maize", category: "seeds", name: "Hybrid Maize / Corn Seeds", size: 4, measure: "kg", pack: "packet", price: 1420, description: "Hybrid maize seed for grain production."},
+    {id: "chilli-teja", category: "seeds", name: "Teja Red Chilli Hybrid Seeds", size: 10, measure: "g", pack: "packet", price: 680, description: "Teja hybrid seed for growing hot red chillies."},
+    {id: "tur-icpl-87119", category: "seeds", name: "Red Gram / Tur ICPL-87119 Seeds", size: 5, measure: "kg", pack: "packet", price: 750, description: "ICPL-87119 seed for growing a tur dal crop."},
+    {id: "groundnut-k6", category: "seeds", name: "Groundnut K-6 Quality Seeds", size: 20, measure: "kg", pack: "bag", price: 2100, description: "K-6 groundnut seed for oilseed cultivation."},
+    {id: "urea", category: "fertilizer", name: "Neem Coated Urea 46% N", size: 45, measure: "kg", pack: "government-rate bag", price: 266, description: "Neem-coated nitrogen fertilizer for crop growth."},
+    {id: "dap", category: "fertilizer", name: "DAP 18-46-0 Fertilizer", size: 50, measure: "kg", pack: "bag", price: 1350, description: "Supplies nitrogen and phosphorus for early crop growth."},
+    {id: "npk-191919", category: "fertilizer", name: "NPK 19:19:19 Water Soluble Fertilizer", size: 25, measure: "kg", pack: "bag", price: 1480, description: "Provides nitrogen, phosphorus and potassium in equal proportions."},
+    {id: "mop", category: "fertilizer", name: "MOP / Muriate of Potash", size: 50, measure: "kg", pack: "bag", price: 1650, description: "Potassium fertilizer for crops that need extra potash."},
+    {id: "zinc-sulphate", category: "fertilizer", name: "Zinc Sulphate Micronutrient", size: 5, measure: "kg", pack: "packet", price: 420, description: "Supplies zinc where a soil test shows a deficiency."},
+    {id: "vermicompost", category: "fertilizer", name: "Organic Vermicompost Manure", size: 50, measure: "kg", pack: "bag", price: 450, description: "Earthworm compost that adds organic matter to the soil."},
+    {id: "turmeric-salem", category: "seeds", name: "Salem Turmeric Rhizomes", size: 50, measure: "kg", pack: "bag", price: 4200, description: "For sowing or planting a new crop."},
+    {id: "soybean-js335", category: "seeds", name: "Soybean JS-335 Seeds", size: 30, measure: "kg", pack: "bag", price: 2950, description: "For sowing or planting a new crop."},
+    {id: "bengal-jg11", category: "seeds", name: "Bengal Gram JG-11 Seeds", size: 20, measure: "kg", pack: "bag", price: 1890, description: "For sowing or planting a new crop."},
+    {id: "okra-f1", category: "seeds", name: "Okra / Bhindi F1 Hybrid Seeds", size: 250, measure: "g", pack: "packet", price: 590, description: "For sowing or planting a new crop."},
+    {id: "ssp", category: "fertilizer", name: "Single Super Phosphate (SSP)", size: 50, measure: "kg", pack: "bag", price: 510, description: "For use in a crop nutrition plan."},
+    {id: "magnesium-sulphate", category: "fertilizer", name: "Magnesium Sulphate", size: 10, measure: "kg", pack: "bag", price: 530, description: "For use in a crop nutrition plan."},
+    {id: "boron-20", category: "fertilizer", name: "Boron 20% Micronutrient", size: 1, measure: "kg", pack: "packet", price: 360, description: "For use in a crop nutrition plan."},
+    {id: "bio-humic", category: "fertilizer", name: "Bio-Humic Acid Granules", size: 10, measure: "kg", pack: "bag", price: 980, description: "For use in a crop nutrition plan."},
+    {id: "neem-1500", category: "protection", name: "Neem Oil 1500 PPM Organic Spray", size: 1, measure: "Litre", pack: "bottle", price: 395, description: "For crop protection as directed on the label."},
+    {id: "imidacloprid", category: "protection", name: "Imidacloprid 17.8% SL for Sucking Pests", size: 250, measure: "ml", pack: "bottle", price: 510, description: "For crop protection as directed on the label."},
+    {id: "chlorantraniliprole", category: "protection", name: "Chlorantraniliprole for Bollworm and Stem Borer", size: 150, measure: "ml", pack: "bottle", price: 1250, description: "For crop protection as directed on the label."},
+    {id: "mancozeb", category: "protection", name: "Mancozeb 75% WP Fungicide", size: 1, measure: "kg", pack: "packet", price: 495, description: "For crop protection as directed on the label."},
+    {id: "glyphosate", category: "protection", name: "Glyphosate Non-Selective Herbicide", size: 1, measure: "Litre", pack: "bottle", price: 510, description: "For crop protection as directed on the label."},
+    {id: "pendimethalin", category: "protection", name: "Pendimethalin Pre-Emergence Herbicide", size: 1, measure: "Litre", pack: "bottle", price: 550, description: "For crop protection as directed on the label."},
+    {id: "sulphur-wdg", category: "protection", name: "Sulphur 80% WDG Miticide / Fungicide", size: 1, measure: "kg", pack: "packet", price: 390, description: "For crop protection as directed on the label."},
+    {id: "trichoderma", category: "protection", name: "Trichoderma Viride Bio-Fungicide", size: 1, measure: "kg", pack: "packet", price: 270, description: "For crop protection as directed on the label."},
+    {id: "sticky-traps", category: "protection", name: "Yellow Sticky Pest Traps", size: 20, measure: "pieces", pack: "packet", price: 360, description: "Helps monitor pest activity in the field."},
+    {id: "pheromone-traps", category: "protection", name: "Pheromone Trap and Lure", size: 5, measure: "pieces", pack: "set", price: 560, description: "Helps monitor pest activity in the field."},
+    {id: "inline-drip", category: "irrigation", name: "16 mm Inline Drip Lateral Pipe", size: 300, measure: "m", pack: "roll", price: 4150, description: "Carries water between irrigation points."},
+    {id: "pvc-water", category: "irrigation", name: "2.5-inch PVC Agricultural Water Pipe", size: 6, measure: "m", pack: "", price: 990, description: "Carries water between irrigation points."},
+    {id: "hdpe-hose", category: "irrigation", name: "2-inch HDPE Flexible Delivery Hose", size: 30, measure: "m", pack: "roll", price: 3180, description: "Carries water between irrigation points."},
+    {id: "impact-nozzle", category: "irrigation", name: "Brass Rotating Impact Sprinkler Nozzle", size: 2, measure: "pieces", pack: "set", price: 1450, description: "Distributes water over the growing area."},
+    {id: "venturi", category: "irrigation", name: "Venturi Fertilizer Injector Assembly", size: 1, measure: "inch", pack: "", price: 650, description: "For a compatible irrigation setup."},
+    {id: "drip-filter", category: "irrigation", name: "Drip Screen Water Filter", size: 2, measure: "inch", pack: "", price: 1350, description: "For a compatible irrigation setup."},
+    {id: "pump-cable", category: "irrigation", name: "3-Core Flat Submersible Pump Cable", size: 50, measure: "m", pack: "roll", price: 4900, description: "For a compatible irrigation setup."},
+    {id: "drip-fittings", category: "irrigation", name: "Drip End Caps and Joiner Kit", size: 50, measure: "pieces", pack: "set", price: 300, description: "For a compatible irrigation setup."},
+    {id: "fogger-kit", category: "irrigation", name: "Micro-Sprinkler Fogger Kit", size: 10, measure: "pieces", pack: "set", price: 590, description: "Distributes water over the growing area."},
+    {id: "rain-gun", category: "irrigation", name: "Rain Gun Irrigation Sprinkler", size: 1.5, measure: "inch", pack: "", price: 3650, description: "Distributes water over the growing area."},
+    {id: "battery-sprayer", category: "tools", name: "Battery-Operated Knapsack Sprayer", size: 16, measure: "Litre", pack: "", price: 2850, description: "For everyday field work."},
+    {id: "brass-sprayer", category: "tools", name: "Manual Brass Compression Sprayer", size: 5, measure: "Litre", pack: "", price: 1990, description: "For everyday field work."},
+    {id: "tarpaulin", category: "tools", name: "Heavy-Duty UV Tarpaulin Sheet, 18 × 12 ft", size: 1, measure: "piece", pack: "", price: 1150, description: "For everyday field work."},
+    {id: "sickle", category: "tools", name: "Carbon Steel Sickle / Koduval", size: 2, measure: "pieces", pack: "packet", price: 380, description: "For everyday field work."},
+    {id: "hand-weeder", category: "tools", name: "Long-Handle Hand Weeder / Hoe", size: 1, measure: "piece", pack: "", price: 520, description: "For everyday field work."},
+    {id: "hanging-scale", category: "tools", name: "Digital Hanging Scale, 100 kg Capacity", size: 1, measure: "piece", pack: "", price: 1050, description: "For quick measurements in the field."},
+    {id: "soil-meter", category: "tools", name: "Soil Moisture and pH Meter", size: 1, measure: "piece", pack: "", price: 790, description: "For quick measurements in the field."},
+    {id: "jute-bags", category: "tools", name: "Heavy-Duty Jute Harvest Gunny Bags", size: 10, measure: "pieces", pack: "packet", price: 690, description: "For everyday field work."},
+    {id: "secateurs", category: "tools", name: "Pruning Secateurs / Cutter", size: 1, measure: "piece", pack: "", price: 420, description: "For everyday field work."},
+    {id: "head-torch", category: "tools", name: "Rechargeable LED Farmer Head Torch", size: 1, measure: "piece", pack: "", price: 520, description: "Hands-free light for work in low light."}
   ];
-  const inputPrefix = 'kd-input-order:';
+  // Retired packs remain available to saved carts and order history.
+  const legacyPacks = [
+    {id:'paddy', name:'Certified Paddy Seeds – BPT 5204', size:10, measure:'kg', pack:'bag', price:580},
+    {id:'tur', name:'Red Gram / Tur High-Yield Seeds', size:5, measure:'kg', pack:'bag', price:650},
+    {id:'neem', name:'Organic Bio-Pesticide / Neem Oil', size:1, measure:'Litre', price:340}
+  ];
   const deliveryStates = ['Order Placed', 'Dispatched', 'Delivered', 'Paid'];
   const quantities = new Map();
   let cart = readCart(farmerPhone);
@@ -1298,11 +1510,15 @@
   let upiFeedback = '';
   let checkoutError = '';
   let category = 'all';
+  const productCategories = {
+    seeds:'Seeds', fertilizer:'Fertilizers', protection:'Crop Protection',
+    irrigation:'Irrigation & Pipes', tools:'Farm Tools'
+  };
   let checkoutLogin = false;
 
-  const packSize = product => [product.size, label(product.measure), product.pack && label(product.pack)].filter(Boolean).join(' ');
+  const packSize = product => [formatNumber(product.size), label(product.measure), product.pack && label(product.pack)].filter(Boolean).join(' ');
   const quantityOf = id => quantities.get(id) ?? 1;
-  const productById = id => catalog.find(product => product.id === id);
+  const productById = id => catalog.find(product => product.id === id) ?? legacyPacks.find(product => product.id === id);
   const subtotal = item => item.quantity * item.unitPrice;
   const totalOf = items => items.reduce((total, item) => total + subtotal(item), 0);
 
@@ -1315,7 +1531,7 @@
       const items = JSON.parse(localStorage.getItem(cartKey(phone)));
       if (!Array.isArray(items)) return [];
       return items.flatMap(item => {
-        const product = item && catalog.find(entry => entry.id === item.productId);
+        const product = item && productById(item.productId);
         return product && Number.isSafeInteger(item.quantity) && item.quantity > 0
           ? [{productId:product.id, quantity:item.quantity, unitPrice:product.price}] : [];
       });
@@ -1350,33 +1566,37 @@
   }
 
   function renderProducts() {
-    $('#products').innerHTML = catalog.filter(product => category === 'all' || category === product.category).map(product => `
+    const normalize = value => value.normalize('NFKC').toLocaleLowerCase(numberLocale());
+    const terms = normalize($('#productSearch').value).trim().split(/\s+/).filter(Boolean);
+    const matches = catalog.filter(product => {
+      if (category !== 'all' && category !== product.category) return false;
+      const group = productCategories[product.category];
+      const searchable = normalize([product.name, t(product.name), product.description, t(product.description),
+        group, t(group), packSize(product), product.size + product.measure, product.size + ' ' + product.measure].join(' '));
+      return terms.every(term => searchable.includes(term));
+    });
+    $('#products').innerHTML = matches.length ? matches.map(product => `
       <article class="product-card" data-category="${product.category}" data-product="${product.id}">
-        <div class="product-art" aria-hidden="true">${product.icon}</div>
+        <span class="product-category">${label(productCategories[product.category])}</span>
         <h3>${label(product.name)}</h3>
         <p class="product-meta">${packSize(product)}</p>
         <span class="product-price">${money(product.price)}</span>
-        <span class="saving">${label('Save {amount}', {amount:money(product.market - product.price)})}</span>
+        <p class="product-meta">${label(product.description)}</p>
         <div class="quantity">
           <button type="button" data-delta="-1" aria-label="${label('Decrease quantity')}" ${quantityOf(product.id) === 1 ? 'disabled' : ''}>−</button>
           <output aria-live="polite">${quantityOf(product.id)}</output>
           <button type="button" data-delta="1" aria-label="${label('Increase quantity')}" ${quantityOf(product.id) === 999 ? 'disabled' : ''}>+</button>
         </div>
         <button type="button" class="market-action" data-add-to-cart>${label('Add to Cart')}</button>
-      </article>`).join('');
+      </article>`).join('') : empty('No products match your search.');
   }
 
-  function readInputOrder(key) {
-    try {
-      const order = JSON.parse(localStorage.getItem(key));
-      if (!order || !deliveryStates[order.step]) return null;
-      const {productId, quantity, unitPrice} = order;
-      const items = order.items ?? [{productId, quantity, unitPrice}];
-      if (!Array.isArray(items) || !items.length || !items.every(item => item && productById(item.productId))) return null;
-      return {...order, items};
-    } catch {
-      return null;
-    }
+  function normalizeInputOrder(order) {
+    if (!order || !deliveryStates[order.step]) return null;
+    const {productId, quantity, unitPrice} = order;
+    const items = order.items ?? [{productId, quantity, unitPrice}];
+    if (!Array.isArray(items) || !items.length || !items.every(item => item && productById(item.productId))) return null;
+    return {...order, items};
   }
 
   function inputCard(order, partner) {
@@ -1386,10 +1606,10 @@
       <span class="delivery-state">${label(deliveryStates[order.step])}</span>
       <h3>${label('Agri-Input Order')}</h3>
       <ul class="space-y-2">${order.items.map(item => `<li>${inputItemDetails(item)}</li>`).join('')}</ul>
-      <p class="product-meta">📍 ${esc(address)}</p>
+      <p class="product-meta">◇ ${esc(address)}</p>
       ${order.paymentMethod ? `<span class="delivery-state">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</span>` : ''}
       ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
-      ${partner ? `<p class="product-meta">📱 +91 ${esc(order.farmerPhone)}</p>` : ''}
+      ${partner ? `<p class="product-meta">☎ +91 ${esc(order.farmerPhone)}</p>` : ''}
       <p class="font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
       ${orderProgress(order, order.step, deliveryStates)}
     </article>`;
@@ -1404,11 +1624,11 @@
   const stageOffsets = stageDelays.map((_, step) => stageDelays.slice(0, step + 1).reduce((sum, delay) => sum + delay, 0));
 
   function assignmentBadge(assignment) {
-    return `<p class="mt-3 rounded-lg bg-leaf-50 px-3 py-2 text-xs font-bold text-leaf-800">${label('Vehicle assigned: {vehicle} • {distance} km away', {...assignment, distance:formatNumber(assignment.distance)})} · ${label('Driver: {driver}', assignment)}</p>`;
+    return `<p class="truck-details">${label('Vehicle assigned: {vehicle} • {distance} km away', {...assignment, distance:formatNumber(assignment.distance)})} · ${label('Driver: {driver}', assignment)}</p>`;
   }
 
   function statusNote(message) {
-    return `<p class="mt-2 text-xs font-semibold text-leaf-700">${label(message)}</p>`;
+    return `<p class="mt-2 text-xs font-semibold ink-primary">${label(message)}</p>`;
   }
 
   const stageTimes = ['createdAt', 'assignedAt', 'pickedUpAt', 'paidAt'];
@@ -1429,7 +1649,7 @@
   function assignVehicle(type, order, assignedAt) {
     const village = order.village ?? (typeof order.address === 'string' ? order.address : order.address?.village) ?? '';
     const vehicles = fleet[type];
-    const [vehicle, driver] = vehicles[hash(order.id + village) % vehicles.length];
+    const [vehicle, driver] = vehicles[hash(order.id) % vehicles.length];
     return {vehicle, driver, distance:(12 + hash(village + vehicle) % 74) / 10, assignedAt};
   }
 
@@ -1477,6 +1697,8 @@
   }
 
   function processFulfillment() {
+    const current = sharedState();
+    if (current[2] !== renderedSharedState?.[2]) rateDay = undefined;
     const now = Date.now();
     const latest = readOrders();
     const updated = latest.map(order => {
@@ -1491,15 +1713,19 @@
     for (const order of listInputOrders()) {
       const next = advanceOrder(order, order.step, 'van', now);
       if (next.order === order && next.step === order.step) continue;
-      localStorage.setItem(inputPrefix + order.id, JSON.stringify({...next.order, step:next.step, status:deliveryStates[next.step]}));
+      writeRecord(inputOrderKey, {...next.order, step:next.step, status:deliveryStates[next.step]});
       changed = true;
     }
-    if (refreshMandiRates() || changed) render();
+    if (refreshMandiRates() || changed || current.some((value, index) => value !== renderedSharedState?.[index])) render();
+  }
+
+  function sharedState() {
+    return [orderKey, inputOrderKey, ratesKey].map(key => localStorage.getItem(key));
   }
 
   function listInputOrders() {
-    return Object.keys(localStorage).filter(key => key.startsWith(inputPrefix))
-      .map(readInputOrder).filter(Boolean).sort((a,b) => (b.createdAt ?? b.created ?? 0) - (a.createdAt ?? a.created ?? 0));
+    return Object.values(readRecordMap(inputOrderKey))
+      .map(normalizeInputOrder).filter(Boolean).sort((a,b) => (b.createdAt ?? b.created ?? 0) - (a.createdAt ?? a.created ?? 0));
   }
 
   function renderInputOrders() {
@@ -1546,7 +1772,7 @@
         <output aria-live="polite">${item.quantity}</output>
         <button type="button" data-delta="1" aria-label="${label('Increase quantity')} · ${label(productById(item.productId).name)}">+</button>
       </div>
-      <button type="button" data-remove="${item.productId}" aria-label="${label('Remove')} · ${label(productById(item.productId).name)}"><span aria-hidden="true">🗑</span> ${label('Remove')}</button>
+      <button type="button" data-remove="${item.productId}" aria-label="${label('Remove')} · ${label(productById(item.productId).name)}"><span aria-hidden="true">×</span> ${label('Remove')}</button>
     </li>`).join('') : `<li>${empty('Your cart is empty.')}</li>`;
     $('#cartTotal').textContent = t('Grand Total {price}', {price:money(totalOf(items))});
     $('#checkoutTotal').textContent = $('#cartTotal').textContent;
@@ -1619,6 +1845,7 @@
     showCartStep(true);
   }
 
+  $('#productSearch').addEventListener('input', renderProducts);
   $('#storeFilters').addEventListener('click', event => {
     const button = event.target.closest('button[data-category]');
     if (!button) return;
@@ -1751,12 +1978,13 @@
     const order = {id, farmerPhone, address, items, totalAmount:totalOf(items), paymentMethod,
       status:deliveryStates[0], createdAt:Date.now(), step:0};
     try {
-      localStorage.setItem(inputPrefix + id, JSON.stringify(order));
+      writeRecord(inputOrderKey, order);
     } catch {
       checkoutError = 'Could not save the order. Please try again.';
       renderPayment();
       return;
     }
+    queueNetworkRecord('input', order);
     localStorage.removeItem(cartKey(farmerPhone));
     resetCart();
     renderInputOrders();
@@ -1766,6 +1994,141 @@
   });
 
   const portalTabs = {farmer:$('#farmerTabs'), partner:$('#partnerTabs')};
+
+  // Set the meta tag once for a deployment, or open the same ?network=BUCKET link on both devices.
+  // The public demo feed carries order progress only. Names, phones, addresses and payments stay local.
+  const configuredNetwork = document.querySelector('meta[name="kisandirect-network"]').content;
+  const networkId = configuredNetwork || new URL(location.href).searchParams.get('network') || '';
+  const networkUrl = /^[A-Za-z0-9_-]{8,64}$/.test(networkId) ? 'https://kvdb.io/' + networkId + '/' : '';
+  const feedPrefix = 'kd-v1-';
+  const outboxPrefix = 'kd-outbox:' + networkId + ':';
+  let networkLive = false;
+  let networkBusy = false;
+
+  function renderNetworkBadge() {
+    const badge = $('#networkBadge');
+    badge.toggleAttribute('data-live', networkLive);
+    const text = '● ' + t(networkLive ? 'Live Network' : 'Local Mode');
+    if (badge.textContent !== text) badge.textContent = text;
+  }
+
+  function readNetworkRecord(kind, id) {
+    const records = readRecordMap(kind === 'input' ? inputOrderKey : ratesKey);
+    return Object.hasOwn(records, id) ? records[id] : null;
+  }
+
+  function publicRecord(kind, order) {
+    if (!order || typeof order.id !== 'string' || !/^[\w:-]{1,64}$/.test(order.id)) return null;
+    const {id, updatedAt} = order;
+    if (kind === 'rate') {
+      if (!Object.hasOwn(mandiBaselines, order.crop) || !/^\d{4}-\d{2}-\d{2}$/.test(order.day)
+        || id !== order.day + ':' + order.crop.replaceAll(' ', '_')
+        || !Number.isSafeInteger(order.rate) || order.rate < 1 || order.rate > 1000000 || !Number.isFinite(updatedAt)) return null;
+      return {id, crop:order.crop, day:order.day, rate:order.rate, updatedAt};
+    }
+    const validTimestamp = value => Number.isSafeInteger(value) && value > 0 && value <= 8e15;
+    if (!validTimestamp(order.createdAt)) return null;
+    const record = {id, createdAt:order.createdAt, updatedAt:updatedAt ?? order.paidAt ?? order.pickedUpAt ?? order.assignedAt ?? order.createdAt,
+      scheduleVersion:1};
+    if (!Number.isFinite(record.updatedAt)) return null;
+    for (const key of ['assignedAt', 'pickedUpAt', 'paidAt']) {
+      if (order[key] === undefined) continue;
+      if (!validTimestamp(order[key])) return null;
+      record[key] = order[key];
+    }
+    const assignment = order.assignment;
+    const vehicle = fleet[kind === 'harvest' ? 'truck' : 'van'].find(([plate]) => plate === assignment?.vehicle);
+    if (vehicle && record.assignedAt !== undefined) {
+      record.assignment = {vehicle:vehicle[0], driver:vehicle[1], assignedAt:record.assignedAt,
+        distance:Number.isFinite(assignment.distance) ? assignment.distance : 0};
+    }
+    if (kind === 'harvest' && Object.hasOwn(statusInfo, order.status) && Object.hasOwn(mandiBaselines, order.crop)
+      && Number.isFinite(order.price) && order.price > 0 && Number.isFinite(order.quantity) && order.quantity > 0) {
+      return {...record, crop:order.crop, price:order.price, quantity:order.quantity, status:order.status};
+    }
+    if (kind === 'input' && Number.isInteger(order.step) && deliveryStates[order.step] && Array.isArray(order.items)
+      && order.items.length > 0 && order.items.every(item => item && productById(item.productId)
+        && Number.isSafeInteger(item.quantity) && item.quantity > 0 && Number.isFinite(item.unitPrice) && item.unitPrice >= 0)) {
+      return {...record, step:order.step, status:deliveryStates[order.step],
+        items:order.items.map(({productId,quantity,unitPrice}) => ({productId,quantity,unitPrice}))};
+    }
+    return null;
+  }
+
+  function queueNetworkRecord(kind, order) {
+    if (!networkUrl || order.sample) return;
+    const record = publicRecord(kind, order);
+    if (!record) return;
+    const revision = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem(outboxPrefix + revision, JSON.stringify({kind, record})); }
+    catch { networkLive = false; renderNetworkBadge(); return; }
+    syncNetwork();
+  }
+
+  function newerRecord(kind, incoming, existing) {
+    if (!existing) return true;
+    const stage = record => kind === 'harvest' ? statusInfo[record.status]?.step ?? 0 : record.step ?? 0;
+    const stageDifference = stage(incoming) - stage(existing);
+    const time = record => record.updatedAt ?? record.paidAt ?? record.pickedUpAt ?? record.assignedAt ?? record.createdAt ?? 0;
+    if (stageDifference !== 0) return stageDifference > 0;
+    const timeDifference = time(incoming) - time(existing);
+    if (timeDifference !== 0) return timeDifference > 0;
+    return JSON.stringify(incoming) > JSON.stringify(publicRecord(kind, existing));
+  }
+
+  function mergeNetworkFeed(entries) {
+    if (!Array.isArray(entries)) throw new Error('Invalid network feed');
+    const harvest = new Map(readOrders().map(order => [order.id, order]));
+    let changed = false;
+    let harvestChanged = false;
+    for (const [key, value] of entries.filter(entry => Array.isArray(entry) && typeof entry[0] === 'string' && entry[0].startsWith(feedPrefix))) {
+      let event;
+      try { event = typeof value === 'string' ? JSON.parse(value) : value; } catch { continue; }
+      const kind = event?.kind;
+      if (!['harvest', 'input', 'rate'].includes(kind)) continue;
+      const incoming = publicRecord(kind, event.record);
+      if (!incoming) continue;
+      const existing = kind === 'harvest' ? harvest.get(incoming.id) : readNetworkRecord(kind, incoming.id);
+      if (!newerRecord(kind, incoming, existing)) continue;
+      const merged = {...(kind === 'harvest' ? {name:'', village:''} : {}), ...existing, ...incoming};
+      if (kind === 'harvest') {
+        harvest.set(incoming.id, merged);
+        harvestChanged = true;
+      } else {
+        writeRecord(kind === 'input' ? inputOrderKey : ratesKey, merged);
+        if (kind === 'rate') rateDay = undefined;
+      }
+      changed = true;
+    }
+    if (harvestChanged) localStorage.setItem(orderKey, JSON.stringify(orders = [...harvest.values()]));
+    if (changed) render();
+  }
+
+  async function syncNetwork() {
+    if (!networkUrl || !session || networkBusy) return;
+    networkBusy = true;
+    try {
+      for (const key of Object.keys(localStorage).filter(key => key.startsWith(outboxPrefix))) {
+        const body = localStorage.getItem(key);
+        if (body === null) continue;
+        // Each revision has its own key, so simultaneous writes never replace the feed.
+        const response = await fetch(networkUrl + feedPrefix + key.slice(outboxPrefix.length),
+          {method:'POST', body, signal:AbortSignal.timeout(6000)});
+        if (!response.ok) throw new Error('Network write failed');
+        localStorage.removeItem(key);
+      }
+      const response = await fetch(networkUrl + '?prefix=' + feedPrefix + '&values=true&format=json',
+        {cache:'no-store', signal:AbortSignal.timeout(6000)});
+      if (!response.ok) throw new Error('Network read failed');
+      mergeNetworkFeed(await response.json());
+      networkLive = true;
+    } catch {
+      networkLive = false;
+    } finally {
+      networkBusy = false;
+      renderNetworkBadge();
+    }
+  }
 
   function selectTab(id) {
     const portal = session?.role === 'buyer' ? 'partner' : 'farmer';
@@ -1809,7 +2172,7 @@
     refreshMandiRates();
     const order = {id, name, village, crop, quantity:Number(quantity), price:mandiRates[crop].rate,
       farmerPhone:phone, source, status:'open', createdAt:Date.now()};
-    saveOrders([...readOrders(), order]);
+    saveOrders([...readOrders(), order], order);
     return order;
   }
   $('#farmerForm').addEventListener('submit', event => {
@@ -1830,9 +2193,11 @@
     const order = latest.find(item => item.id === button.dataset.id && item.status === button.dataset.pickupStatus);
     const action = order && buyerActions[order.status];
     if (!action) return;
-    saveOrders(latest.map(item => item === order
-      ? {...item, status:action.next, [action.time]:Date.now()}
-      : item));
+    const timestamp = Date.now();
+    const updated = {...order, status:action.next, [action.time]:timestamp};
+    if (action.next === 'truck') updated.assignment = assignVehicle('truck', order, timestamp);
+    updated.updatedAt = timestamp;
+    saveOrders(latest.map(item => item === order ? updated : item), updated);
     toast(pickupNotes[action.next] ?? statusInfo[action.next].label);
   });
   document.addEventListener('kd-language', () => {
@@ -1840,32 +2205,44 @@
     renderProducts();
     renderCart();
     if (notice) $('#toast').textContent = t(notice.source, notice.values);
+    renderNetworkBadge();
     render();
   });
   window.addEventListener('storage', event => {
+    if (event.storageArea && event.storageArea !== localStorage) return;
     if (event.key === orderKey || event.key === null) orders = readOrders();
-    if ([roleKey, farmerPhoneKey, buyerPhoneKey, null].includes(event.key)) {
-      const next = readSession();
-      if (next?.role !== session?.role || next?.phone !== session?.phone) {
-        session = next;
-        farmerPhone = session?.role === 'farmer' ? session.phone : '';
-        resetCart();
-        $('#farmerForm').reset();
-        routeAccount();
-        showLogin(!session);
-      }
-    } else if (event.key === cartKey(farmerPhone)) {
+    if (event.key === ratesKey || event.key === null) rateDay = undefined;
+    if (event.key === cartKey(farmerPhone) || event.key === null) {
       cart = readCart(farmerPhone);
       renderCart();
       if (checkout.open && !cart.length) showCartStep(false);
     }
-    render();
+    if ([orderKey, inputOrderKey, ratesKey, null].includes(event.key)) render();
+  });
+  $('#millRateForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (readSession()?.role !== 'buyer') return;
+    const {crop, rate} = event.currentTarget.elements;
+    const day = rateDateFormat.format(new Date());
+    const record = publicRecord('rate', {id:day + ':' + crop.value.replaceAll(' ', '_'),
+      crop:crop.value, day, rate:rate.valueAsNumber, updatedAt:Date.now()});
+    if (!record) return;
+    writeRecord(ratesKey, record);
+    rateDay = undefined;
+    renderRates();
+    queueNetworkRecord('rate', record);
   });
   routeAccount();
   showLogin(!session);
   renderProducts();
   renderCart();
   render();
+  renderNetworkBadge();
+  syncNetwork();
+  setInterval(syncNetwork, 4000);
+  window.addEventListener('focus', syncNetwork);
+  window.addEventListener('online', syncNetwork);
+  window.addEventListener('offline', () => { networkLive = false; renderNetworkBadge(); });
   processFulfillment();
   setInterval(processFulfillment, 2000);
   window.addEventListener('pageshow', processFulfillment);
