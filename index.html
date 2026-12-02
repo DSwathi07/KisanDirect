@@ -72,6 +72,17 @@
     .status-listed { background:var(--yellow-tint); box-shadow:inset 0 0 0 1px var(--yellow); }
     .status-logistics { background:var(--blue-tint); box-shadow:inset 0 0 0 1px var(--blue); }
     .status-paid { background:var(--green); }
+    .request-card { min-width:0; padding:16px; border:1px solid var(--green-tint); border-radius:16px; background:var(--white); }
+    .request-id { overflow-wrap:anywhere; }
+    .request-header { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .request-status { flex:none; padding:4px 10px; border-radius:999px; font-size:.625rem; font-weight:700; }
+    .request-action-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--green-tint); }
+    .request-action-row .market-action { margin-inline-start:auto; max-width:100%; }
+    .request-list { display:grid; gap:12px; }
+    .input-status { border:1px solid currentColor; }
+    .input-status-listed { background:var(--yellow-tint); color:var(--yellow); }
+    .input-status-logistics { background:var(--blue-tint); color:var(--blue); }
+    .input-status-paid { background:var(--green-tint); color:var(--green); }
     .portal-tabs { display:flex; flex-wrap:wrap; gap:6px; }
     .portal-tabs button { flex:1 1 max-content; padding:10px 14px; border-radius:12px; font-weight:700; background:var(--canvas); color:var(--ink); }
     .portal-tabs button[aria-selected="true"] { background:var(--green); color:var(--white); }
@@ -287,7 +298,7 @@
 
       <section class="tab-panel" id="delivery-panel" role="tabpanel" aria-labelledby="delivery-tab" tabindex="0">
         <h2 class="market-heading">Agri-Input Delivery Requests</h2>
-        <div id="deliveryOrders" class="delivery-grid" data-rendered></div>
+        <div id="deliveryOrders" class="request-list" data-rendered></div>
       </section>
       <footer class="mt-10 flex flex-col justify-between gap-2 border-t palette-border py-5 text-xs ink-secondary sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>Fair prices. Direct connections. Stronger harvests.</span></footer>
     </main>
@@ -1416,7 +1427,7 @@
     const si = statusInfo[o.status];
     const action = buyer ? buyerActions[o.status] : null;
     const progress = orderProgress(o, si.step, cropStages.map(stage => stage.label), "crop-progress mt-4");
-    return `<article class="rounded-2xl border palette-border surface-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t palette-border pt-3"><span class="text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
+    return `<article class="request-card ${buyer?'':'shadow-sm'}"><div class="request-header"><div class="flex min-w-0 items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="request-status ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="request-action-row"><span class="text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
   }
   function render(){
     renderedSharedState = sharedState();
@@ -1531,6 +1542,7 @@
     {id:'neem', name:'Organic Bio-Pesticide / Neem Oil', size:1, measure:'Litre', price:340}
   ];
   const deliveryStates = ['Order Placed', 'Dispatched', 'Delivered', 'Paid'];
+  const deliveryStatusClasses = ['listed', 'logistics', 'logistics', 'paid'];
   const deliveryActions = ['Dispatch order', 'Confirm delivery', 'Confirm payment'];
   const deliveryTimes = ['createdAt', 'dispatchedAt', 'deliveredAt', 'paidAt'];
   const quantities = new Map();
@@ -1637,6 +1649,32 @@
   function inputCard(order, partner) {
     const address = typeof order.address === 'string' ? order.address
       : addressFields.map(field => order.address?.[field]).filter(Boolean).join(', ');
+    if (partner) {
+      const action = deliveryActions[order.step];
+      const phone = order.farmerPhone
+        ? `<span class="text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> +91 ${esc(order.farmerPhone)}</span>` : '';
+      return `<article class="request-card">
+        <div class="request-header">
+          <div class="flex min-w-0 items-start gap-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-bold">${label('Agri-Input Order')}</h3>
+                <span class="request-id rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(order.id)}</span>
+              </div>
+              ${address ? `<p class="mt-0.5 text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${esc(address)}</p>` : ''}
+            </div>
+          </div>
+          <span class="request-status input-status input-status-${deliveryStatusClasses[order.step]}">${label(deliveryStates[order.step])}</span>
+        </div>
+        <ul class="mt-3 space-y-2">${order.items.map(item => `<li>${inputItemDetails(item)}</li>`).join('')}</ul>
+        <p class="mt-2 text-xs font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
+        ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
+        ${order.paymentMethod ? `<p class="mt-2 text-xs ink-secondary">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</p>` : ''}
+        ${phone || action ? `<div class="request-action-row">${phone}${action ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-input-step="${order.step}">${label(action)}</button>` : ''}</div>` : ''}
+        ${orderProgress(order, order.step, deliveryStates, 'crop-progress mt-4', deliveryTimes)}
+      </article>`;
+    }
     return `<article class="delivery-card">
       <span class="delivery-state">${label(deliveryStates[order.step])}</span>
       <h3>${label('Agri-Input Order')}</h3>
@@ -1644,10 +1682,8 @@
       ${address ? `<p class="product-meta"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${esc(address)}</p>` : ''}
       ${order.paymentMethod ? `<span class="delivery-state">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</span>` : ''}
       ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
-      ${partner && order.farmerPhone ? `<p class="product-meta"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> +91 ${esc(order.farmerPhone)}</p>` : ''}
       <p class="font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
       ${orderProgress(order, order.step, deliveryStates, '', deliveryTimes)}
-      ${partner && deliveryActions[order.step] ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-input-step="${order.step}">${label(deliveryActions[order.step])}</button>` : ''}
     </article>`;
   }
 
