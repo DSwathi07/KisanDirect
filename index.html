@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F0FDF4" />
+  <meta name="theme-color" content="#16A34A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="kisandirect-network" content="" />
   <title>KisanDirect — Farm to Mill, Fair and Direct</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -48,6 +51,8 @@
     .login-brand small { font-size:12px; font-weight:600; }
     .login-card h1 { color:var(--ink); font-size:1.45rem; font-weight:800; }
     .login-card label { display:block; margin-bottom:6px; font-size:.875rem; font-weight:700; }
+    .quick-demo { display:grid; gap:8px; margin-top:16px; padding-top:16px; border-top:1px solid var(--green-tint); }
+    .secondary-action { min-height:44px; padding:8px 12px; border:1px solid var(--blue); border-radius:10px; background:var(--blue-tint); color:var(--ink); font-weight:700; overflow-wrap:anywhere; }
     .login-field { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--green-tint); border-radius:10px; background:var(--white); }
     .rate-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr)); gap:12px; }
     .role-question { margin:0 0 12px; color:var(--ink); font-size:1.125rem; font-weight:800; }
@@ -58,6 +63,9 @@
     body { margin:0; }
     [hidden] { display:none!important; }
     .market-header { background:var(--white); }
+    *, *::before, *::after { box-sizing:border-box; }
+    #appShell { overflow-wrap:anywhere; }
+    #appShell footer > span { min-width:0; }
     .icon { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.2em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
     .header-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
     .header-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; max-width:100%; margin-inline-start:auto; }
@@ -78,6 +86,26 @@
     .request-status { flex:none; padding:4px 10px; border-radius:999px; font-size:.625rem; font-weight:700; }
     .request-action-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--green-tint); }
     .request-action-row .market-action { margin-inline-start:auto; max-width:100%; }
+    .receipt-link { min-height:44px; padding:6px 0; color:var(--ink); text-decoration:underline; text-underline-offset:3px; font-size:.875rem; }
+    .receipt-link:hover { text-decoration-color:var(--blue); }
+    .receipt-dialog { box-sizing:border-box; width:min(calc(100% - 24px), 560px); max-height:calc(100dvh - 24px); padding:clamp(16px, 4vw, 28px); border:1px solid var(--green-tint); border-radius:18px; background:var(--white); color:var(--ink); overflow:auto; overflow-wrap:anywhere; }
+    .receipt-dialog::backdrop { background:rgb(17 24 39 / 60%); }
+    .receipt-heading { margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid var(--green); font-size:1.35rem; font-weight:800; }
+    .receipt-summary { display:grid; gap:10px; }
+    .receipt-summary dt { font-size:.8rem; font-weight:700; color:var(--secondary); }
+    .receipt-summary dd { margin:0; }
+    .receipt-items,.receipt-total { margin-top:16px; padding-top:12px; border-top:1px solid var(--green-tint); }
+    .receipt-items ul { list-style:none; padding:0; }
+    .receipt-total { font-weight:800; }
+    .receipt-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:16px; }
+    @media print {
+      body:has(#receiptDialog[open]) { width:auto; height:auto; background:var(--white); }
+      body:has(#receiptDialog[open]) > :not(#receiptDialog) { display:none!important; }
+      #receiptDialog[open] { position:static; margin:0; width:100%; max-width:none; max-height:none; padding:0; border:0; overflow:visible; }
+      #receiptDialog::backdrop { display:none; }
+      #receiptDialog .receipt-actions { display:none!important; }
+      .receipt-items li { break-inside:avoid; }
+    }
     .request-list { display:grid; gap:12px; }
     .input-status { border:1px solid currentColor; }
     .input-status-listed { background:var(--yellow-tint); color:var(--yellow); }
@@ -188,6 +216,7 @@
           <div id="farmerAccount" class="flex flex-wrap items-center gap-2">
             <span id="phoneBadge" data-rendered class="rounded-full surface-highlight px-2 py-1 text-xs font-bold"></span>
             <button id="switchNumber" data-rendered type="button" class="rounded-xl border palette-border px-2 py-2 text-xs font-bold">Switch Number / Logout</button>
+            <button id="switchDemoRole" type="button" class="secondary-action text-xs" hidden>Switch demo role</button>
             <span id="farmerCartBar"><button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg> <span id="cartCount" data-rendered>Cart (0)</span></button></span>
           </div>
         </div>
@@ -329,8 +358,21 @@
       </div>
     </div>
     <p id="loginError" data-rendered role="alert" class="mt-2 text-sm ink-primary"></p>
+    <div class="quick-demo">
+      <button type="button" class="secondary-action" data-demo-role="farmer">Quick Demo: Farmer View</button>
+      <button type="button" class="secondary-action" data-demo-role="buyer">Quick Demo: Buyer / Mill View</button>
+    </div>
   </section>
 </main>
+
+<dialog id="receiptDialog" class="receipt-dialog" aria-labelledby="receiptTitle">
+  <h2 id="receiptTitle" class="receipt-heading">KisanDirect Digital Mandi Receipt</h2>
+  <div id="receiptContent" data-rendered></div>
+  <div class="receipt-actions">
+    <form method="dialog"><button class="secondary-action">Close receipt</button></form>
+    <button type="button" id="printReceipt" class="market-action">Print / Save as PDF</button>
+  </div>
+</dialog>
 
 <dialog id="inputCheckout" aria-labelledby="checkoutTitle">
   <div class="checkout-card">
@@ -403,6 +445,19 @@
 <script id="kd-i18n">
 (() => {
   const dictionary = {
+    "quick demo: farmer view": ["Quick Demo: Farmer View","త్వరిత ప్రదర్శన: రైతు ఖాతా","त्वरित डेमो: किसान खाता","ತ್ವರಿತ ಮಾದರಿ: ರೈತ ಖಾತೆ","விரைவு மாதிரி: விவசாயி கணக்கு","झटपट प्रात्यक्षिक: शेतकरी खाते"],
+    "quick demo: buyer / mill view": ["Quick Demo: Buyer / Mill View","త్వరిత ప్రదర్శన: కొనుగోలుదారు / మిల్లు ఖాతా","त्वरित डेमो: खरीदार / मिल खाता","ತ್ವರಿತ ಮಾದರಿ: ಖರೀದಿದಾರ / ಗಿರಣಿ ಖಾತೆ","விரைவு மாதிரி: வாங்குபவர் / ஆலை கணக்கு","झटपट प्रात्यक्षिक: खरेदीदार / गिरणी खाते"],
+    "switch demo role": ["Switch demo role","ప్రదర్శన పాత్రను మార్చండి","डेमो की भूमिका बदलें","ಮಾದರಿ ಪಾತ್ರವನ್ನು ಬದಲಿಸಿ","மாதிரிப் பாத்திரத்தை மாற்றவும்","प्रात्यक्षिकातील भूमिका बदला"],
+    "view / print receipt": ["View / Print Receipt","రసీదు చూడండి / ముద్రించండి","रसीद देखें / प्रिंट करें","ರಸೀದಿ ನೋಡಿ / ಮುದ್ರಿಸಿ","ரசீதைப் பார்க்கவும் / அச்சிடவும்","पावती पाहा / छापा"],
+    "kisandirect digital mandi receipt": ["KisanDirect Digital Mandi Receipt","కిసాన్‌డైరెక్ట్ డిజిటల్ మండీ రసీదు","किसानडायरेक्ट डिजिटल मंडी रसीद","ಕಿಸಾನ್‌ಡೈರೆಕ್ಟ್ ಡಿಜಿಟಲ್ ಮಂಡಿ ರಸೀದಿ","கிசான்டைரக்ட் மின்னணுச் சந்தை ரசீது","किसानडायरेक्ट डिजिटल मंडी पावती"],
+    "close receipt": ["Close receipt","రసీదును మూసివేయండి","रसीद बंद करें","ರಸೀದಿ ಮುಚ್ಚಿ","ரசீதை மூடவும்","पावती बंद करा"],
+    "print / save as pdf": ["Print / Save as PDF","ముద్రించండి / PDFగా భద్రపరచండి","प्रिंट करें / PDF के रूप में सहेजें","ಮುದ್ರಿಸಿ / PDF ಆಗಿ ಉಳಿಸಿ","அச்சிடவும் / PDF ஆகச் சேமிக்கவும்","छापा / PDF म्हणून जतन करा"],
+    "order id": ["Order ID","ఆర్డర్ సంఖ్య","ऑर्डर क्रमांक","ಆರ್ಡರ್ ಸಂಖ್ಯೆ","ஆர்டர் எண்","ऑर्डर क्रमांक"],
+    "farmer details": ["Farmer details","రైతు వివరాలు","किसान का विवरण","ರೈತರ ವಿವರಗಳು","விவசாயி விவரங்கள்","शेतकऱ्याचा तपशील"],
+    "buyer / mill details": ["Buyer / Mill details","కొనుగోలుదారు / మిల్లు వివరాలు","खरीदार / मिल का विवरण","ಖರೀದಿದಾರ / ಗಿರಣಿ ವಿವರಗಳು","வாங்குபவர் / ஆலை விவரங்கள்","खरेदीदार / गिरणीचा तपशील"],
+    "crop / items": ["Crop / Items","పంట / సరుకులు","फसल / सामान","ಬೆಳೆ / ವಸ್ತುಗಳು","பயிர் / பொருட்கள்","पीक / साहित्य"],
+    "total amount": ["Total amount","మొత్తం చెల్లింపు","कुल रकम","ಒಟ್ಟು ಮೊತ್ತ","மொத்தத் தொகை","एकूण रक्कम"],
+    "details unavailable": ["Details unavailable","వివరాలు అందుబాటులో లేవు","विवरण उपलब्ध नहीं है","ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ","விவரங்கள் கிடைக்கவில்லை","तपशील उपलब्ध नाही"],
     "irrigation & pipes": ["Irrigation & Pipes","నీటిపారుదల, పైపులు","सिंचाई और पाइप","ನೀರಾವರಿ ಮತ್ತು ಕೊಳವೆಗಳು","நீர்ப்பாசனம், குழாய்கள்","सिंचन आणि पाईप"],
     "farm tools": ["Farm Tools","వ్యవసాయ పనిముట్లు","खेती के औज़ार","ಕೃಷಿ ಉಪಕರಣಗಳು","விவசாயக் கருவிகள்","शेतीची अवजारे"],
     "search farm supplies": ["Search farm supplies","వ్యవసాయ సరుకులు వెతకండి","खेती का सामान खोजें","ಕೃಷಿ ಸಾಮಗ್ರಿ ಹುಡುಕಿ","விவசாயப் பொருட்களைத் தேடுங்கள்","शेतीचे साहित्य शोधा"],
@@ -1145,7 +1200,9 @@
   const orderKey = 'kisandirect_orders';
   const inputOrderKey = 'kisandirect_input_orders';
   const ratesKey = 'kisandirect_rates';
-  const sharedKeys = [orderKey, inputOrderKey, ratesKey];
+  const demoRatesKey = 'kd-demo-rates';
+  const sharedKeys = [orderKey, inputOrderKey, ratesKey, demoRatesKey];
+  const demoPhones = {farmer:'0000000001', buyer:'0000000002'};
   const syncChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('kisandirect_live') : null;
   const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
   const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
@@ -1174,7 +1231,9 @@
     rateDay = today;
     const day = Date.parse(today) / 86400000;
     mandiRates = Object.fromEntries(Object.keys(mandiBaselines).map(crop => {
-      const rate = readNetworkRecord('rate', today + ':' + crop.replaceAll(' ', '_'))?.rate ?? estimatedRate(crop, day);
+      const id = today + ':' + crop.replaceAll(' ', '_');
+      const demoRate = session?.demo ? readRecordMap(demoRatesKey)[id]?.rate : undefined;
+      const rate = demoRate ?? readNetworkRecord('rate', id)?.rate ?? estimatedRate(crop, day);
       const previous = estimatedRate(crop, day - 1);
       return [crop, {rate, trend:(rate / previous - 1) * 100}];
     }));
@@ -1361,9 +1420,14 @@
   $('#roleYes').onclick = () => {
     if (!verifiedPhone || !rolePrompt) return;
     const role = rolePrompt === 'Are you a farmer?' ? 'farmer' : 'buyer';
-    const phone = verifiedPhone;
+    enterAccount(role, verifiedPhone);
+  };
+
+  function enterAccount(role, phone, demo = false) {
+    const account = {role, phone, demo};
     try {
-      if (role === 'farmer') {
+      if (demo) seedDemoOrders();
+      if (role === 'farmer' && !demo) {
         const guestCart = readCart('');
         if (guestCart.length) {
           const mergedCart = guestCart.reduce((items, item) => addCartQuantity(items, item.productId, item.quantity), readCart(phone));
@@ -1371,24 +1435,100 @@
           localStorage.removeItem(cartKey(''));
         }
       }
-      sessionStorage.setItem(sessionKey, JSON.stringify({role, phone}));
+      sessionStorage.setItem(sessionKey, JSON.stringify(account));
     } catch {
       error = 'Could not save your session. Please try again.';
       loginText();
       return;
     }
-    session = {role, phone};
+    session = account;
     farmerPhone = role === 'farmer' ? phone : '';
     cart = readCart(farmerPhone);
-    if (role === 'buyer') checkoutLogin = false;
+    if (role === 'buyer' || demo) checkoutLogin = false;
+    rateDay = undefined;
     showLogin(false);
     routeAccount();
     renderCart();
     render();
     resumeCartCheckout();
     syncNetwork();
+  }
+
+  function seedDemoOrders() {
+    const now = Date.now();
+    const demoFarmer = {demo:true, farmerPhone:demoPhones.farmer, scheduleVersion:1};
+    const latest = readOrders();
+    const harvest = [
+      {...demoFarmer, id:'KD-DEMO-H1', name:'Demo Farmer', village:'Warangal', crop:'Paddy', quantity:12, price:2450, status:'open', createdAt:now},
+      {...demoFarmer, id:'KD-DEMO-H2', name:'Demo Farmer', village:'Warangal', crop:'Cotton', quantity:8, price:7400, status:'paid',
+        buyerPhone:demoPhones.buyer, createdAt:now-28*60*minute, assignedAt:now-26.5*60*minute, pickedUpAt:now-2.5*60*minute, paidAt:now-2*60*minute}
+    ].filter(example => !latest.some(order => order.id === example.id));
+    if (harvest.length) {
+      orders = [...latest, ...harvest];
+      writeSharedState(orderKey, orders);
+    }
+    const inputOrders = readRecordMap(inputOrderKey);
+    if (!inputOrders['KD-DEMO-I1']) {
+      writeRecord(inputOrderKey, {...demoFarmer, id:'KD-DEMO-I1', step:0, status:deliveryStates[0], createdAt:now,
+        address:{name:'Demo Farmer', village:'Warangal'}, items:[{productId:'urea', quantity:2, unitPrice:266}], paymentMethod:'Pay Cash'});
+    }
+  }
+
+  document.querySelectorAll('[data-demo-role]').forEach(button => {
+    button.addEventListener('click', () => {
+      const role = button.dataset.demoRole;
+      enterAccount(role, demoPhones[role], true);
+    });
+  });
+  $('#switchDemoRole').onclick = () => {
+    if (!session?.demo) return;
+    const role = session.role === 'farmer' ? 'buyer' : 'farmer';
+    enterAccount(role, demoPhones[role], true);
   };
   const empty = msg => '<p class="rounded-xl surface-green p-4 text-sm ink-secondary">' + label(msg) + '</p>';
+  const visibleOrder = order => Boolean(order.demo) === Boolean(session?.demo);
+  let receiptTarget;
+
+  function receiptButton(kind, id) {
+    return `<button type="button" class="receipt-link" data-receipt-kind="${kind}" data-receipt-id="${esc(id)}" aria-haspopup="dialog" aria-controls="receiptDialog">${label('View / Print Receipt')}</button>`;
+  }
+
+  function renderReceipt() {
+    if (!receiptTarget || !session) return false;
+    const {kind, id} = receiptTarget;
+    const harvest = kind === 'harvest';
+    const order = harvest ? readOrders().find(item => item.id === id) : normalizeInputOrder(readNetworkRecord('input', id));
+    if (!order || !visibleOrder(order) || (session.role === 'farmer' && !belongsToFarmer(order))) return false;
+    const phone = value => validPhone(value) ? '+91 ' + value : '';
+    const farmer = [order.name ?? order.address?.name, phone(order.farmerPhone), order.village ?? order.address?.village].filter(Boolean).join(' · ');
+    const buyer = phone(order.buyerPhone);
+    const status = harvest ? statusInfo[order.status]?.label : deliveryStates[order.step];
+    const rows = [
+      ['Order ID', esc(order.id)], ['Order status', label(status)],
+      ['Farmer details', farmer ? esc(farmer) : label('Details unavailable')],
+      ['Buyer / Mill details', buyer ? esc(buyer) : label('Details unavailable')]
+    ];
+    const lines = harvest
+      ? `<li>${label('{quantity} qtl {crop}', {quantity:formatNumber(order.quantity), crop:t(order.crop)})} · ${money(order.quantity * order.price)}</li>`
+      : order.items.map(item => `<li>${inputItemDetails(item)}</li>`).join('');
+    const total = harvest ? order.quantity * order.price : totalOf(order.items);
+    $('#receiptContent').innerHTML = `
+      <dl class="receipt-summary">${rows.map(([title, value]) => `<div><dt>${label(title)}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <section class="receipt-items"><h3>${label('Crop / Items')}</h3><ul>${lines}</ul></section>
+      <p class="receipt-total">${label('Total amount')} · ${money(total)}</p>
+      <p class="mt-3 product-meta">${label('Pickup, delivery, and payment updates are simulated.')}</p>
+      <p class="mt-2 product-meta">${label('Toll-Free Helpline Number for Farmers: 1800-180-1551')}</p>`;
+    return true;
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button[data-receipt-kind]');
+    if (!button) return;
+    receiptTarget = {kind:button.dataset.receiptKind, id:button.dataset.receiptId};
+    if (renderReceipt() && !$('#receiptDialog').open) $('#receiptDialog').showModal();
+  });
+  $('#receiptDialog').addEventListener('close', () => { receiptTarget = undefined; });
+  $('#printReceipt').onclick = () => { if (renderReceipt()) window.print(); };
   function createdLabel(value) {
     const locale = document.documentElement.lang + '-IN';
     const timeLabel = date => esc(date.toLocaleTimeString(locale, {hour:'numeric', minute:'2-digit', hour12:false}));
@@ -1427,27 +1567,29 @@
     const si = statusInfo[o.status];
     const action = buyer ? buyerActions[o.status] : null;
     const progress = orderProgress(o, si.step, cropStages.map(stage => stage.label), "crop-progress mt-4");
-    return `<article class="request-card ${buyer?'':'shadow-sm'}"><div class="request-header"><div class="flex min-w-0 items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="request-status ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="request-action-row"><span class="text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
+    return `<article class="request-card ${buyer?'':'shadow-sm'}"><div class="request-header"><div class="flex min-w-0 items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="request-status ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="request-action-row"><span class="text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${receiptButton("harvest", o.id)}${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:receiptButton("harvest", o.id)}${progress}</article>`;
   }
   function render(){
     renderedSharedState = sharedState();
     renderRates();
-    const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && belongsToFarmer(o)) : [];
+    const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && visibleOrder(o) && belongsToFarmer(o)) : [];
     $("#farmerOrders").innerHTML = seller.length ? seller.reverse().map(o => card(o)).join("")
       : empty(validPhone(farmerPhone) ? "No orders yet. List your first crop to get started." : "Log in to view your orders and list a crop.");
     const active = seller.filter(o => o.status !== "paid").length;
     $("#activeCount").textContent = t("{count} active", {count:active});
     renderInputOrders();
+    if ($('#receiptDialog').open && !renderReceipt()) $('#receiptDialog').close();
     if (session?.role !== 'buyer') {
       $('#buyerOrders').replaceChildren();
       $('#villageSummary').replaceChildren();
       return;
     }
-    const open = orders.filter(order => order.status === 'open');
-    $('#statOpen').textContent = formatNumber(orders.filter(order => order.status === 'open' || order.status === 'truck').length);
-    $('#statQuantity').textContent = formatNumber(orders.reduce((sum, order) => sum + Number(order.quantity), 0));
-    $('#statValue').textContent = money(orders.reduce((sum, order) => sum + order.quantity * order.price, 0));
-    $('#statPaid').textContent = money(orders.reduce((sum, order) =>
+    const buyerOrders = orders.filter(visibleOrder);
+    const open = buyerOrders.filter(order => order.status === 'open');
+    $('#statOpen').textContent = formatNumber(buyerOrders.filter(order => order.status === 'open' || order.status === 'truck').length);
+    $('#statQuantity').textContent = formatNumber(buyerOrders.reduce((sum, order) => sum + Number(order.quantity), 0));
+    $('#statValue').textContent = money(buyerOrders.reduce((sum, order) => sum + order.quantity * order.price, 0));
+    $('#statPaid').textContent = money(buyerOrders.reduce((sum, order) =>
       sum + (order.status === 'paid' ? order.quantity * order.price : 0), 0));
     const villages=Object.create(null);open.forEach(o=>{if(!villages[o.village])villages[o.village]={qty:0,crops:{}};villages[o.village].qty+=Number(o.quantity);villages[o.village].crops[o.crop]=(villages[o.village].crops[o.crop]||0)+Number(o.quantity)});
     const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${esc(v)}</span><span class="text-sm font-extrabold ink-primary">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md surface-highlight px-2 py-1 text-[10px] font-semibold ink-secondary">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
@@ -1470,7 +1612,7 @@
     const crop = $('#cropFilter').value;
     const village = $('#villageFilter').value.trim().normalize().toLocaleLowerCase();
     const statuses = {open:['open'], active:['truck', 'pickup'], done:['paid']};
-    const shown = orders.filter(order =>
+    const shown = orders.filter(order => visibleOrder(order) &&
       (status === 'all' || statuses[status].includes(order.status)) &&
       (!crop || order.crop === crop) &&
       (!village || order.village.normalize().toLocaleLowerCase().includes(village))
@@ -1671,7 +1813,7 @@
         <p class="mt-2 text-xs font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
         ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
         ${order.paymentMethod ? `<p class="mt-2 text-xs ink-secondary">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</p>` : ''}
-        ${phone || action ? `<div class="request-action-row">${phone}${action ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-input-step="${order.step}">${label(action)}</button>` : ''}</div>` : ''}
+        <div class="request-action-row">${phone}${receiptButton('input', order.id)}${action ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-input-step="${order.step}">${label(action)}</button>` : ''}</div>
         ${orderProgress(order, order.step, deliveryStates, 'crop-progress mt-4', deliveryTimes)}
       </article>`;
     }
@@ -1684,6 +1826,7 @@
       ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
       <p class="font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
       ${orderProgress(order, order.step, deliveryStates, '', deliveryTimes)}
+      ${receiptButton('input', order.id)}
     </article>`;
   }
 
@@ -1773,7 +1916,7 @@
 
   function processFulfillment() {
     const current = sharedState();
-    if (current[2] !== renderedSharedState?.[2]) rateDay = undefined;
+    if (current[2] !== renderedSharedState?.[2] || current[3] !== renderedSharedState?.[3]) rateDay = undefined;
     const now = Date.now();
     const latest = readOrders();
     const updated = latest.map(order => {
@@ -1804,7 +1947,7 @@
   }
 
   function renderInputOrders() {
-    const inputOrders = listInputOrders();
+    const inputOrders = listInputOrders().filter(visibleOrder);
     $('#statDeliveries').textContent = formatNumber(inputOrders.filter(order => order.step < 2).length);
     const mine = validPhone(farmerPhone) ? inputOrders.filter(belongsToFarmer) : [];
     $('#myInputOrdersCount').textContent = t('My Orders ({count})', {count:mine.length});
@@ -2050,7 +2193,7 @@
       renderPayment();
     }
     const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
-    const order = {id, farmerPhone, address, items, totalAmount:totalOf(items), paymentMethod,
+    const order = {id, farmerPhone, address, items, totalAmount:totalOf(items), paymentMethod, demo:Boolean(session?.demo),
       status:deliveryStates[0], createdAt:Date.now(), step:0};
     try {
       writeRecord(inputOrderKey, order);
@@ -2124,7 +2267,7 @@
   }
 
   function publicRecord(kind, order) {
-    if (!order || typeof order.id !== 'string' || !/^[\w:-]{1,64}$/.test(order.id)) return null;
+    if (!order || order.demo || typeof order.id !== 'string' || !/^[\w:-]{1,64}$/.test(order.id)) return null;
     const {id, updatedAt} = order;
     if (kind === 'rate') {
       if (!Object.hasOwn(mandiBaselines, order.crop) || !/^\d{4}-\d{2}-\d{2}$/.test(order.day)
@@ -2461,8 +2604,42 @@
     portalTabs.farmer.hidden = !session || buyer;
     portalTabs.partner.hidden = !buyer;
     $('#farmerCartBar').hidden = buyer;
+    $('#switchDemoRole').hidden = !session?.demo;
     $('#kdHelplineBadge').hidden = buyer;
     selectTab(buyer ? 'buyer' : checkoutLogin ? 'store' : 'farmer');
+  }
+
+  function configureInstallManifest() {
+    if (location.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)) return;
+    const scope = new URL('./', location.href).href;
+    const startUrl = new URL(location.pathname, location.origin).href;
+    const harvestIcon = new Path2D($('#icon-harvest path').getAttribute('d'));
+    const icons = [192, 512].map(size => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#16A34A';
+      context.fillRect(0, 0, size, size);
+      context.translate(size / 5, size / 5);
+      context.scale(size / 40, size / 40);
+      context.strokeStyle = '#111827';
+      context.lineWidth = 1.8;
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.stroke(harvestIcon);
+      return {src:canvas.toDataURL('image/png'), sizes:size + 'x' + size, type:'image/png'};
+    });
+    const manifest = document.createElement('link');
+    manifest.rel = 'manifest';
+    manifest.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify({
+      id:scope, name:'KisanDirect', short_name:'KisanDirect', start_url:startUrl, scope, display:'standalone',
+      theme_color:'#16A34A', background_color:'#F0FDF4', icons
+    }));
+    document.head.append(manifest);
+    const touchIcon = document.createElement('link');
+    touchIcon.rel = 'apple-touch-icon';
+    touchIcon.href = icons[0].src;
+    document.head.append(touchIcon);
   }
 
   Object.values(portalTabs).forEach(nav => {
@@ -2485,7 +2662,7 @@
     const id = 'KD-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
     refreshMandiRates();
     const order = {id, name, village, crop, quantity:Number(quantity), price:mandiRates[crop].rate,
-      farmerPhone:phone, source, status:'open', createdAt:Date.now()};
+      farmerPhone:phone, source, demo:Boolean(session?.demo), status:'open', createdAt:Date.now()};
     saveOrders([...readOrders(), order], order);
     return order;
   }
@@ -2504,13 +2681,14 @@
     if (!button || readSession()?.role !== 'buyer') return;
     processFulfillment();
     const latest = readOrders();
-    const order = latest.find(item => item.id === button.dataset.id && item.status === button.dataset.pickupStatus);
+    const order = latest.find(item => visibleOrder(item) && item.id === button.dataset.id && item.status === button.dataset.pickupStatus);
     const action = order && buyerActions[order.status];
     if (!action) return;
     const timestamp = Date.now();
     const updated = {...order, status:action.next, [action.time]:timestamp};
     if (action.next === 'truck') updated.assignment = assignVehicle('truck', order, timestamp);
     updated.updatedAt = timestamp;
+    updated.buyerPhone = session.phone;
     saveOrders(latest.map(item => item === order ? updated : item), updated);
     toast(pickupNotes[action.next] ?? statusInfo[action.next].label);
   });
@@ -2519,10 +2697,10 @@
     if (!button || readSession()?.role !== 'buyer') return;
     processFulfillment();
     const order = normalizeInputOrder(readNetworkRecord('input', button.dataset.inputId));
-    if (!order || order.step !== Number(button.dataset.inputStep) || !deliveryActions[order.step]) return;
+    if (!order || !visibleOrder(order) || order.step !== Number(button.dataset.inputStep) || !deliveryActions[order.step]) return;
     const step = order.step + 1;
     const timestamp = Date.now();
-    const updated = {...order, step, status:deliveryStates[step], [deliveryTimes[step]]:timestamp, updatedAt:timestamp};
+    const updated = {...order, step, status:deliveryStates[step], [deliveryTimes[step]]:timestamp, updatedAt:timestamp, buyerPhone:session.phone};
     if (step === 1) updated.assignment = assignVehicle('van', order, timestamp);
     writeRecord(inputOrderKey, updated);
     renderInputOrders();
@@ -2541,7 +2719,7 @@
     const current = sharedState();
     if (current.every((value, index) => value === renderedSharedState?.[index])) return;
     if (current[0] !== renderedSharedState?.[0]) orders = readOrders();
-    if (current[2] !== renderedSharedState?.[2]) rateDay = undefined;
+    if (current[2] !== renderedSharedState?.[2] || current[3] !== renderedSharedState?.[3]) rateDay = undefined;
     render();
   }
   syncChannel?.addEventListener('message', event => {
@@ -2564,10 +2742,10 @@
     const record = publicRecord('rate', {id:day + ':' + crop.value.replaceAll(' ', '_'),
       crop:crop.value, day, rate:rate.valueAsNumber, updatedAt:Date.now()});
     if (!record) return;
-    writeRecord(ratesKey, record);
+    writeRecord(session?.demo ? demoRatesKey : ratesKey, record);
     rateDay = undefined;
     renderRates();
-    queueNetworkRecord('rate', record);
+    if (!session?.demo) queueNetworkRecord('rate', record);
   });
   routeAccount();
   showLogin(!session);
@@ -2575,6 +2753,7 @@
   renderCart();
   render();
   renderNetworkBadge();
+  configureInstallManifest();
   $('#gunScript').addEventListener('load', startGun, {once:true});
   startGun();
   syncNetwork();
