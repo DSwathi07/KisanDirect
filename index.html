@@ -57,8 +57,16 @@
     body { margin:0; }
     [hidden] { display:none!important; }
     .market-header { background:var(--white); }
+    .header-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .header-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; max-width:100%; margin-inline-start:auto; }
+    #farmerAccount { display:flex; min-width:0; flex-wrap:wrap; align-items:center; gap:8px; justify-content:flex-end; }
+    #farmerCartBar { flex:none; }
+    #openCart { white-space:nowrap; }
+    #switchNumber { max-width:100%; overflow-wrap:anywhere; }
     .network-badge { display:inline-block; border-radius:999px; padding:4px 9px; background:var(--yellow-tint); color:var(--ink); font-size:.75rem; font-weight:700; }
     .network-badge[data-live] { background:var(--green-tint); box-shadow:inset 0 0 0 1px var(--green); }
+    .network-badge::before { content:""; display:inline-block; width:.5em; height:.5em; margin-inline-end:.45em; border-radius:50%; background:var(--yellow); vertical-align:.12em; }
+    .network-badge[data-live]::before { background:var(--green); }
     .status-listed { background:var(--yellow-tint); box-shadow:inset 0 0 0 1px var(--yellow); }
     .status-logistics { background:var(--blue-tint); box-shadow:inset 0 0 0 1px var(--blue); }
     .status-paid { background:var(--green); }
@@ -149,17 +157,21 @@
   <div id="appShell" hidden inert class="min-h-screen">
     <header class="sticky top-0 z-20 border-b palette-border market-header">
       <div class="mx-auto max-w-6xl px-4 pt-2"><span id="networkBadge" class="network-badge" role="status" data-rendered>Offline Backup</span></div>
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="header-row mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <a href="#top" class="flex items-center gap-3" aria-label="KisanDirect home">
           <span class="grid h-11 w-11 place-items-center rounded-2xl surface-primary text-xl ink-primary palette-shadow">◆</span>
           <span><span class="block font-display text-lg font-extrabold tracking-tight ink-primary">KisanDirect</span><span class="block text-[11px] font-semibold tracking-wide ink-secondary">FARM TO MILL. FAIR & DIRECT.</span></span>
         </a>
-        <select data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="rounded-xl border palette-border surface-white px-2 py-2 text-xs font-bold"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select><div id="farmerAccount" class="flex flex-wrap items-center gap-2"><span id="phoneBadge" data-rendered class="rounded-full surface-highlight px-2 py-1 text-xs font-bold"></span><button id="switchNumber" data-rendered type="button" class="rounded-xl border palette-border px-2 py-2 text-xs font-bold">Switch Number / Logout</button></div>
+        <div class="header-controls">
+          <select data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="rounded-xl border palette-border surface-white px-2 py-2 text-xs font-bold"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select>
+          <div id="farmerAccount" class="flex flex-wrap items-center gap-2">
+            <span id="phoneBadge" data-rendered class="rounded-full surface-highlight px-2 py-1 text-xs font-bold"></span>
+            <button id="switchNumber" data-rendered type="button" class="rounded-xl border palette-border px-2 py-2 text-xs font-bold">Switch Number / Logout</button>
+            <span id="farmerCartBar"><button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><span aria-hidden="true">□</span> <span id="cartCount" data-rendered>Cart (0)</span></button></span>
+          </div>
+        </div>
       </div>
       <div class="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
-        <div id="farmerCartBar" class="mb-2 flex justify-end">
-          <button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><span aria-hidden="true">□</span> <span id="cartCount" data-rendered>Cart (0)</span></button>
-        </div>
         <nav id="farmerTabs" class="portal-tabs" role="tablist" aria-label="Farmer tools">
           <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="farmer-panel" id="farmer-tab" data-tab="farmer"><span aria-hidden="true">◆</span> <span>Sell Harvest</span></button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="store-panel" id="store-tab" data-tab="store"><span aria-hidden="true">□</span> <span>Buy Seeds & Fertilizers</span></button>
@@ -1109,6 +1121,8 @@
   const orderKey = 'kisandirect_orders';
   const inputOrderKey = 'kisandirect_input_orders';
   const ratesKey = 'kisandirect_rates';
+  const sharedKeys = [orderKey, inputOrderKey, ratesKey];
+  const syncChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('kisandirect_sync') : null;
   const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
   const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
     Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500,
@@ -1201,7 +1215,13 @@
     localStorage.setItem(key, JSON.stringify(Object.fromEntries(records)));
   }
   function writeRecord(key, record) {
-    localStorage.setItem(key, JSON.stringify({...readRecordMap(key), [record.id]:record}));
+    writeSharedState(key, {...readRecordMap(key), [record.id]:record});
+  }
+  function writeSharedState(key, value) {
+    const serialized = JSON.stringify(value);
+    if (localStorage.getItem(key) === serialized) return;
+    localStorage.setItem(key, serialized);
+    syncChannel?.postMessage(key);
   }
   if (localStorage.getItem(orderKey) === null) {
     const legacyOrders = readStoredJSON('kd-orders');
@@ -1218,7 +1238,7 @@
   let verifiedPhone = '';
   let rolePrompt = '';
   function saveOrders(next, broadcast) {
-    localStorage.setItem(orderKey, JSON.stringify(next));
+    writeSharedState(orderKey, next);
     orders = next;
     if (broadcast) queueNetworkRecord('harvest', broadcast);
     render();
@@ -1708,7 +1728,7 @@
       return next.step === currentStep ? next.order : {...next.order, status:Object.keys(statusInfo)[next.step]};
     });
     let changed = updated.some((order, index) => order !== latest[index]);
-    if (changed) localStorage.setItem(orderKey, JSON.stringify(updated));
+    if (changed) writeSharedState(orderKey, updated);
     orders = updated;
     for (const order of listInputOrders()) {
       const next = advanceOrder(order, order.step, 'van', now);
@@ -1720,7 +1740,7 @@
   }
 
   function sharedState() {
-    return [orderKey, inputOrderKey, ratesKey].map(key => localStorage.getItem(key));
+    return sharedKeys.map(key => localStorage.getItem(key));
   }
 
   function listInputOrders() {
@@ -1995,16 +2015,20 @@
 
   const portalTabs = {farmer:$('#farmerTabs'), partner:$('#partnerTabs')};
 
-  // Set one writable HTTPS JSON URL in the meta tag, or share the same ?network=JSONBLOB_UUID link.
-  // Public demo data excludes names, phone numbers, addresses and payment details.
+  // The shared public demo uses a dedicated key-value namespace. A Firebase REST .json
+  // endpoint in the meta tag selects a different shared network for the whole deployment.
   const configuredNetwork = document.querySelector('meta[name="kisandirect-network"]').content.trim();
-  const blobId = new URL(location.href).searchParams.get('network') ?? '';
-  const networkUrl = configuredNetwork.startsWith('https://') ? configuredNetwork
-    : /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(blobId) ? 'https://jsonblob.com/api/jsonBlob/' + blobId : '';
+  const firebaseUrl = /^https:\/\/[^/]+\.(?:firebaseio\.com|firebasedatabase\.app)\/[^?#]*\.json$/i.test(configuredNetwork)
+    ? configuredNetwork : '';
+  const keyValueRoot = 'https://keyvalue.immanuel.co/api/KeyVal/';
+  const keyValueApp = 'kisandirect2026';
+  const networkUrl = firebaseUrl || keyValueRoot + 'GetValue/' + keyValueApp + '/orders';
   const outboxPrefix = 'kd-cloud-changes:' + hash(networkUrl) + ':';
   let networkLive = false;
   let networkBusy = false;
   let networkQueued = false;
+  let verifiedWrite = false;
+  let cachedCloud;
   let farmerOwner;
   const ownerRefs = new Map();
 
@@ -2031,7 +2055,7 @@
   function renderNetworkBadge() {
     const badge = $('#networkBadge');
     badge.toggleAttribute('data-live', networkLive);
-    const text = '● ' + t(networkLive ? 'Cloud Synced' : 'Offline Backup');
+    const text = t(networkLive ? 'Cloud Synced' : 'Offline Backup');
     if (badge.textContent !== text) badge.textContent = text;
   }
 
@@ -2125,10 +2149,10 @@
       for (const incoming of records.values()) {
         const existing = kind === 'harvest' ? harvest.get(incoming.id) : readNetworkRecord(kind, incoming.id);
         const newer = newerRecord(kind, incoming, existing);
-        if (!newer && (!incoming.ownerRef || existing.ownerRef)) continue;
+        if (!newer && (!incoming.ownerRef || existing.ownerRef) && existing.cloudScope === networkUrl) continue;
         const merged = newer
-          ? {...(kind === 'harvest' ? {name:'', village:''} : {}), ...existing, ...incoming}
-          : {...existing, ownerRef:incoming.ownerRef};
+          ? {...(kind === 'harvest' ? {name:'', village:''} : {}), ...existing, ...incoming, cloudScope:networkUrl}
+          : {...existing, ownerRef:existing.ownerRef ?? incoming.ownerRef, cloudScope:networkUrl};
         if (kind === 'harvest') {
           harvest.set(incoming.id, merged);
           harvestChanged = true;
@@ -2139,19 +2163,20 @@
         changed = true;
       }
     }
-    if (harvestChanged) localStorage.setItem(orderKey, JSON.stringify(orders = [...harvest.values()]));
+    if (harvestChanged) writeSharedState(orderKey, orders = [...harvest.values()]);
     if (changed) render();
   }
 
   function mergeLocalChanges(collections) {
     const pending = Object.keys(localStorage).filter(key => key.startsWith(outboxPrefix))
       .map(readStoredJSON).filter(change => change && Object.hasOwn(cloudCollections, change.kind));
-    if (farmerOwner?.phone === farmerPhone && farmerOwner.reference) {
-      for (const [kind, records] of [['harvest', readOrders()], ['input', listInputOrders()]]) {
-        for (const order of records) {
-          if (!order.sample && order.farmerPhone === farmerPhone) {
-            pending.push({kind, record:{...order, ownerRef:farmerOwner.reference}});
-          }
+    for (const [kind, records] of [['harvest', readOrders()], ['input', listInputOrders()], ['rate', Object.values(readRecordMap(ratesKey))]]) {
+      for (const record of records) {
+        if (record.sample) continue;
+        if (farmerOwner?.phone === farmerPhone && farmerOwner.reference && record.farmerPhone === farmerPhone) {
+          pending.push({kind, record:{...record, ownerRef:farmerOwner.reference}});
+        } else if (record.cloudScope === networkUrl) {
+          pending.push({kind, record});
         }
       }
     }
@@ -2173,6 +2198,79 @@
     return changed;
   }
 
+  async function keyValueRequest(operation, key, value) {
+    const write = operation === 'UpdateValue';
+    const suffix = write ? '/' + encodeURIComponent(value) : '';
+    const response = await fetch(keyValueRoot + operation + '/' + keyValueApp + '/' + key + suffix, {
+      method:write ? 'POST' : 'GET', headers:{Accept:'application/json'}, cache:'no-store', signal:AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error('Cloud request failed');
+    return response.json();
+  }
+
+  async function readCloudState() {
+    if (firebaseUrl) {
+      const response = await fetch(firebaseUrl, {headers:{Accept:'application/json', 'X-Firebase-ETag':'true'},
+        cache:'no-store', signal:AbortSignal.timeout(6000)});
+      if (!response.ok) throw new Error('Cloud read failed');
+      const body = await response.json();
+      return {version:response.headers.get('ETag'), body:{
+        orders:body?.orders ?? [], inputOrders:body?.inputOrders ?? {}, rates:body?.rates ?? {}
+      }};
+    }
+    const manifest = await keyValueRequest('GetValue', 'orders');
+    if (manifest === '') return {version:manifest, body:{orders:[], inputOrders:{}, rates:{}}};
+    if (cachedCloud?.version === manifest) return cachedCloud;
+    const [revision, countText] = String(manifest).split(':');
+    const count = Number(countText);
+    if (!/^[a-f\d]{32}$/.test(revision) || !Number.isSafeInteger(count) || count < 1 || count > 1024) {
+      throw new Error('Invalid cloud manifest');
+    }
+    const chunks = [];
+    for (let start = 0; start < count; start += 8) {
+      const batch = Array.from({length:Math.min(8, count - start)}, (_, offset) =>
+        keyValueRequest('GetValue', 'kd-' + revision + '-' + (start + offset)));
+      chunks.push(...await Promise.all(batch));
+    }
+    if (chunks.some(chunk => typeof chunk !== 'string' || !/^[A-Za-z0-9_-]+$/.test(chunk))) {
+      throw new Error('Incomplete cloud snapshot');
+    }
+    const encoded = chunks.join('').replaceAll('-', '+').replaceAll('_', '/');
+    const bytes = Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0));
+    cachedCloud = {version:manifest, body:JSON.parse(new TextDecoder().decode(bytes))};
+    return cachedCloud;
+  }
+
+  async function writeCloudState(snapshot, expectedVersion) {
+    if (firebaseUrl) {
+      if (!expectedVersion) throw new Error('Cloud version missing');
+      const response = await fetch(firebaseUrl, {method:'PUT',
+        headers:{Accept:'application/json', 'Content-Type':'application/json', 'If-Match':expectedVersion},
+        body:JSON.stringify(snapshot), signal:AbortSignal.timeout(6000)});
+      if (response.status === 412) return false;
+      if (!response.ok) throw new Error('Cloud write failed');
+      return true;
+    }
+    const revision = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
+    const encoded = btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''))
+      .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+    // The service's URL path limit is lower than its documented value limit.
+    const chunks = encoded.match(/.{1,100}/g);
+    if (chunks.length > 1024) throw new Error('Cloud snapshot too large');
+    for (let start = 0; start < chunks.length; start += 8) {
+      const batch = chunks.slice(start, start + 8).map((chunk, offset) =>
+        keyValueRequest('UpdateValue', 'kd-' + revision + '-' + (start + offset), chunk));
+      if ((await Promise.all(batch)).some(result => result !== true)) throw new Error('Cloud chunk write failed');
+    }
+    if (await keyValueRequest('GetValue', 'orders') !== expectedVersion) return false;
+    const manifest = revision + ':' + chunks.length;
+    if (await keyValueRequest('UpdateValue', 'orders', manifest) !== true) throw new Error('Cloud commit failed');
+    if (await keyValueRequest('GetValue', 'orders') !== manifest) return false;
+    cachedCloud = {version:manifest, body:snapshot};
+    return true;
+  }
+
   async function syncNetwork() {
     if (!networkUrl || networkBusy) return;
     networkBusy = true;
@@ -2186,26 +2284,31 @@
           if (reference) render();
         }
       }
-      const response = await fetch(networkUrl,
-        {headers:{Accept:'application/json'}, cache:'no-store', signal:AbortSignal.timeout(6000)});
-      if (!response.ok) throw new Error('Network read failed');
-      const collections = parseCloudState(await response.json());
-      mergeNetworkFeed(collections);
-      if (session && mergeLocalChanges(collections)) {
-        const snapshot = {
-          orders:[...collections.harvest.values()],
-          inputOrders:Object.fromEntries(collections.input),
-          rates:Object.fromEntries(collections.rate)
-        };
-        const write = await fetch(networkUrl, {
-          method:'PUT', headers:{'Content-Type':'application/json', Accept:'application/json'},
-          body:JSON.stringify(snapshot), signal:AbortSignal.timeout(6000)
-        });
-        if (!write.ok) throw new Error('Network write failed');
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const {version, body} = await readCloudState();
+        const collections = parseCloudState(body);
+        mergeNetworkFeed(collections);
+        const changed = session && mergeLocalChanges(collections);
+        if (changed || (!verifiedWrite && firebaseUrl)) {
+          if (!await writeCloudState({
+            orders:[...collections.harvest.values()],
+            inputOrders:Object.fromEntries(collections.input),
+            rates:Object.fromEntries(collections.rate)
+          }, version)) continue;
+          verifiedWrite = true;
+        } else if (!verifiedWrite) {
+          const token = 'kisandirect2026-v1';
+          if (await keyValueRequest('UpdateValue', 'health', token) !== true ||
+            await keyValueRequest('GetValue', 'health') !== token) throw new Error('Cloud probe failed');
+          verifiedWrite = true;
+        }
+        networkLive = true;
+        return;
       }
-      networkLive = true;
+      throw new Error('Cloud state changed during write');
     } catch {
       networkLive = false;
+      verifiedWrite = false;
     } finally {
       networkBusy = false;
       renderNetworkBadge();
@@ -2291,16 +2394,24 @@
     renderNetworkBadge();
     render();
   });
+  function refreshSharedStorage() {
+    const current = sharedState();
+    if (current.every((value, index) => value === renderedSharedState?.[index])) return;
+    if (current[0] !== renderedSharedState?.[0]) orders = readOrders();
+    if (current[2] !== renderedSharedState?.[2]) rateDay = undefined;
+    render();
+  }
+  syncChannel?.addEventListener('message', event => {
+    if (sharedKeys.includes(event.data)) refreshSharedStorage();
+  });
   window.addEventListener('storage', event => {
     if (event.storageArea && event.storageArea !== localStorage) return;
-    if (event.key === orderKey || event.key === null) orders = readOrders();
-    if (event.key === ratesKey || event.key === null) rateDay = undefined;
     if (event.key === cartKey(farmerPhone) || event.key === null) {
       cart = readCart(farmerPhone);
       renderCart();
       if (checkout.open && !cart.length) showCartStep(false);
     }
-    if ([orderKey, inputOrderKey, ratesKey, null].includes(event.key)) render();
+    if (event.key === null || sharedKeys.includes(event.key)) refreshSharedStorage();
   });
   $('#millRateForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -2325,7 +2436,11 @@
   setInterval(syncNetwork, 3000);
   window.addEventListener('focus', syncNetwork);
   window.addEventListener('online', syncNetwork);
-  window.addEventListener('offline', () => { networkLive = false; renderNetworkBadge(); });
+  window.addEventListener('offline', () => {
+    networkLive = false;
+    verifiedWrite = false;
+    renderNetworkBadge();
+  });
   processFulfillment();
   setInterval(processFulfillment, 2000);
   window.addEventListener('pageshow', processFulfillment);
