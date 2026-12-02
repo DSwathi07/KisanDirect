@@ -7,6 +7,7 @@
   <meta name="kisandirect-network" content="" />
   <title>KisanDirect — Farm to Mill, Fair and Direct</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script id="gunScript" src="https://cdn.jsdelivr.net/npm/gun/gun.js" async></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,6 +58,7 @@
     body { margin:0; }
     [hidden] { display:none!important; }
     .market-header { background:var(--white); }
+    .icon { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.2em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
     .header-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
     .header-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; max-width:100%; margin-inline-start:auto; }
     #farmerAccount { display:flex; min-width:0; flex-wrap:wrap; align-items:center; gap:8px; justify-content:flex-end; }
@@ -154,12 +156,20 @@
   </style>
 </head>
 <body class="font-sans ink-primary antialiased">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="icon-harvest" viewBox="0 0 24 24"><path d="M12 22V5m0 2c-3 0-4-2-4-5 3 0 4 2 4 5Zm0 5c-4 0-6-2-6-5 4 0 6 2 6 5Zm0 5c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-5c4 0 6-2 6-5-4 0-6 2-6 5Zm0 5c4 0 6-2 6-5-4 0-6 2-6 5Z"/></symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-8H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M2 5h13v12H2zm13 4h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  </svg>
   <div id="appShell" hidden inert class="min-h-screen">
     <header class="sticky top-0 z-20 border-b palette-border market-header">
       <div class="mx-auto max-w-6xl px-4 pt-2"><span id="networkBadge" class="network-badge" role="status" data-rendered>Offline Backup</span></div>
       <div class="header-row mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <a href="#top" class="flex items-center gap-3" aria-label="KisanDirect home">
-          <span class="grid h-11 w-11 place-items-center rounded-2xl surface-primary text-xl ink-primary palette-shadow">◆</span>
+          <span class="grid h-11 w-11 place-items-center rounded-2xl surface-primary text-xl ink-primary palette-shadow"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span>
           <span><span class="block font-display text-lg font-extrabold tracking-tight ink-primary">KisanDirect</span><span class="block text-[11px] font-semibold tracking-wide ink-secondary">FARM TO MILL. FAIR & DIRECT.</span></span>
         </a>
         <div class="header-controls">
@@ -167,20 +177,20 @@
           <div id="farmerAccount" class="flex flex-wrap items-center gap-2">
             <span id="phoneBadge" data-rendered class="rounded-full surface-highlight px-2 py-1 text-xs font-bold"></span>
             <button id="switchNumber" data-rendered type="button" class="rounded-xl border palette-border px-2 py-2 text-xs font-bold">Switch Number / Logout</button>
-            <span id="farmerCartBar"><button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><span aria-hidden="true">□</span> <span id="cartCount" data-rendered>Cart (0)</span></button></span>
+            <span id="farmerCartBar"><button type="button" id="openCart" class="market-action" aria-haspopup="dialog" aria-controls="inputCheckout"><svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg> <span id="cartCount" data-rendered>Cart (0)</span></button></span>
           </div>
         </div>
       </div>
       <div class="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
         <nav id="farmerTabs" class="portal-tabs" role="tablist" aria-label="Farmer tools">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="farmer-panel" id="farmer-tab" data-tab="farmer"><span aria-hidden="true">◆</span> <span>Sell Harvest</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="store-panel" id="store-tab" data-tab="store"><span aria-hidden="true">□</span> <span>Buy Seeds & Fertilizers</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="call-panel" id="call-tab" data-tab="call"><span aria-hidden="true">☎</span> <span>Toll-Free Help</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="farmer-panel" id="farmer-tab" data-tab="farmer"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span> <span>Sell Harvest</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="store-panel" id="store-tab" data-tab="store"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span> <span>Buy Seeds & Fertilizers</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="call-panel" id="call-tab" data-tab="call"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span> <span>Toll-Free Help</span></button>
         </nav>
-        <a id="kdHelplineBadge" href="tel:18001801551"><span aria-hidden="true">☎</span> <span>Toll-Free Helpline Number for Farmers: 1800-180-1551</span></a>
+        <a id="kdHelplineBadge" href="tel:18001801551"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span> <span>Toll-Free Helpline Number for Farmers: 1800-180-1551</span></a>
         <nav id="partnerTabs" class="portal-tabs" role="tablist" aria-label="Partner tools" hidden>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="buyer-panel" id="buyer-tab" data-tab="buyer"><span aria-hidden="true">◆</span> <span>Crop Pickup Requests</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="delivery-panel" id="delivery-tab" data-tab="delivery"><span aria-hidden="true">□</span> <span>Agri-Input Delivery Requests</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="buyer-panel" id="buyer-tab" data-tab="buyer"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span> <span>Crop Pickup Requests</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="delivery-panel" id="delivery-tab" data-tab="delivery"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span> <span>Agri-Input Delivery Requests</span></button>
         </nav>
       </div>
     </header>
@@ -196,7 +206,7 @@
         </section>
         <div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
           <div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-7">
-            <div class="mb-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl surface-green text-lg">□</span><div><h3 class="font-display text-lg font-extrabold">List your produce</h3><p class="text-xs ink-secondary">Takes less than a minute</p></div></div>
+            <div class="mb-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span><div><h3 class="font-display text-lg font-extrabold">List your produce</h3><p class="text-xs ink-secondary">Takes less than a minute</p></div></div>
             <form id="farmerForm" class="space-y-4">
               <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Farmer name">Farmer name<input required name="name" placeholder="e.g. Ramesh Kumar" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label><label class="block text-sm font-semibold" data-i18n="Village">Village<input required name="village" placeholder="e.g. Warangal" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
               <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Crop">Crop<select name="crop" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"><option value="Cotton">Cotton</option><option value="Red Gram">Red Gram</option><option value="Chilli">Chilli</option><option value="Paddy">Paddy</option><option value="Chickpea">Chickpea</option><option value="Maize">Maize</option><option value="Groundnut">Groundnut</option><option value="Turmeric">Turmeric</option><option value="Green Gram">Green Gram</option><option value="Black Gram">Black Gram</option><option value="Soybean">Soybean</option><option value="Bengal Gram">Bengal Gram</option><option value="Wheat">Wheat</option></select></label><label class="block text-sm font-semibold" data-i18n="Quantity (quintals)">Quantity (quintals)<input required name="quantity" type="number" min="0.01" step="0.01" placeholder="e.g. 12" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
@@ -216,7 +226,7 @@
       <section class="tab-panel" id="call-panel" role="tabpanel" aria-labelledby="call-tab" tabindex="0"><div id="kdOperatorExplanation" class="mb-5 rounded-2xl border palette-border surface-green p-4 text-sm font-semibold leading-6 ink-primary" data-i18n="operatorExplanation">For farmers without smartphones: call or SMS 1800-180-1551. A KisanDirect support operator enters your crop details here and connects you directly with mills.</div>
         <div class="mb-6"><p class="text-xs font-bold uppercase tracking-[.17em] ink-primary">No smartphone? No problem.</p><h2 class="mt-1 font-display text-2xl font-extrabold ink-primary sm:text-3xl">Call or text to book a pickup</h2><p class="mt-2 text-sm ink-secondary">Try the simple SMS flow below. A real service would accept these details over a toll-free number.</p></div>
         <div class="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
-          <div class="rounded-3xl surface-highlight p-6 ink-primary palette-shadow sm:p-8"><div class="mx-auto max-w-xs text-center"><div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl surface-highlight text-3xl">☎</div><p class="mt-4 text-xs font-bold uppercase tracking-[.18em] ink-secondary">KisanDirect SMS</p><h3 class="mt-2 font-display text-2xl font-extrabold">One message away.</h3><p class="mt-2 text-sm leading-6 ink-secondary">Send your name, village, quantity and crop. Your pickup request gets shared with nearby buyers.</p><div class="mt-6 rounded-2xl surface-highlight p-4 text-left"><p class="text-[10px] font-bold uppercase tracking-wider ink-secondary">Example format</p><p class="mt-2 font-mono text-sm">Name, Village, Quantity Crop</p><p class="mt-1 text-xs ink-secondary">Ramesh, Warangal, 12 Quintals Cotton</p></div><div class="mt-4 flex items-center justify-center gap-2 text-xs ink-primary"><span class="grid h-6 w-6 place-items-center rounded-full surface-highlight">☎</span> Toll-free support, every step of the way</div></div></div>
+          <div class="rounded-3xl surface-highlight p-6 ink-primary palette-shadow sm:p-8"><div class="mx-auto max-w-xs text-center"><div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl surface-highlight text-3xl"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></div><p class="mt-4 text-xs font-bold uppercase tracking-[.18em] ink-secondary">KisanDirect SMS</p><h3 class="mt-2 font-display text-2xl font-extrabold">One message away.</h3><p class="mt-2 text-sm leading-6 ink-secondary">Send your name, village, quantity and crop. Your pickup request gets shared with nearby buyers.</p><div class="mt-6 rounded-2xl surface-highlight p-4 text-left"><p class="text-[10px] font-bold uppercase tracking-wider ink-secondary">Example format</p><p class="mt-2 font-mono text-sm">Name, Village, Quantity Crop</p><p class="mt-1 text-xs ink-secondary">Ramesh, Warangal, 12 Quintals Cotton</p></div><div class="mt-4 flex items-center justify-center gap-2 text-xs ink-primary"><span class="grid h-6 w-6 place-items-center rounded-full surface-highlight"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span> Toll-free support, every step of the way</div></div></div>
           <div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">SMS simulator</h3><p class="mt-1 text-xs ink-secondary">Send a sample message to create a live order</p></div><span class="rounded-full surface-green px-2.5 py-1 text-xs font-bold ink-primary">DEMO</span></div><form id="smsForm" class="mt-6 space-y-4"><label class="block text-sm font-semibold">Your phone number<div class="mt-1.5 flex overflow-hidden rounded-xl border palette-border"><span class="flex items-center gap-1 border-r palette-border surface-green px-3 text-sm ink-secondary"> +91</span><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="98765 43210" class="w-full px-3.5 py-3 text-sm font-normal" /></div><span class="mt-1 block text-xs font-normal ink-secondary">Enter a 10-digit mobile number</span></label><label class="block text-sm font-semibold">SMS message<textarea id="smsText" name="message" required rows="3" placeholder="Ramesh, Warangal, 12 Quintals Cotton" class="mt-1.5 w-full resize-none rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></textarea><span class="mt-1 block text-xs font-normal ink-secondary">Format: Name, Village, Quantity Quintals Crop</span></label><button class="flex w-full items-center justify-center gap-2 rounded-xl surface-primary px-4 py-3.5 text-sm font-bold ink-primary transition hover-primary" type="submit"><span>➤</span> Send SMS & create pickup</button></form><div id="smsFeedback" data-rendered class="mt-4 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div><div class="mt-5 border-t palette-border pt-4"><p class="mb-2 text-xs font-bold uppercase tracking-wide ink-secondary">Quick-fill an example</p><button id="quickSms" class="rounded-lg border palette-border px-3 py-2 text-xs font-semibold ink-primary hover-primary">Ramesh • Warangal • 12 Cotton</button></div></div>
         </div>
       </section>
@@ -243,7 +253,7 @@
       </section>
 
       <section class="tab-panel" id="buyer-panel" role="tabpanel" aria-labelledby="buyer-tab" tabindex="0">
-        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs ink-secondary">Current supply on the network</p></div><span class="text-xl">◇</span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl surface-green p-3 text-xs leading-5 ink-primary">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border palette-border surface-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs ink-secondary">Current supply on the network</p></div><span class="text-xl"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl surface-green p-3 text-xs leading-5 ink-primary">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border palette-border surface-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
           <label class="text-sm font-semibold"><span>Filter by crop</span><select id="cropFilter" data-rendered class="login-field mt-1"></select></label>
           <label class="text-sm font-semibold"><span>Search by village</span><input id="villageFilter" type="search" class="login-field mt-1" placeholder="Village name"></label>
         </div><div id="buyerOrders" data-rendered class="mt-5 space-y-3"></div></div></div>
@@ -255,7 +265,7 @@
             <h2>Agri-Input Store</h2>
             <p>Choose a pack and confirm your village for delivery.</p>
           </div>
-          <button id="myInputOrders" type="button" aria-controls="inputTracker"><span aria-hidden="true">□</span> <span id="myInputOrdersCount" data-rendered>My Orders (0)</span></button>
+          <button id="myInputOrders" type="button" aria-controls="inputTracker"><span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span> <span id="myInputOrdersCount" data-rendered>My Orders (0)</span></button>
         </div>
         <div id="storeFilters" class="store-filters" role="group" aria-label="Product categories">
           <button type="button" data-category="all" aria-pressed="true">All</button>
@@ -279,13 +289,13 @@
         <h2 class="market-heading">Agri-Input Delivery Requests</h2>
         <div id="deliveryOrders" class="delivery-grid" data-rendered></div>
       </section>
-      <footer class="mt-10 flex flex-col justify-between gap-2 border-t palette-border py-5 text-xs ink-secondary sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>◆ Fair prices. Direct connections. Stronger harvests.</span></footer>
+      <footer class="mt-10 flex flex-col justify-between gap-2 border-t palette-border py-5 text-xs ink-secondary sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>Fair prices. Direct connections. Stronger harvests.</span></footer>
     </main>
     <div id="toast" data-rendered class="hidden" role="status"></div>
   </div>
 <main id="login-overlay" class="login-overlay" aria-labelledby="login-title">
   <section class="login-card">
-    <div class="login-brand"><span class="login-brand-icon" aria-hidden="true">◆</span><div><strong>KisanDirect</strong><small>Farm to mill. Fair and direct.</small></div></div>
+    <div class="login-brand"><span class="login-brand-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span><div><strong>KisanDirect</strong><small>Farm to mill. Fair and direct.</small></div></div>
     <div class="mb-5"><label for="gateLanguage">Select your preferred language</label><select id="gateLanguage" data-language-select onchange="window.setKdLang(this.value)" aria-label="Language" class="login-field"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
     <h1 id="login-title" class="mb-2" tabindex="-1">Welcome to your farm market</h1>
     <div id="loginCredentials">
@@ -515,8 +525,8 @@
     "proceed with buyer / partner account?": ["Proceed with Buyer / Partner Account?","కొనుగోలుదారు / భాగస్వామి ఖాతాతో కొనసాగాలా?","खरीदार / साझेदार खाते से आगे बढ़ें?","ಖರೀದಿದಾರ / ಪಾಲುದಾರ ಖಾತೆಯೊಂದಿಗೆ ಮುಂದುವರಿಯಬೇಕೇ?","வாங்குபவர் / கூட்டாளர் கணக்குடன் தொடரவா?","खरेदीदार / भागीदार खात्यासह पुढे जायचे का?"],
     "yes": ["Yes","అవును","हाँ","ಹೌದು","ஆம்","होय"],
     "no": ["No","కాదు","नहीं","ಇಲ್ಲ","இல்லை","नाही"],
-    "●‍◆ farmer: +91 {phone}": ["●‍◆ Farmer: +91 {phone}","●‍◆ రైతు: +91 {phone}","●‍◆ किसान: +91 {phone}","●‍◆ ರೈತ: +91 {phone}","●‍◆ விவசாயி: +91 {phone}","●‍◆ शेतकरी: +91 {phone}"],
-    "■ buyer: +91 {phone}": ["■ Buyer: +91 {phone}","■ కొనుగోలుదారు: +91 {phone}","■ खरीदार: +91 {phone}","■ ಖರೀದಿದಾರ: +91 {phone}","■ வாங்குபவர்: +91 {phone}","■ खरेदीदार: +91 {phone}"],
+    "farmer: +91 {phone}": ["Farmer: +91 {phone}","రైతు: +91 {phone}","किसान: +91 {phone}","ರೈತ: +91 {phone}","விவசாயி: +91 {phone}","शेतकरी: +91 {phone}"],
+    "buyer: +91 {phone}": ["Buyer: +91 {phone}","కొనుగోలుదారు: +91 {phone}","खरीदार: +91 {phone}","ಖರೀದಿದಾರ: +91 {phone}","வாங்குபவர்: +91 {phone}","खरेदीदार: +91 {phone}"],
     "could not save your session. please try again.": ["Could not save your session. Please try again.","మీ సెషన్‌ను సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.","आपका सत्र सहेजा नहीं जा सका। फिर कोशिश करें।","ನಿಮ್ಮ ಸೆಷನ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.","உங்கள் அமர்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.","तुमचे सत्र जतन करता आले नाही. पुन्हा प्रयत्न करा."],
     "enter your 10-digit mobile number to continue.": ["Enter your 10-digit mobile number to continue.","కొనసాగడానికి మీ 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.","जारी रखने के लिए अपना 10 अंकों का मोबाइल नंबर दर्ज करें।","ಮುಂದುವರಿಯಲು ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.","தொடர உங்கள் 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்.","पुढे जाण्यासाठी तुमचा 10 अंकी मोबाइल क्रमांक भरा."],
     "mobile number": ["Mobile Number","మొబైల్ నంబర్","मोबाइल नंबर","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","கைபேசி எண்","मोबाइल क्रमांक"],
@@ -545,7 +555,7 @@
     "open": ["Open","అందుబాటులో","उपलब्ध","ಲಭ್ಯ","கிடைக்கும்","उपलब्ध"],
     "work with farmers directly and agree on a fair price for every lot.": ["Work with farmers directly and agree on a fair price for every lot.","రైతులతో నేరుగా మాట్లాడి ప్రతి పంట మొత్తానికి న్యాయమైన ధర నిర్ణయించండి.","किसानों से सीधे बात करें और हर खेप के लिए उचित कीमत तय करें।","ರೈತರೊಂದಿಗೆ ನೇರವಾಗಿ ಮಾತನಾಡಿ ಪ್ರತಿ ಸರಕಿಗೂ ನ್ಯಾಯಯುತ ಬೆಲೆ ನಿಗದಿಪಡಿಸಿ.","விவசாயிகளுடன் நேரடியாகப் பேசி ஒவ்வொரு தொகுதிக்கும் நியாயமான விலையை முடிவு செய்யுங்கள்.","शेतकऱ्यांशी थेट बोला आणि प्रत्येक खेपेसाठी योग्य किंमत ठरवा."],
     "© 2025 kisandirect demo • made for the people who grow our food.": ["© 2025 KisanDirect demo • Made for the people who grow our food.","© 2025 KisanDirect డెమో • మన ఆహారాన్ని పండించే వారి కోసం.","© 2025 KisanDirect डेमो • हमारा अन्न उगाने वालों के लिए।","© 2025 KisanDirect ಮಾದರಿ • ನಮ್ಮ ಆಹಾರ ಬೆಳೆಯುವವರಿಗಾಗಿ.","© 2025 KisanDirect மாதிரி • நமது உணவை விளைவிப்பவர்களுக்காக.","© 2025 KisanDirect डेमो • आपले अन्न पिकवणाऱ्यांसाठी."],
-    "◆ fair prices. direct connections. stronger harvests.": ["◆ Fair prices. Direct connections. Stronger harvests.","◆ న్యాయమైన ధరలు. నేరుగా సంబంధాలు. మెరుగైన పంటలు.","◆ उचित कीमतें। सीधे संपर्क। बेहतर फसलें।","◆ ನ್ಯಾಯಯುತ ಬೆಲೆ. ನೇರ ಸಂಪರ್ಕ. ಉತ್ತಮ ಬೆಳೆ.","◆ நியாயமான விலை. நேரடித் தொடர்பு. சிறந்த விளைச்சல்.","◆ योग्य दर. थेट संपर्क. उत्तम पीक."],
+    "fair prices. direct connections. stronger harvests.": ["Fair prices. Direct connections. Stronger harvests.","న్యాయమైన ధరలు. నేరుగా సంబంధాలు. మెరుగైన పంటలు.","उचित कीमतें। सीधे संपर्क। बेहतर फसलें।","ನ್ಯಾಯಯುತ ಬೆಲೆ. ನೇರ ಸಂಪರ್ಕ. ಉತ್ತಮ ಬೆಳೆ.","நியாயமான விலை. நேரடித் தொடர்பு. சிறந்த விளைச்சல்.","योग्य दर. थेट संपर्क. उत्तम पीक."],
     "your harvest deserves": ["Your harvest deserves","మీ పంటకు అర్హమైనది","आपकी फसल की हकदार है","ನಿಮ್ಮ ಬೆಳೆಗೆ ಅರ್ಹವಾದುದು","உங்கள் விளைச்சலுக்குத் தகுதியானது","तुमच्या पिकाचा हक्क"],
     "a direct route to market.": ["a direct route to market.","మార్కెట్‌కు నేరుగా చేరే మార్గం.","बाज़ार तक सीधा रास्ता।","ಮಾರುಕಟ್ಟೆಗೆ ನೇರ ದಾರಿ.","சந்தைக்கு நேரடி வழி.","बाजारपेठेपर्यंत थेट मार्ग."],
     "connect with trusted mills, arrange a pickup, and keep every rupee and every update in view.": ["Connect with trusted mills, arrange a pickup, and keep every rupee and every update in view.","నమ్మకమైన మిల్లులతో కలవండి, పికప్ ఏర్పాటు చేసుకోండి, ప్రతి రూపాయి మరియు సమాచారాన్ని తెలుసుకోండి.","भरोसेमंद मिलों से जुड़ें, पिकअप तय करें और हर रुपये व अपडेट पर नज़र रखें।","ನಂಬಿಕಸ್ಥ ಗಿರಣಿಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ, ಪಿಕಪ್ ಏರ್ಪಡಿಸಿ ಮತ್ತು ಪ್ರತಿ ರೂಪಾಯಿ ಹಾಗೂ ಮಾಹಿತಿಯನ್ನು ಗಮನದಲ್ಲಿಡಿ.","நம்பகமான ஆலைகளுடன் இணைந்து, சரக்கு எடுப்பை ஏற்பாடு செய்து, ஒவ்வொரு ரூபாயையும் புதுப்பிப்பையும் அறியுங்கள்.","विश्वासू गिरण्यांशी जोडा, पिकअप ठरवा आणि प्रत्येक रुपया व अपडेट जाणून घ्या."],
@@ -629,6 +639,9 @@
     "rate per quintal": ["Rate per quintal","క్వింటాలుకు ధర","प्रति क्विंटल दर","ಕ್ವಿಂಟಲ್‌ಗೆ ದರ","குவிண்டாலுக்கு விலை","प्रति क्विंटल दर"],
     "confirm pickup": ["Confirm pickup","పంట సేకరణను నిర్ధారించండి","फसल उठाने की पुष्टि करें","ಬೆಳೆ ಸಂಗ್ರಹವನ್ನು ದೃಢೀಕರಿಸಿ","விளைபொருள் எடுத்ததை உறுதிசெய்யவும்","पीक उचलल्याची पुष्टी करा"],
     "release payment": ["Release payment","చెల్లింపును పంపండి","भुगतान जारी करें","ಪಾವತಿ ಬಿಡುಗಡೆ ಮಾಡಿ","பணத்தை அனுப்பவும்","पेमेंट जारी करा"],
+    "dispatch order": ["Dispatch order","ఆర్డర్‌ను పంపండి","ऑर्डर रवाना करें","ಆರ್ಡರ್ ರವಾನಿಸಿ","ஆர்டரை அனுப்பவும்","ऑर्डर रवाना करा"],
+    "confirm delivery": ["Confirm delivery","సరఫరాను నిర్ధారించండి","डिलीवरी की पुष्टि करें","ವಿತರಣೆಯನ್ನು ದೃಢೀಕರಿಸಿ","விநியோகத்தை உறுதிசெய்யவும்","माल पोहोचल्याची पुष्टी करा"],
+    "confirm payment": ["Confirm payment","చెల్లింపును నిర్ధారించండి","भुगतान की पुष्टि करें","ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸಿ","பணம் செலுத்தியதை உறுதிசெய்யவும்","पेमेंटची पुष्टी करा"],
     "listed": ["Listed","నమోదైంది","सूचीबद्ध","ಪಟ್ಟಿಯಾಗಿದೆ","பட்டியலிடப்பட்டது","नोंदवले"],
     "pickup": ["Pickup","పికప్","पिकअप","ಪಿಕಪ್","சரக்கு எடுப்பு","पिकअप"],
     "paid": ["Paid","చెల్లింపు అయింది","भुगतान किया गया","ಪಾವತಿಸಲಾಗಿದೆ","பணம் செலுத்தப்பட்டது","पैसे दिले"],
@@ -1122,7 +1135,7 @@
   const inputOrderKey = 'kisandirect_input_orders';
   const ratesKey = 'kisandirect_rates';
   const sharedKeys = [orderKey, inputOrderKey, ratesKey];
-  const syncChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('kisandirect_sync') : null;
+  const syncChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('kisandirect_live') : null;
   const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
   const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
     Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500,
@@ -1254,7 +1267,7 @@
   function loginText() {
     $('#phoneBadge').hidden = !session;
     $('#phoneBadge').textContent = session
-      ? t(session.role === 'farmer' ? '●‍◆ Farmer: +91 {phone}' : '■ Buyer: +91 {phone}', session) : '';
+      ? t(session.role === 'farmer' ? 'Farmer: +91 {phone}' : 'Buyer: +91 {phone}', session) : '';
     $('#switchNumber').textContent = t(session ? 'Switch Number / Logout' : 'Log in');
     $('#roleQuestion').textContent = rolePrompt ? t(rolePrompt) : '';
     $('#kdSmsText').textContent = otp ? t('Simulated SMS: Your KisanDirect OTP is {code}', otp) : '';
@@ -1396,14 +1409,14 @@
   function cropAssignmentDetails(order) {
     const truck = order.assignment ?? order.truck;
     if (!truck || order.status === "open") return "";
-    return `<p class="truck-details"> ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>`;
+    return `<p class="truck-details"><svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg>  ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>`;
   }
 
   function card(o, buyer = false) {
     const si = statusInfo[o.status];
     const action = buyer ? buyerActions[o.status] : null;
     const progress = orderProgress(o, si.step, cropStages.map(stage => stage.label), "crop-progress mt-4");
-    return `<article class="rounded-2xl border palette-border surface-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg">${o.crop==='Cotton'?'◆':o.crop==='Chilli'?'◇':'◆'}</span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary">◇ ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t palette-border pt-3"><span class="text-xs ink-secondary">☎ ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
+    return `<article class="rounded-2xl border palette-border surface-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-harvest"></use></svg></span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${o.name ? esc(o.name) : label("Shared listing")}</h4><span class="rounded-md surface-highlight px-1.5 py-0.5 text-[10px] font-bold ink-secondary">${esc(o.id)}</span></div><p class="mt-0.5 text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${o.village ? esc(o.village) : label("Shared listing")}${o.state?' — '+esc(o.state):''} <span class="mx-1 ink-secondary">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold ink-primary">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="ink-secondary">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="ink-secondary">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t palette-border pt-3"><span class="text-xs ink-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
   }
   function render(){
     renderedSharedState = sharedState();
@@ -1426,7 +1439,7 @@
     $('#statPaid').textContent = money(orders.reduce((sum, order) =>
       sum + (order.status === 'paid' ? order.quantity * order.price : 0), 0));
     const villages=Object.create(null);open.forEach(o=>{if(!villages[o.village])villages[o.village]={qty:0,crops:{}};villages[o.village].qty+=Number(o.quantity);villages[o.village].crops[o.crop]=(villages[o.village].crops[o.crop]||0)+Number(o.quantity)});
-    const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold">◇ ${esc(v)}</span><span class="text-sm font-extrabold ink-primary">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md surface-highlight px-2 py-1 text-[10px] font-semibold ink-secondary">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
+    const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${esc(v)}</span><span class="text-sm font-extrabold ink-primary">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md surface-highlight px-2 py-1 text-[10px] font-semibold ink-secondary">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
     renderCropFilter();
     renderBuyerOrders();
   }
@@ -1518,6 +1531,8 @@
     {id:'neem', name:'Organic Bio-Pesticide / Neem Oil', size:1, measure:'Litre', price:340}
   ];
   const deliveryStates = ['Order Placed', 'Dispatched', 'Delivered', 'Paid'];
+  const deliveryActions = ['Dispatch order', 'Confirm delivery', 'Confirm payment'];
+  const deliveryTimes = ['createdAt', 'dispatchedAt', 'deliveredAt', 'paidAt'];
   const quantities = new Map();
   let cart = readCart(farmerPhone);
   const checkout = $('#inputCheckout');
@@ -1626,12 +1641,13 @@
       <span class="delivery-state">${label(deliveryStates[order.step])}</span>
       <h3>${label('Agri-Input Order')}</h3>
       <ul class="space-y-2">${order.items.map(item => `<li>${inputItemDetails(item)}</li>`).join('')}</ul>
-      <p class="product-meta">◇ ${esc(address)}</p>
+      ${address ? `<p class="product-meta"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> ${esc(address)}</p>` : ''}
       ${order.paymentMethod ? `<span class="delivery-state">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</span>` : ''}
       ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
-      ${partner ? `<p class="product-meta">☎ +91 ${esc(order.farmerPhone)}</p>` : ''}
+      ${partner && order.farmerPhone ? `<p class="product-meta"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> +91 ${esc(order.farmerPhone)}</p>` : ''}
       <p class="font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
-      ${orderProgress(order, order.step, deliveryStates)}
+      ${orderProgress(order, order.step, deliveryStates, '', deliveryTimes)}
+      ${partner && deliveryActions[order.step] ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-input-step="${order.step}">${label(deliveryActions[order.step])}</button>` : ''}
     </article>`;
   }
 
@@ -1644,7 +1660,7 @@
   const stageOffsets = stageDelays.map((_, step) => stageDelays.slice(0, step + 1).reduce((sum, delay) => sum + delay, 0));
 
   function assignmentBadge(assignment) {
-    return `<p class="truck-details">${label('Vehicle assigned: {vehicle} • {distance} km away', {...assignment, distance:formatNumber(assignment.distance)})} · ${label('Driver: {driver}', assignment)}</p>`;
+    return `<p class="truck-details"><svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg> ${label('Vehicle assigned: {vehicle} • {distance} km away', {...assignment, distance:formatNumber(assignment.distance)})} · ${label('Driver: {driver}', assignment)}</p>`;
   }
 
   function statusNote(message) {
@@ -1653,13 +1669,13 @@
 
   const stageTimes = ['createdAt', 'assignedAt', 'pickedUpAt', 'paidAt'];
 
-  function orderProgress(order, currentStep, stages, className = '') {
+  function orderProgress(order, currentStep, stages, className = '', timestamps = stageTimes) {
     const format = new Intl.DateTimeFormat(numberLocale(), {
       timeZone:'Asia/Kolkata', dateStyle:'short', timeStyle:'medium'
     });
     let timestamp = order.createdAt;
     return `<ol class="delivery-progress ${className}">${stages.map((stage, step) => {
-      timestamp = order[stageTimes[step]] ?? timestamp + stageDelays[step];
+      timestamp = order[timestamps[step]] ?? timestamp + stageDelays[step];
       const time = Number.isFinite(timestamp)
         ? `<time datetime="${new Date(timestamp).toISOString()}">${step > currentStep ? label('Scheduled') + ' · ' : ''}${esc(format.format(timestamp))}</time>` : '';
       return `<li class="${step <= currentStep ? 'reached' : ''}" ${step === currentStep ? 'aria-current="step"' : ''}>${label(stage)}${time}</li>`;
@@ -1675,8 +1691,9 @@
 
   function advanceOrder(order, currentStep, type, now) {
     const assignment = order.assignment ?? order.truck;
-    let knownTimes = [order.createdAt ?? order.created, order.assignedAt ?? assignment?.assignedAt,
-      order.pickedUpAt, order.paidAt];
+    const timestamps = type === 'van' ? deliveryTimes : stageTimes;
+    let knownTimes = [order.createdAt ?? order.created, order[timestamps[1]] ?? order.assignedAt ?? assignment?.assignedAt,
+      order[timestamps[2]] ?? order.pickedUpAt, order.paidAt];
     const firstKnown = knownTimes.findIndex(Number.isFinite);
     // Older records may have a status without any transition dates.
     let timestamp = firstKnown < 0
@@ -1691,6 +1708,8 @@
         currentStep = 0;
         delete updated.assignedAt;
         delete updated.pickedUpAt;
+        delete updated.dispatchedAt;
+        delete updated.deliveredAt;
         delete updated.paidAt;
         // Retain the vehicle identity while discarding the old demo assignment time.
         for (const key of ['assignment', 'truck']) {
@@ -1701,7 +1720,7 @@
       }
     }
     let finalStep = 0;
-    for (const [step, key] of stageTimes.entries()) {
+    for (const [step, key] of timestamps.entries()) {
       timestamp += stageDelays[step];
       if (Number.isFinite(knownTimes[step])) timestamp = knownTimes[step];
       if (step > currentStep && timestamp > now) break;
@@ -2031,6 +2050,9 @@
   let cachedCloud;
   let farmerOwner;
   const ownerRefs = new Map();
+  const connectedGunPeers = new Set();
+  let gunCollections;
+  const publishedGunRevisions = new Set();
 
   function belongsToFarmer(order) {
     return order.farmerPhone === farmerPhone ||
@@ -2054,8 +2076,9 @@
 
   function renderNetworkBadge() {
     const badge = $('#networkBadge');
-    badge.toggleAttribute('data-live', networkLive);
-    const text = t(networkLive ? 'Cloud Synced' : 'Offline Backup');
+    const live = networkLive || connectedGunPeers.size > 0;
+    badge.toggleAttribute('data-live', live);
+    const text = t(live ? 'Cloud Synced' : 'Offline Backup');
     if (badge.textContent !== text) badge.textContent = text;
   }
 
@@ -2075,19 +2098,22 @@
     }
     const validTimestamp = value => Number.isSafeInteger(value) && value > 0 && value <= 8e15;
     if (!validTimestamp(order.createdAt)) return null;
-    const record = {id, createdAt:order.createdAt, updatedAt:updatedAt ?? order.paidAt ?? order.pickedUpAt ?? order.assignedAt ?? order.createdAt,
+    const [dispatchTime, deliveryTime] = (kind === 'input' ? deliveryTimes : stageTimes).slice(1, 3);
+    const dispatchedAt = order[dispatchTime] ?? order.assignedAt;
+    const deliveredAt = order[deliveryTime] ?? order.pickedUpAt;
+    const record = {id, createdAt:order.createdAt, updatedAt:updatedAt ?? order.paidAt ?? deliveredAt ?? dispatchedAt ?? order.createdAt,
       scheduleVersion:1};
     if (/^[\da-f]{64}$/.test(order.ownerRef ?? '')) record.ownerRef = order.ownerRef;
     if (!Number.isFinite(record.updatedAt)) return null;
-    for (const key of ['assignedAt', 'pickedUpAt', 'paidAt']) {
-      if (order[key] === undefined) continue;
-      if (!validTimestamp(order[key])) return null;
-      record[key] = order[key];
+    for (const [key, timestamp] of [[dispatchTime, dispatchedAt], [deliveryTime, deliveredAt], ['paidAt', order.paidAt]]) {
+      if (timestamp === undefined) continue;
+      if (!validTimestamp(timestamp)) return null;
+      record[key] = timestamp;
     }
     const assignment = order.assignment;
     const vehicle = fleet[kind === 'harvest' ? 'truck' : 'van'].find(([plate]) => plate === assignment?.vehicle);
-    if (vehicle && record.assignedAt !== undefined) {
-      record.assignment = {vehicle:vehicle[0], driver:vehicle[1], assignedAt:record.assignedAt,
+    if (vehicle && dispatchedAt !== undefined) {
+      record.assignment = {vehicle:vehicle[0], driver:vehicle[1], assignedAt:dispatchedAt,
         distance:Number.isFinite(assignment.distance) ? assignment.distance : 0};
     }
     if (kind === 'harvest' && Object.hasOwn(statusInfo, order.status) && Object.hasOwn(mandiBaselines, order.crop)
@@ -2110,6 +2136,7 @@
     try { localStorage.setItem(outboxPrefix + kind + ':' + record.id, JSON.stringify({kind, record})); }
     catch { networkLive = false; renderNetworkBadge(); return; }
     networkQueued = true;
+    publishGunChanges();
     syncNetwork();
   }
 
@@ -2117,7 +2144,8 @@
     if (!existing) return true;
     const stage = record => kind === 'harvest' ? statusInfo[record.status]?.step ?? 0 : record.step ?? 0;
     const stageDifference = stage(incoming) - stage(existing);
-    const time = record => record.updatedAt ?? record.paidAt ?? record.pickedUpAt ?? record.assignedAt ?? record.createdAt ?? 0;
+    const time = record => record.updatedAt ?? record.paidAt ?? record.deliveredAt ?? record.pickedUpAt ??
+      record.dispatchedAt ?? record.assignedAt ?? record.createdAt ?? 0;
     if (stageDifference !== 0) return stageDifference > 0;
     const timeDifference = time(incoming) - time(existing);
     if (timeDifference !== 0) return timeDifference > 0;
@@ -2125,6 +2153,76 @@
   }
 
   const cloudCollections = {harvest:'orders', input:'inputOrders', rate:'rates'};
+
+  function startGun() {
+    if (firebaseUrl || gunCollections || typeof window.Gun !== 'function') return;
+    const gun = window.Gun({
+      peers:[
+        'https://gun-manhattan.herokuapp.com/gun', 'https://peer.wallie.io/gun',
+        'https://relay.peer.ooo/gun', 'https://gunx.pages.dev/gun'
+      ],
+      axe:false, localStorage:false
+    });
+    const shared = gun.get('kisandirect-v2-live-2026');
+    gunCollections = Object.fromEntries(Object.entries(cloudCollections).map(([kind, key]) => [kind, shared.get(key)]));
+    gun.on('hi', function(peer) {
+      this.to.next(peer);
+      if (!peer?.url || peer.wire?.readyState !== WebSocket.OPEN) return;
+      connectedGunPeers.add(peer.url);
+      publishedGunRevisions.clear();
+      renderNetworkBadge();
+      render();
+      publishGunChanges();
+    });
+    gun.on('bye', function(peer) {
+      this.to.next(peer);
+      if (peer?.url) connectedGunPeers.delete(peer.url);
+      renderNetworkBadge();
+    });
+    for (const [kind, collection] of Object.entries(gunCollections)) {
+      collection.map().on((entry, revision) => {
+        if (typeof entry?.payload !== 'string') return;
+        let incoming;
+        try { incoming = publicRecord(kind, JSON.parse(entry.payload)); } catch { return; }
+        if (!incoming) return;
+        publishedGunRevisions.add(kind + ':' + revision);
+        mergeNetworkFeed({[kind]:new Map([[incoming.id, incoming]])});
+        renderNetworkBadge();
+      });
+    }
+  }
+
+  async function refreshCloudOwner() {
+    const phone = farmerPhone;
+    if (phone && farmerOwner?.phone !== phone) {
+      const reference = await accountReference(phone);
+      if (farmerPhone === phone) {
+        farmerOwner = {phone, reference};
+        if (reference) render();
+      }
+    }
+  }
+
+  async function publishGunChanges() {
+    if (!session || !gunCollections || !connectedGunPeers.size) return;
+    await refreshCloudOwner();
+    if (!session || !connectedGunPeers.size) return;
+    const collections = {harvest:new Map(), input:new Map(), rate:new Map()};
+    mergeLocalChanges(collections);
+    for (const [kind, records] of Object.entries(collections)) {
+      for (const record of records.values()) {
+        const payload = JSON.stringify(record);
+        // Immutable revisions keep concurrent writes separate; the reader merges by order ID.
+        const revision = record.id + ':' + record.updatedAt + ':' + hash(payload).toString(36);
+        const key = kind + ':' + revision;
+        if (publishedGunRevisions.has(key)) continue;
+        publishedGunRevisions.add(key);
+        gunCollections[kind].get(revision).put({payload}, result => {
+          if (result?.err) publishedGunRevisions.delete(key);
+        });
+      }
+    }
+  }
 
   function parseCloudState(body) {
     const collections = {};
@@ -2276,14 +2374,7 @@
     networkBusy = true;
     networkQueued = false;
     try {
-      const phone = farmerPhone;
-      if (phone && farmerOwner?.phone !== phone) {
-        const reference = await accountReference(phone);
-        if (farmerPhone === phone) {
-          farmerOwner = {phone, reference};
-          if (reference) render();
-        }
-      }
+      await refreshCloudOwner();
       for (let attempt = 0; attempt < 3; attempt++) {
         const {version, body} = await readCloudState();
         const collections = parseCloudState(body);
@@ -2312,6 +2403,7 @@
     } finally {
       networkBusy = false;
       renderNetworkBadge();
+      publishGunChanges();
       if (networkQueued) syncNetwork();
     }
   }
@@ -2386,6 +2478,21 @@
     saveOrders(latest.map(item => item === order ? updated : item), updated);
     toast(pickupNotes[action.next] ?? statusInfo[action.next].label);
   });
+  $('#deliveryOrders').addEventListener('click', event => {
+    const button = event.target.closest('button[data-input-step]');
+    if (!button || readSession()?.role !== 'buyer') return;
+    processFulfillment();
+    const order = normalizeInputOrder(readNetworkRecord('input', button.dataset.inputId));
+    if (!order || order.step !== Number(button.dataset.inputStep) || !deliveryActions[order.step]) return;
+    const step = order.step + 1;
+    const timestamp = Date.now();
+    const updated = {...order, step, status:deliveryStates[step], [deliveryTimes[step]]:timestamp, updatedAt:timestamp};
+    if (step === 1) updated.assignment = assignVehicle('van', order, timestamp);
+    writeRecord(inputOrderKey, updated);
+    renderInputOrders();
+    queueNetworkRecord('input', updated);
+    toast(updated.status);
+  });
   document.addEventListener('kd-language', () => {
     loginText();
     renderProducts();
@@ -2432,6 +2539,8 @@
   renderCart();
   render();
   renderNetworkBadge();
+  $('#gunScript').addEventListener('load', startGun, {once:true});
+  startGun();
   syncNetwork();
   setInterval(syncNetwork, 3000);
   window.addEventListener('focus', syncNetwork);
@@ -2439,6 +2548,7 @@
   window.addEventListener('offline', () => {
     networkLive = false;
     verifiedWrite = false;
+    connectedGunPeers.clear();
     renderNetworkBadge();
   });
   processFulfillment();
