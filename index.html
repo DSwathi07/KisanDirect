@@ -58,7 +58,7 @@
     [hidden] { display:none!important; }
     .market-header { background:var(--white); }
     .network-badge { display:inline-block; border-radius:999px; padding:4px 9px; background:var(--yellow-tint); color:var(--ink); font-size:.75rem; font-weight:700; }
-    .network-badge[data-live] { background:var(--blue-tint); box-shadow:inset 0 0 0 1px var(--blue); }
+    .network-badge[data-live] { background:var(--green-tint); box-shadow:inset 0 0 0 1px var(--green); }
     .status-listed { background:var(--yellow-tint); box-shadow:inset 0 0 0 1px var(--yellow); }
     .status-logistics { background:var(--blue-tint); box-shadow:inset 0 0 0 1px var(--blue); }
     .status-paid { background:var(--green); }
@@ -148,7 +148,7 @@
 <body class="font-sans ink-primary antialiased">
   <div id="appShell" hidden inert class="min-h-screen">
     <header class="sticky top-0 z-20 border-b palette-border market-header">
-      <div class="mx-auto max-w-6xl px-4 pt-2"><span id="networkBadge" class="network-badge" role="status" data-rendered>Local Mode</span></div>
+      <div class="mx-auto max-w-6xl px-4 pt-2"><span id="networkBadge" class="network-badge" role="status" data-rendered>Offline Backup</span></div>
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#top" class="flex items-center gap-3" aria-label="KisanDirect home">
           <span class="grid h-11 w-11 place-items-center rounded-2xl surface-primary text-xl ink-primary palette-shadow">◆</span>
@@ -610,8 +610,8 @@
     "truck assigned • scheduled farm pickup within 24 hrs": ["Truck assigned • Scheduled farm pickup within 24 hrs","ట్రక్కు కేటాయించాం • 24 గంటల్లో పొలం నుంచి పంట సేకరణ","ट्रक तय हो गया • 24 घंटे के भीतर खेत से फसल उठाने का समय तय है","ಟ್ರಕ್ ನಿಯೋಜಿಸಲಾಗಿದೆ • 24 ಗಂಟೆಗಳೊಳಗೆ ಹೊಲದಿಂದ ಬೆಳೆ ಸಂಗ್ರಹ ನಿಗದಿಯಾಗಿದೆ","லாரி ஒதுக்கப்பட்டது • 24 மணி நேரத்திற்குள் வயலிலிருந்து விளைபொருள் எடுக்கப்படும்","ट्रक नेमला आहे • २४ तासांच्या आत शेतातून पीक उचलण्याचे नियोजन आहे"],
     "scheduled": ["Scheduled","నిర్ణయించిన సమయం","निर्धारित समय","ನಿಗದಿತ ಸಮಯ","திட்டமிட்ட நேரம்","नियोजित वेळ"],
     "assign truck": ["Assign truck","ట్రక్కును కేటాయించండి","ट्रक तय करें","ಟ್ರಕ್ ನಿಯೋಜಿಸಿ","லாரியை ஒதுக்கவும்","ट्रक नेमा"],
-    "live network": ["Live Network","ప్రత్యక్ష నెట్‌వర్క్","लाइव नेटवर्क","ನೇರ ಸಂಪರ್ಕ","நேரலை இணைப்பு","थेट नेटवर्क"],
-    "local mode": ["Local Mode","స్థానిక విధానం","स्थानीय मोड","ಸ್ಥಳೀಯ ಮೋಡ್","உள்ளூர் முறை","स्थानिक मोड"],
+    "cloud synced": ["Cloud Synced","క్లౌడ్‌తో సమకాలీకరించబడింది","क्लाउड से सिंक हुआ","ಕ್ಲೌಡ್‌ಗೆ ಸಿಂಕ್ ಆಗಿದೆ","மேகத்தில் ஒத்திசைந்தது","क्लाउडशी समक्रमित"],
+    "offline backup": ["Offline Backup","ఆఫ్‌లైన్ బ్యాకప్","ऑफ़लाइन बैकअप","ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್","ஆஃப்லைன் காப்பு","ऑफलाइन बॅकअप"],
     "shared listing": ["Shared listing","పంచుకున్న పంట నమోదు","साझा फसल सूची","ಹಂಚಿದ ಬೆಳೆ ಪಟ್ಟಿ","பகிரப்பட்ட பயிர்ப் பதிவு","सामायिक पीक नोंद"],
     "update mill rate": ["Update mill rate","మిల్లు ధరను మార్చండి","मिल दर बदलें","ಮಿಲ್ ದರ ನವೀಕರಿಸಿ","ஆலை விலையைப் புதுப்பிக்கவும்","मिलचा दर बदला"],
     "rate per quintal": ["Rate per quintal","క్వింటాలుకు ధర","प्रति क्विंटल दर","ಕ್ವಿಂಟಲ್‌ಗೆ ದರ","குவிண்டாலுக்கு விலை","प्रति क्विंटल दर"],
@@ -1388,7 +1388,7 @@
   function render(){
     renderedSharedState = sharedState();
     renderRates();
-    const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && o.farmerPhone === farmerPhone) : [];
+    const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && belongsToFarmer(o)) : [];
     $("#farmerOrders").innerHTML = seller.length ? seller.reverse().map(o => card(o)).join("")
       : empty(validPhone(farmerPhone) ? "No orders yet. List your first crop to get started." : "Log in to view your orders and list a crop.");
     const active = seller.filter(o => o.status !== "paid").length;
@@ -1731,7 +1731,7 @@
   function renderInputOrders() {
     const inputOrders = listInputOrders();
     $('#statDeliveries').textContent = formatNumber(inputOrders.filter(order => order.step < 2).length);
-    const mine = validPhone(farmerPhone) ? inputOrders.filter(order => order.farmerPhone === farmerPhone) : [];
+    const mine = validPhone(farmerPhone) ? inputOrders.filter(belongsToFarmer) : [];
     $('#myInputOrdersCount').textContent = t('My Orders ({count})', {count:mine.length});
     $('#inputOrders').innerHTML = mine.length ? mine.map(order => inputCard(order, false)).join('')
       : empty(validPhone(farmerPhone) ? 'No input orders yet.' : 'Log in to view your input orders.');
@@ -1995,20 +1995,43 @@
 
   const portalTabs = {farmer:$('#farmerTabs'), partner:$('#partnerTabs')};
 
-  // Set the meta tag once for a deployment, or open the same ?network=BUCKET link on both devices.
-  // The public demo feed carries order progress only. Names, phones, addresses and payments stay local.
-  const configuredNetwork = document.querySelector('meta[name="kisandirect-network"]').content;
-  const networkId = configuredNetwork || new URL(location.href).searchParams.get('network') || '';
-  const networkUrl = /^[A-Za-z0-9_-]{8,64}$/.test(networkId) ? 'https://kvdb.io/' + networkId + '/' : '';
-  const feedPrefix = 'kd-v1-';
-  const outboxPrefix = 'kd-outbox:' + networkId + ':';
+  // Set one writable HTTPS JSON URL in the meta tag, or share the same ?network=JSONBLOB_UUID link.
+  // Public demo data excludes names, phone numbers, addresses and payment details.
+  const configuredNetwork = document.querySelector('meta[name="kisandirect-network"]').content.trim();
+  const blobId = new URL(location.href).searchParams.get('network') ?? '';
+  const networkUrl = configuredNetwork.startsWith('https://') ? configuredNetwork
+    : /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(blobId) ? 'https://jsonblob.com/api/jsonBlob/' + blobId : '';
+  const outboxPrefix = 'kd-cloud-changes:' + hash(networkUrl) + ':';
   let networkLive = false;
   let networkBusy = false;
+  let networkQueued = false;
+  let farmerOwner;
+  const ownerRefs = new Map();
+
+  function belongsToFarmer(order) {
+    return order.farmerPhone === farmerPhone ||
+      Boolean(farmerOwner?.phone === farmerPhone && farmerOwner.reference && order.ownerRef === farmerOwner.reference);
+  }
+
+  function accountReference(phone) {
+    if (!networkUrl || !validPhone(phone) || !globalThis.crypto?.subtle) return Promise.resolve(undefined);
+    if (!ownerRefs.has(phone)) {
+      const encoder = new TextEncoder();
+      const reference = crypto.subtle.importKey('raw', encoder.encode(phone), 'PBKDF2', false, ['deriveBits'])
+        .then(key => crypto.subtle.deriveBits({
+          name:'PBKDF2', hash:'SHA-256', salt:encoder.encode('KisanDirect:' + networkUrl), iterations:210000
+        }, key, 256))
+        .then(bits => Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join(''))
+        .catch(() => undefined);
+      ownerRefs.set(phone, reference);
+    }
+    return ownerRefs.get(phone);
+  }
 
   function renderNetworkBadge() {
     const badge = $('#networkBadge');
     badge.toggleAttribute('data-live', networkLive);
-    const text = '● ' + t(networkLive ? 'Live Network' : 'Local Mode');
+    const text = '● ' + t(networkLive ? 'Cloud Synced' : 'Offline Backup');
     if (badge.textContent !== text) badge.textContent = text;
   }
 
@@ -2030,6 +2053,7 @@
     if (!validTimestamp(order.createdAt)) return null;
     const record = {id, createdAt:order.createdAt, updatedAt:updatedAt ?? order.paidAt ?? order.pickedUpAt ?? order.assignedAt ?? order.createdAt,
       scheduleVersion:1};
+    if (/^[\da-f]{64}$/.test(order.ownerRef ?? '')) record.ownerRef = order.ownerRef;
     if (!Number.isFinite(record.updatedAt)) return null;
     for (const key of ['assignedAt', 'pickedUpAt', 'paidAt']) {
       if (order[key] === undefined) continue;
@@ -2059,9 +2083,9 @@
     if (!networkUrl || order.sample) return;
     const record = publicRecord(kind, order);
     if (!record) return;
-    const revision = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
-    try { localStorage.setItem(outboxPrefix + revision, JSON.stringify({kind, record})); }
+    try { localStorage.setItem(outboxPrefix + kind + ':' + record.id, JSON.stringify({kind, record})); }
     catch { networkLive = false; renderNetworkBadge(); return; }
+    networkQueued = true;
     syncNetwork();
   }
 
@@ -2076,57 +2100,116 @@
     return JSON.stringify(incoming) > JSON.stringify(publicRecord(kind, existing));
   }
 
-  function mergeNetworkFeed(entries) {
-    if (!Array.isArray(entries)) throw new Error('Invalid network feed');
+  const cloudCollections = {harvest:'orders', input:'inputOrders', rate:'rates'};
+
+  function parseCloudState(body) {
+    const collections = {};
+    for (const [kind, key] of Object.entries(cloudCollections)) {
+      const raw = body?.[key];
+      if (!raw || typeof raw !== 'object') throw new Error('Invalid cloud state');
+      const records = new Map();
+      for (const value of Object.values(raw)) {
+        const record = publicRecord(kind, value);
+        if (record && newerRecord(kind, record, records.get(record.id))) records.set(record.id, record);
+      }
+      collections[kind] = records;
+    }
+    return collections;
+  }
+
+  function mergeNetworkFeed(collections) {
     const harvest = new Map(readOrders().map(order => [order.id, order]));
     let changed = false;
     let harvestChanged = false;
-    for (const [key, value] of entries.filter(entry => Array.isArray(entry) && typeof entry[0] === 'string' && entry[0].startsWith(feedPrefix))) {
-      let event;
-      try { event = typeof value === 'string' ? JSON.parse(value) : value; } catch { continue; }
-      const kind = event?.kind;
-      if (!['harvest', 'input', 'rate'].includes(kind)) continue;
-      const incoming = publicRecord(kind, event.record);
-      if (!incoming) continue;
-      const existing = kind === 'harvest' ? harvest.get(incoming.id) : readNetworkRecord(kind, incoming.id);
-      if (!newerRecord(kind, incoming, existing)) continue;
-      const merged = {...(kind === 'harvest' ? {name:'', village:''} : {}), ...existing, ...incoming};
-      if (kind === 'harvest') {
-        harvest.set(incoming.id, merged);
-        harvestChanged = true;
-      } else {
-        writeRecord(kind === 'input' ? inputOrderKey : ratesKey, merged);
-        if (kind === 'rate') rateDay = undefined;
+    for (const [kind, records] of Object.entries(collections)) {
+      for (const incoming of records.values()) {
+        const existing = kind === 'harvest' ? harvest.get(incoming.id) : readNetworkRecord(kind, incoming.id);
+        const newer = newerRecord(kind, incoming, existing);
+        if (!newer && (!incoming.ownerRef || existing.ownerRef)) continue;
+        const merged = newer
+          ? {...(kind === 'harvest' ? {name:'', village:''} : {}), ...existing, ...incoming}
+          : {...existing, ownerRef:incoming.ownerRef};
+        if (kind === 'harvest') {
+          harvest.set(incoming.id, merged);
+          harvestChanged = true;
+        } else {
+          writeRecord(kind === 'input' ? inputOrderKey : ratesKey, merged);
+          if (kind === 'rate') rateDay = undefined;
+        }
+        changed = true;
       }
-      changed = true;
     }
     if (harvestChanged) localStorage.setItem(orderKey, JSON.stringify(orders = [...harvest.values()]));
     if (changed) render();
   }
 
-  async function syncNetwork() {
-    if (!networkUrl || !session || networkBusy) return;
-    networkBusy = true;
-    try {
-      for (const key of Object.keys(localStorage).filter(key => key.startsWith(outboxPrefix))) {
-        const body = localStorage.getItem(key);
-        if (body === null) continue;
-        // Each revision has its own key, so simultaneous writes never replace the feed.
-        const response = await fetch(networkUrl + feedPrefix + key.slice(outboxPrefix.length),
-          {method:'POST', body, signal:AbortSignal.timeout(6000)});
-        if (!response.ok) throw new Error('Network write failed');
-        localStorage.removeItem(key);
+  function mergeLocalChanges(collections) {
+    const pending = Object.keys(localStorage).filter(key => key.startsWith(outboxPrefix))
+      .map(readStoredJSON).filter(change => change && Object.hasOwn(cloudCollections, change.kind));
+    if (farmerOwner?.phone === farmerPhone && farmerOwner.reference) {
+      for (const [kind, records] of [['harvest', readOrders()], ['input', listInputOrders()]]) {
+        for (const order of records) {
+          if (!order.sample && order.farmerPhone === farmerPhone) {
+            pending.push({kind, record:{...order, ownerRef:farmerOwner.reference}});
+          }
+        }
       }
-      const response = await fetch(networkUrl + '?prefix=' + feedPrefix + '&values=true&format=json',
-        {cache:'no-store', signal:AbortSignal.timeout(6000)});
+    }
+    let changed = false;
+    for (const {kind, record:raw} of pending) {
+      const candidate = publicRecord(kind, raw);
+      if (!candidate) continue;
+      const records = collections[kind];
+      const existing = records.get(candidate.id);
+      if (existing?.ownerRef) candidate.ownerRef = existing.ownerRef;
+      if (newerRecord(kind, candidate, existing)) {
+        records.set(candidate.id, candidate);
+        changed = true;
+      } else if (!existing.ownerRef && candidate.ownerRef) {
+        records.set(candidate.id, {...existing, ownerRef:candidate.ownerRef});
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  async function syncNetwork() {
+    if (!networkUrl || networkBusy) return;
+    networkBusy = true;
+    networkQueued = false;
+    try {
+      const phone = farmerPhone;
+      if (phone && farmerOwner?.phone !== phone) {
+        const reference = await accountReference(phone);
+        if (farmerPhone === phone) {
+          farmerOwner = {phone, reference};
+          if (reference) render();
+        }
+      }
+      const response = await fetch(networkUrl,
+        {headers:{Accept:'application/json'}, cache:'no-store', signal:AbortSignal.timeout(6000)});
       if (!response.ok) throw new Error('Network read failed');
-      mergeNetworkFeed(await response.json());
+      const collections = parseCloudState(await response.json());
+      mergeNetworkFeed(collections);
+      if (session && mergeLocalChanges(collections)) {
+        const snapshot = {
+          orders:[...collections.harvest.values()],
+          inputOrders:Object.fromEntries(collections.input),
+          rates:Object.fromEntries(collections.rate)
+        };
+        const write = await fetch(networkUrl, {
+          method:'PUT', headers:{'Content-Type':'application/json', Accept:'application/json'},
+          body:JSON.stringify(snapshot), signal:AbortSignal.timeout(6000)
+        });
+        if (!write.ok) throw new Error('Network write failed');
+      }
       networkLive = true;
     } catch {
       networkLive = false;
     } finally {
       networkBusy = false;
       renderNetworkBadge();
+      if (networkQueued) syncNetwork();
     }
   }
 
@@ -2239,7 +2322,7 @@
   render();
   renderNetworkBadge();
   syncNetwork();
-  setInterval(syncNetwork, 4000);
+  setInterval(syncNetwork, 3000);
   window.addEventListener('focus', syncNetwork);
   window.addEventListener('online', syncNetwork);
   window.addEventListener('offline', () => { networkLive = false; renderNetworkBadge(); });
