@@ -66,13 +66,13 @@
     .quantity button { min-width:44px; font-size:1.25rem; }
     .quantity button:disabled { opacity:.5; }
     .market-action { min-height:44px; padding:10px 14px; background:#287143; color:white; border-radius:10px; font-weight:800; }
-    [data-autopilot][aria-pressed="false"] { background:#475569; }
     .market-action:hover { background:#205936; }
     .market-action:focus-visible,.role-answers button:focus-visible,.portal-tabs button:focus-visible,.quantity button:focus-visible,.store-filters button:focus-visible { outline:3px solid #bd7219; outline-offset:2px; }
     .market-heading { font-size:1.5rem; font-weight:800; margin:24px 0 12px; }
-    .delivery-progress { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; text-align:center; font-size:.875rem; }
+    .delivery-progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; text-align:center; font-size:.875rem; }
     .crop-progress { grid-template-columns:repeat(4,minmax(0,1fr)); font-size:.75rem; }
     .delivery-progress li { border-top:4px solid #dde4dc; padding-top:6px; overflow-wrap:anywhere; }
+    .delivery-progress time { display:block; margin-top:4px; font-size:.7rem; font-weight:400; }
     .delivery-progress .reached { border-color:#477336; }
     .delivery-progress [aria-current="step"] { font-weight:800; }
     #inputCheckout { box-sizing:border-box; position:fixed; inset:0; z-index:9999; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:12px; border:0; background:transparent; color:#1e293b; }
@@ -164,7 +164,7 @@
               <p class="text-center text-xs text-slate-400" data-i18n="No commission. You stay in control of your price.">No commission. You stay in control of your price.</p>
             </form>
           </div>
-          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Pickup tracker</h3><p class="mt-1 text-xs text-slate-500">Follow each order from farm to payment</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700"><span class="mr-1">●</span><span id="activeCount" data-rendered></span></span></div><div id="farmerOrders" data-rendered class="mt-5 space-y-3"></div><div class="mt-4 flex items-center gap-2 rounded-xl bg-saffron-100/70 px-3.5 py-3 text-xs leading-5 text-amber-900"><span class="text-base">💡</span><span>Truck assignment starts automatically. Payment is due within 30 minutes of confirmed pickup.</span></div></div>
+          <div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-7"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Pickup tracker</h3><p class="mt-1 text-xs text-slate-500">Follow each order from farm to payment</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700"><span class="mr-1">●</span><span id="activeCount" data-rendered></span></span></div><div id="farmerOrders" data-rendered class="mt-5 space-y-3"></div><div class="mt-4 flex items-center gap-2 rounded-xl bg-saffron-100/70 px-3.5 py-3 text-xs leading-5 text-amber-900"><span class="text-base">💡</span><span>Pickup, delivery, and payment updates are simulated.</span></div></div>
         </div>
       </section>
 
@@ -178,9 +178,10 @@
 
       <section id="buyerOverview" hidden aria-labelledby="buyerTitle">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3"><h1 id="buyerTitle" class="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">Buyer / Mill Portal</h1></div>
+        <p class="market-note mb-4">Pickup, delivery, and payment updates are simulated.</p>
         <div class="mb-6 grid gap-4 sm:grid-cols-3">
           <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Pending Crop Pickups</h2><p id="statOpen" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
-          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Total Harvest Volume (Quintals)</h2><p id="statQuantity" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p><p class="mt-1 text-sm font-semibold text-leaf-700"><span>Harvest Value</span> <span id="statValue" data-rendered></span></p></article>
+          <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Total Harvest Volume (Quintals)</h2><p id="statQuantity" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p><p class="mt-1 text-sm font-semibold text-leaf-700"><span>Harvest Value</span> <span id="statValue" data-rendered></span></p><p class="mt-1 text-sm"><span>Paid</span> <span id="statPaid" data-rendered></span></p></article>
           <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"><h2 class="text-sm font-medium text-slate-600">Active Agri-Input Deliveries</h2><p id="statDeliveries" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
         </div>
         <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm mb-6" aria-labelledby="buyerRateTitle">
@@ -192,7 +193,7 @@
       </section>
 
       <section class="tab-panel" id="buyer-panel" role="tabpanel" aria-labelledby="buyer-tab" tabindex="0">
-        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs text-slate-500">Current supply on the network</p></div><span class="text-xl">📍</span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl bg-leaf-50 p-3 text-xs leading-5 text-leaf-800">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3><p class="mt-1 text-xs text-slate-500">Confirm truck pickup, then confirm payment</p></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="grid gap-6 lg:grid-cols-[.78fr_1.22fr]"><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex items-center justify-between"><div><h3 class="font-display text-lg font-extrabold">Crops by village</h3><p class="mt-1 text-xs text-slate-500">Current supply on the network</p></div><span class="text-xl">📍</span></div><div id="villageSummary" data-rendered class="mt-5 space-y-4"></div><div class="mt-5 rounded-xl bg-leaf-50 p-3 text-xs leading-5 text-leaf-800">Work with farmers directly and agree on a fair price for every lot.</div></div><div class="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-soft sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-display text-lg font-extrabold">Pickup requests</h3></div><select id="orderFilter" aria-label="Order status" class="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold"><option value="all">All orders</option><option value="open">Listed</option><option value="active">In progress</option><option value="done">Completed</option></select></div><div class="mt-4 grid gap-3 sm:grid-cols-2">
           <label class="text-sm font-semibold"><span>Filter by crop</span><select id="cropFilter" data-rendered class="login-field mt-1"></select></label>
           <label class="text-sm font-semibold"><span>Search by village</span><input id="villageFilter" type="search" class="login-field mt-1" placeholder="Village name"></label>
         </div><div id="buyerOrders" data-rendered class="mt-5 space-y-3"></div></div></div>
@@ -216,14 +217,13 @@
         <p class="market-note mt-3">Savings use illustrative market prices.</p>
         <section id="inputTracker" aria-labelledby="inputTrackerTitle">
           <h2 id="inputTrackerTitle" class="market-heading" tabindex="-1">Input Order Tracker</h2>
-          <button type="button" class="market-action" data-autopilot data-rendered aria-pressed="true">Automatic input delivery: On</button><div id="inputOrders" class="delivery-grid" data-rendered></div>
+          <p class="market-note mb-3">Pickup, delivery, and payment updates are simulated.</p>
+          <div id="inputOrders" class="delivery-grid" data-rendered></div>
         </section>
       </section>
 
       <section class="tab-panel" id="delivery-panel" role="tabpanel" aria-labelledby="delivery-tab" tabindex="0">
         <h2 class="market-heading">Agri-Input Delivery Requests</h2>
-        <button type="button" class="market-action mb-3" data-autopilot data-rendered aria-pressed="true">Automatic input delivery: On</button>
-        <p class="mb-3 text-sm text-slate-600">Automatic input delivery simulates van dispatch and delivery.</p>
         <div id="deliveryOrders" class="delivery-grid" data-rendered></div>
       </section>
       <footer class="mt-10 flex flex-col justify-between gap-2 border-t border-stone-200 py-5 text-xs text-slate-400 sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>🌱 Fair prices. Direct connections. Stronger harvests.</span></footer>
@@ -329,6 +329,7 @@
 <script id="kd-i18n">
 (() => {
   const dictionary = {
+    "pickup, delivery, and payment updates are simulated.": ["Pickup, delivery, and payment updates are simulated.","పికప్, సరఫరా, చెల్లింపు స్థితులు నమూనా కోసం మాత్రమే.","उठान, डिलीवरी और भुगतान के अपडेट केवल डेमो के लिए हैं।","ಪಿಕಪ್, ವಿತರಣೆ ಮತ್ತು ಪಾವತಿಯ ಸ್ಥಿತಿಗಳು ಮಾದರಿಗಾಗಿ ಮಾತ್ರ.","சரக்கு எடுத்தல், விநியோகம் மற்றும் பணம் செலுத்துதல் பற்றிய நிலைகள் மாதிரிக்காக மட்டுமே.","उचल, वितरण आणि पेमेंटची स्थिती केवळ प्रात्यक्षिकासाठी आहे."],
     "fair price & payout estimate": ["Fair Price & Payout Estimate","సరసమైన ధర, చెల్లింపు అంచనా","उचित मूल्य और भुगतान का अनुमान","ನ್ಯಾಯಯುತ ಬೆಲೆ ಮತ್ತು ಪಾವತಿ ಅಂದಾಜು","நியாய விலை மற்றும் பணத் தொகை மதிப்பீடு","वाजवी भाव आणि देय रकमेचा अंदाज"],
     "today's mandi rate: {rate} per quintal": ["Today's mandi rate: {rate} per quintal","నేటి మండీ ధర: క్వింటాల్‌కు {rate}","आज की मंडी दर: {rate} प्रति क्विंटल","ಇಂದಿನ ಮಂಡಿ ದರ: ಕ್ವಿಂಟಲ್‌ಗೆ {rate}","இன்றைய மண்டி விலை: குவிண்டாலுக்கு {rate}","आजचा मंडी दर: प्रति क्विंटल {rate}"],
     "estimated payout: {payout}": ["Estimated payout: {payout}","అంచనా చెల్లింపు: {payout}","अनुमानित भुगतान: {payout}","ಅಂದಾಜು ಪಾವತಿ: {payout}","மதிப்பிடப்பட்ட தொகை: {payout}","अंदाजित देय रक्कम: {payout}"],
@@ -339,7 +340,6 @@
     "lower demand": ["Lower demand","తక్కువ డిమాండ్","कम मांग","ಕಡಿಮೆ ಬೇಡಿಕೆ","குறைந்த தேவை","कमी मागणी"],
     "vehicle assigned: {vehicle} • {distance} km away": ["Vehicle assigned: {vehicle} • {distance} km away","కేటాయింపు: {vehicle} • {distance} కి.మీ. దూరంలో","आवंटित वाहन: {vehicle} • {distance} किमी दूर","ನಿಯೋಜನೆ: {vehicle} • {distance} ಕಿ.ಮೀ. ದೂರ","ஒதுக்கிய வாகனம்: {vehicle} • {distance} கி.மீ. தொலைவில்","नेमलेले वाहन: {vehicle} • {distance} किमी दूर"],
     "driver: {driver}": ["Driver: {driver}","డ్రైవర్: {driver}","चालक: {driver}","ಚಾಲಕ: {driver}","ஓட்டுநர்: {driver}","चालक: {driver}"],
-    "delivery recorded automatically": ["Delivery recorded automatically","సరఫరా స్వయంచాలకంగా నమోదైంది","डिलीवरी अपने आप दर्ज हुई","ವಿತರಣೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಿಸಲಾಗಿದೆ","விநியோகம் தானாகப் பதிவு செய்யப்பட்டது","वितरणाची नोंद आपोआप झाली"],
     "proceed with buyer / mill account?": ["Proceed with Buyer / Mill Account?","కొనుగోలుదారు / మిల్లు ఖాతాతో కొనసాగాలా?","खरीदार / मिल खाते से आगे बढ़ें?","ಖರೀದಿದಾರ / ಗಿರಣಿ ಖಾತೆಯೊಂದಿಗೆ ಮುಂದುವರಿಯಬೇಕೇ?","வாங்குபவர் / ஆலை கணக்குடன் தொடரவா?","खरेदीदार / गिरणी खात्यासह पुढे जायचे का?"],
     "buyer / mill portal": ["Buyer / Mill Portal","కొనుగోలుదారు / మిల్లు పోర్టల్","खरीदार / मिल पोर्टल","ಖರೀದಿದಾರ / ಗಿರಣಿ ಪೋರ್ಟಲ್","வாங்குபவர் / ஆலை தளம்","खरेदीदार / गिरणी पोर्टल"],
     "pending crop pickups": ["Pending Crop Pickups","సేకరణకు వేచి ఉన్న పంటలు","फसल उठान लंबित","ಬಾಕಿಯಿರುವ ಬೆಳೆ ಸಾಗಣೆಗಳು","நிலுவையில் உள்ள பயிர் சேகரிப்புகள்","प्रलंबित पीक उचल"],
@@ -474,15 +474,12 @@
     "picked up": ["Picked Up","పికప్ అయింది","उठा लिया गया","ಪಿಕಪ್ ಮಾಡಲಾಗಿದೆ","எடுத்துச் செல்லப்பட்டது","उचलले"],
     "payment completed": ["Payment completed","చెల్లింపు పూర్తయింది","भुगतान पूरा हुआ","ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿದೆ","பணம் செலுத்தப்பட்டது","देयक पूर्ण झाले"],
     "assigned": ["Assigned","ట్రక్కు కేటాయించారు","ट्रक आवंटित","ಟ್ರಕ್ ನಿಯೋಜಿಸಲಾಗಿದೆ","லாரி ஒதுக்கப்பட்டது","ट्रक नेमला"],
-    "scheduled pickup: {window} (ist)": ["Scheduled pickup: {window} (IST)","నిర్ణయించిన పికప్ సమయం: {window} (IST)","निर्धारित उठान का समय: {window} (IST)","ನಿಗದಿತ ಪಿಕಪ್ ಸಮಯ: {window} (IST)","சரக்கு எடுப்பதற்கான நேரம்: {window} (IST)","उचलीची नियोजित वेळ: {window} (IST)"],
-    "pickup window pending": ["Pickup window pending","పికప్ సమయం ఇంకా నిర్ణయించలేదు","उठान का समय तय होना बाकी है","ಪಿಕಪ್ ಸಮಯ ಇನ್ನೂ ನಿಗದಿಯಾಗಿಲ್ಲ","சரக்கு எடுக்கும் நேரம் இன்னும் நிர்ணயிக்கப்படவில்லை","उचलीची वेळ ठरायची आहे"],
-    "📦 confirm truck pickup (scan)": ["📦 Confirm Truck Pickup (Scan)","📦 ట్రక్కు పికప్‌ను నిర్ధారించండి (స్కాన్)","📦 ट्रक से उठान की पुष्टि करें (स्कैन)","📦 ಟ್ರಕ್ ಪಿಕಪ್ ದೃಢೀಕರಿಸಿ (ಸ್ಕ್ಯಾನ್)","📦 லாரி சரக்கை எடுத்ததை உறுதிப்படுத்தவும் (ஸ்கேன்)","📦 ट्रकने पीक उचलल्याची पुष्टी करा (स्कॅन)"],
-    "💰 confirm payment sent (mark paid)": ["💰 Confirm Payment Sent (Mark Paid)","💰 చెల్లింపు పంపినట్లు నిర్ధారించండి (చెల్లింపును నమోదు చేయండి)","💰 भुगतान भेजने की पुष्टि करें (भुगतान दर्ज करें)","💰 ಪಾವತಿ ಕಳುಹಿಸಿದ್ದನ್ನು ದೃಢೀಕರಿಸಿ (ಪಾವತಿ ದಾಖಲಿಸಿ)","💰 பணம் அனுப்பியதை உறுதிப்படுத்தவும் (பதிவு செய்யவும்)","💰 पैसे पाठवल्याची पुष्टी करा (पेमेंटची नोंद करा)"],
     "pickup verified • payment processing within 30 mins": ["Pickup verified • Payment processing within 30 mins","పికప్ నిర్ధారించబడింది • 30 నిమిషాల్లో చెల్లింపు","उठान की पुष्टि हुई • 30 मिनट के भीतर भुगतान","ಪಿಕಪ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ • 30 ನಿಮಿಷಗಳೊಳಗೆ ಪಾವತಿ","சரக்கு எடுத்தது உறுதியானது • 30 நிமிடங்களுக்குள் பணம் செலுத்தப்படும்","पीक उचलल्याची पुष्टी झाली • ३० मिनिटांत पैसे दिले जातील"],
-    "truck assignment starts automatically. payment is due within 30 minutes of confirmed pickup.": ["Truck assignment starts automatically. Payment is due within 30 minutes of confirmed pickup.","ట్రక్కు కేటాయింపు స్వయంచాలకంగా మొదలవుతుంది. పికప్ నిర్ధారణ తర్వాత 30 నిమిషాల్లో చెల్లించాలి.","ट्रक आवंटन अपने आप शुरू होता है। उठान की पुष्टि के 30 मिनट के भीतर भुगतान करें।","ಟ್ರಕ್ ನಿಯೋಜನೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆರಂಭವಾಗುತ್ತದೆ. ಪಿಕಪ್ ದೃಢೀಕರಣದ 30 ನಿಮಿಷಗಳೊಳಗೆ ಪಾವತಿಸಬೇಕು.","லாரி ஒதுக்கீடு தானாகத் தொடங்கும். சரக்கு எடுத்ததை உறுதிப்படுத்திய 30 நிமிடங்களுக்குள் பணம் செலுத்த வேண்டும்.","ट्रकची नेमणूक आपोआप सुरू होते. उचलीची पुष्टी झाल्यापासून ३० मिनिटांत पैसे द्यायचे आहेत."],
-    "automatic input delivery simulates van dispatch and delivery.": ["Automatic input delivery simulates van dispatch and delivery.","ఈ సదుపాయం వాహన పంపకం, సరఫరాను అనుకరిస్తుంది.","यह सुविधा वैन भेजने और डिलीवरी का अनुकरण करती है।","ಈ ಸೌಲಭ್ಯ ವ್ಯಾನ್ ರವಾನೆ ಮತ್ತು ವಿತರಣೆಯನ್ನು ಅನುಕರಿಸುತ್ತದೆ.","இந்த வசதி வேன் புறப்படுவதையும் விநியோகத்தையும் உருவகப்படுத்துகிறது.","ही सुविधा व्हॅन रवाना करणे आणि वितरण यांचे अनुकरण करते."],
-    "automatic input delivery: on": ["Automatic input delivery: On","స్వయంచాలక సరఫరా: ఆన్","स्वचालित डिलीवरी: चालू","ಸ್ವಯಂಚಾಲಿತ ವಿತರಣೆ: ಆನ್","தானியங்கி விநியோகம்: இயக்கத்தில்","स्वयंचलित वितरण: सुरू"],
-    "automatic input delivery: off": ["Automatic input delivery: Off","స్వయంచాలక సరఫరా: ఆఫ్","स्वचालित डिलीवरी: बंद","ಸ್ವಯಂಚಾಲಿತ ವಿತರಣೆ: ಆಫ್","தானியங்கி விநியோகம்: நிறுத்தப்பட்டது","स्वयंचलित वितरण: बंद"],
+    "searching nearby trucks • est. assignment in ~1 hr 30 mins": ["Searching nearby trucks • Est. assignment in ~1 hr 30 mins","సమీపంలోని ట్రక్కుల కోసం వెతుకుతున్నాం • సుమారు 1 గంట 30 నిమిషాల్లో కేటాయింపు","आस-पास के ट्रक खोज रहे हैं • लगभग 1 घंटे 30 मिनट में ट्रक तय होगा","ಹತ್ತಿರದ ಟ್ರಕ್‌ಗಳನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇವೆ • ಸುಮಾರು 1 ಗಂಟೆ 30 ನಿಮಿಷಗಳಲ್ಲಿ ನಿಯೋಜನೆ","அருகிலுள்ள லாரிகளைத் தேடுகிறோம் • சுமார் 1 மணி 30 நிமிடங்களில் ஒதுக்கப்படும்","जवळचे ट्रक शोधत आहोत • सुमारे १ तास ३० मिनिटांत ट्रक नेमला जाईल"],
+    "truck assigned • scheduled farm pickup within 24 hrs": ["Truck assigned • Scheduled farm pickup within 24 hrs","ట్రక్కు కేటాయించాం • 24 గంటల్లో పొలం నుంచి పంట సేకరణ","ट्रक तय हो गया • 24 घंटे के भीतर खेत से फसल उठाने का समय तय है","ಟ್ರಕ್ ನಿಯೋಜಿಸಲಾಗಿದೆ • 24 ಗಂಟೆಗಳೊಳಗೆ ಹೊಲದಿಂದ ಬೆಳೆ ಸಂಗ್ರಹ ನಿಗದಿಯಾಗಿದೆ","லாரி ஒதுக்கப்பட்டது • 24 மணி நேரத்திற்குள் வயலிலிருந்து விளைபொருள் எடுக்கப்படும்","ट्रक नेमला आहे • २४ तासांच्या आत शेतातून पीक उचलण्याचे नियोजन आहे"],
+    "scheduled": ["Scheduled","నిర్ణయించిన సమయం","निर्धारित समय","ನಿಗದಿತ ಸಮಯ","திட்டமிட்ட நேரம்","नियोजित वेळ"],
+    "confirm pickup": ["Confirm pickup","పంట సేకరణను నిర్ధారించండి","फसल उठाने की पुष्टि करें","ಬೆಳೆ ಸಂಗ್ರಹವನ್ನು ದೃಢೀಕರಿಸಿ","விளைபொருள் எடுத்ததை உறுதிசெய்யவும்","पीक उचलल्याची पुष्टी करा"],
+    "release payment": ["Release payment","చెల్లింపును పంపండి","भुगतान जारी करें","ಪಾವತಿ ಬಿಡುಗಡೆ ಮಾಡಿ","பணத்தை அனுப்பவும்","पेमेंट जारी करा"],
     "listed": ["Listed","నమోదైంది","सूचीबद्ध","ಪಟ್ಟಿಯಾಗಿದೆ","பட்டியலிடப்பட்டது","नोंदवले"],
     "pickup": ["Pickup","పికప్","पिकअप","ಪಿಕಪ್","சரக்கு எடுப்பு","पिकअप"],
     "paid": ["Paid","చెల్లింపు అయింది","भुगतान किया गया","ಪಾವತಿಸಲಾಗಿದೆ","பணம் செலுத்தப்பட்டது","पैसे दिले"],
@@ -526,7 +523,6 @@
     "completed payments": ["Completed payments","పూర్తయిన చెల్లింపులు","पूरे भुगतान","ಪೂರ್ಣಗೊಂಡ ಪಾವತಿಗಳು","முடிந்த பணப்பரிவர்த்தனைகள்","पूर्ण देयके"],
     "farmers paid in full": ["Farmers paid in full","రైతులకు పూర్తిగా చెల్లించారు","किसानों को पूरा भुगतान","ರೈತರಿಗೆ ಸಂಪೂರ್ಣ ಪಾವತಿ","விவசாயிகளுக்கு முழுப் பணம்","शेतकऱ्यांना पूर्ण पैसे"],
     "current supply on the network": ["Current supply on the network","నెట్‌వర్క్‌లో ప్రస్తుత సరఫరా","नेटवर्क पर मौजूदा आपूर्ति","ಜಾಲದಲ್ಲಿನ ಪ್ರಸ್ತುತ ಪೂರೈಕೆ","வலைப்பின்னலில் தற்போதைய இருப்பு","नेटवर्कवरील सध्याचा पुरवठा"],
-    "confirm truck pickup, then confirm payment": ["Confirm truck pickup, then confirm payment","ట్రక్కు పికప్‌ను, తర్వాత చెల్లింపును నిర్ధారించండి","पहले ट्रक से उठान की, फिर भुगतान की पुष्टि करें","ಮೊದಲು ಟ್ರಕ್ ಪಿಕಪ್, ನಂತರ ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸಿ","முதலில் சரக்கு எடுத்ததையும் பிறகு பணம் அனுப்பியதையும் உறுதிப்படுத்தவும்","आधी ट्रकने पीक उचलल्याची, मग पेमेंटची पुष्टी करा"],
     "all orders": ["All orders","అన్ని ఆర్డర్లు","सभी ऑर्डर","ಎಲ್ಲಾ ಆರ್ಡರ್‌ಗಳು","அனைத்து ஆர்டர்கள்","सर्व ऑर्डर"],
     "in progress": ["In progress","ప్రగతిలో ఉంది","जारी","ಪ್ರಗತಿಯಲ್ಲಿದೆ","நடைபெறுகிறது","प्रगतीत"],
     "completed": ["Completed","పూర్తయింది","पूर्ण","ಪೂರ್ಣಗೊಂಡಿದೆ","முடிந்தது","पूर्ण"],
@@ -879,22 +875,6 @@
     "வழங்கப்பட்டது",
     "पोहोचले"
   ],
-  "dispatch van": [
-    "Dispatch Van",
-    "వ్యాన్ పంపండి",
-    "वैन रवाना करें",
-    "ವ್ಯಾನ್ ರವಾನಿಸಿ",
-    "வாகனத்தை அனுப்புங்கள்",
-    "व्हॅन रवाना करा"
-  ],
-  "mark delivered": [
-    "Mark Delivered",
-    "అందించినట్లు గుర్తించండి",
-    "डिलीवरी पूरी दर्ज करें",
-    "ತಲುಪಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
-    "வழங்கியதாகக் குறிக்கவும்",
-    "पोहोचल्याची नोंद करा"
-  ],
   "no input orders yet.": [
     "No input orders yet.",
     "ఇంకా సామగ్రి ఆర్డర్లు లేవు.",
@@ -978,7 +958,6 @@
   const formatNumber = n => new Intl.NumberFormat(numberLocale()).format(n);
   const money = n => new Intl.NumberFormat(numberLocale(), {style:'currency', currency:'INR', minimumFractionDigits:0, maximumFractionDigits:2}).format(Number(n) || 0);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const pageOpenedAt = Date.now();
   const samples = [
     {id:'KD-2041',name:'Lakshmi Devi',village:'Warangal',state:'Telangana',crop:'Chilli',quantity:8,price:14800,status:'truck',sample:true,farmerPhone:'0000002814',created:'Today, 9:42 AM',truck:{vehicle:'TS 03 AB 1042',driver:'Ravi Kumar'}},
     {id:'KD-2040',name:'Ramesh Kumar',village:'Guntur',state:'Andhra Pradesh',crop:'Cotton',quantity:12,price:7200,status:'open',sample:true,farmerPhone:'0000004321',created:'Today, 8:15 AM'},
@@ -991,9 +970,6 @@
   const label = (source, values) => esc(t(source, values));
   const validPhone = phone => /^[0-9]{10}$/.test(phone);
   const orderKey = 'kd-orders';
-  const autoKey = 'kd-autopilot';
-  const autopilotOn = () => localStorage.getItem(autoKey) !== 'off';
-  const isManaged = order => order.autopilot === true && autopilotOn();
   const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
   const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
     Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500};
@@ -1051,23 +1027,6 @@
   $('#farmerForm').addEventListener('input', renderEstimate);
   $('#farmerForm').addEventListener('change', renderEstimate);
   window.addEventListener('focus', renderRates);
-
-  document.querySelectorAll('[data-autopilot]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!session) return;
-      localStorage.setItem(autoKey, autopilotOn() ? 'off' : 'on');
-      render();
-      processFulfillment();
-    });
-  });
-
-  function renderAutopilot() {
-    const enabled = autopilotOn();
-    document.querySelectorAll('[data-autopilot]').forEach(button => {
-      button.setAttribute('aria-pressed', enabled);
-      button.textContent = t(enabled ? 'Automatic input delivery: On' : 'Automatic input delivery: Off');
-    });
-  }
 
   const roleKey = 'userRole';
   const farmerPhoneKey = 'farmerPhone';
@@ -1242,37 +1201,29 @@
     return esc(date.toLocaleDateString(locale));
   }
   const cropStages = Object.values(statusInfo);
-  const cropActions = {
-    truck:{action:'pickup', next:'pickup', text:'📦 Confirm Truck Pickup (Scan)'},
-    pickup:{action:'paid', next:'paid', text:'💰 Confirm Payment Sent (Mark Paid)'}
+  const pickupNotes = {
+    open:'Searching nearby trucks • Est. assignment in ~1 hr 30 mins',
+    truck:'Truck assigned • Scheduled farm pickup within 24 hrs',
+    pickup:'Pickup verified • Payment processing within 30 mins'
   };
-  const pickupVerified = "Pickup verified • Payment processing within 30 mins";
+  const buyerActions = {
+    truck:{next:'pickup', time:'pickedUpAt', label:'Confirm pickup'},
+    pickup:{next:'paid', time:'paidAt', label:'Release payment'}
+  };
 
   function cropAssignmentDetails(order) {
     const truck = order.assignment ?? order.truck;
     if (!truck || order.status === "open") return "";
-    const windowStart = truck.pickupStart;
-    const dateFormat = new Intl.DateTimeFormat(numberLocale(), {
-      timeZone:"Asia/Kolkata", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"
-    });
-    const schedule = Number.isFinite(windowStart)
-      ? label("Scheduled pickup: {window} (IST)", {window:dateFormat.formatRange(windowStart, windowStart + pickupWindowLength)})
-      : label("Pickup window pending");
-    return `<p class="mt-3 text-xs font-bold text-leaf-800">🚚 ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>
-      ${order.status === "truck" ? `<p class="mt-1 text-xs text-slate-600">${schedule}</p>` : ""}`;
+    return `<p class="mt-3 text-xs font-bold text-leaf-800">🚚 ${label("Truck: {vehicle} · Driver: {driver}", truck)}</p>`;
   }
 
   function card(o, buyer = false) {
     const si = statusInfo[o.status];
-    const progress = buyer ? "" : `<ol class="delivery-progress crop-progress mt-4">${cropStages.map(stage =>
-      `<li class="${stage.step <= si.step ? "reached" : ""}" ${stage === si ? 'aria-current="step"' : ""}>${label(stage.label)}</li>`
-    ).join("")}</ol>`;
-    const next = cropActions[o.status];
-    const action = next ? `<button type="button" data-action="${next.action}" data-id="${esc(o.id)}" class="market-action">${label(next.text)}</button>` : "";
-    return `<article class="rounded-2xl border border-stone-100 bg-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-leaf-50 text-lg">${o.crop==='Cotton'?'☁️':o.crop==='Chilli'?'🌶️':'🌾'}</span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${esc(o.name)}</h4><span class="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">${esc(o.id)}</span></div><p class="mt-0.5 text-xs text-slate-500">📍 ${esc(o.village)}${o.state?' — '+esc(o.state):''} <span class="mx-1 text-stone-300">•</span>${createdLabel(o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold text-slate-800">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="text-slate-500">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="text-slate-400">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${o.status === "pickup" ? automationNote(pickupVerified) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3"><span class="text-xs text-slate-400">📱 ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action}</div>`:progress}</article>`;
+    const action = buyer ? buyerActions[o.status] : null;
+    const progress = orderProgress(o, si.step, cropStages.map(stage => stage.label), "crop-progress mt-4");
+    return `<article class="rounded-2xl border border-stone-100 bg-white p-4 ${buyer?'':'shadow-sm'}"><div class="flex flex-wrap items-start justify-between gap-2"><div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-leaf-50 text-lg">${o.crop==='Cotton'?'☁️':o.crop==='Chilli'?'🌶️':'🌾'}</span><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold">${esc(o.name)}</h4><span class="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">${esc(o.id)}</span></div><p class="mt-0.5 text-xs text-slate-500">📍 ${esc(o.village)}${o.state?' — '+esc(o.state):''} <span class="mx-1 text-stone-300">•</span>${createdLabel(o.createdAt ?? o.created)}</p></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold ${si.class}">${label(si.label)}</span></div><div class="ml-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:ml-[52px]"><span class="font-bold text-slate-800">${label("{quantity} qtl {crop}", {quantity:o.quantity,crop:t(o.crop)})}</span><span class="text-slate-500">${label("Asking {price}/{unit}", {price:money(o.price),unit:t("qtl")})}</span><span class="text-slate-400">${label("Total {price}", {price:money(o.quantity*o.price)})}</span></div>${cropAssignmentDetails(o)}${pickupNotes[o.status] ? statusNote(pickupNotes[o.status]) : ""}${buyer?`<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3"><span class="text-xs text-slate-400">📱 ${esc(o.farmerPhone) + ' · ' + label(o.sample ? 'Sample order' : o.source === 'sms' ? 'SMS order' : 'Farmer app')}</span>${action ? `<button type="button" class="market-action" data-id="${esc(o.id)}" data-pickup-status="${esc(o.status)}">${label(action.label)}</button>` : ""}</div>`:""}${progress}</article>`;
   }
   function render(){
-    renderAutopilot();
     renderRates();
     const seller = validPhone(farmerPhone) ? orders.filter(o => !o.sample && o.farmerPhone === farmerPhone) : [];
     $("#farmerOrders").innerHTML = seller.length ? seller.reverse().map(o => card(o)).join("")
@@ -1289,6 +1240,8 @@
     $('#statOpen').textContent = formatNumber(orders.filter(order => order.status === 'open' || order.status === 'truck').length);
     $('#statQuantity').textContent = formatNumber(orders.reduce((sum, order) => sum + Number(order.quantity), 0));
     $('#statValue').textContent = money(orders.reduce((sum, order) => sum + order.quantity * order.price, 0));
+    $('#statPaid').textContent = money(orders.reduce((sum, order) =>
+      sum + (order.status === 'paid' ? order.quantity * order.price : 0), 0));
     const villages=Object.create(null);open.forEach(o=>{if(!villages[o.village])villages[o.village]={qty:0,crops:{}};villages[o.village].qty+=Number(o.quantity);villages[o.village].crops[o.crop]=(villages[o.village].crops[o.crop]||0)+Number(o.quantity)});
     const entries=Object.entries(villages).sort((a,b)=>b[1].qty-a[1].qty);$('#villageSummary').innerHTML=entries.length?entries.map(([v,data])=>`<div><div class="mb-2 flex items-center justify-between"><span class="font-bold">📍 ${esc(v)}</span><span class="text-sm font-extrabold text-leaf-700">${label("{quantity} qtl", {quantity:data.qty})}</span></div><div class="flex flex-wrap gap-1.5">${Object.entries(data.crops).map(([c,q])=>`<span class="rounded-md bg-stone-100 px-2 py-1 text-[10px] font-semibold text-slate-600">${label(c)} · ${label("{quantity} qtl", {quantity:q})}</span>`).join('')}</div></div>`).join(''):empty("No open produce right now. New listings will appear here.");
     renderCropFilter();
@@ -1332,7 +1285,7 @@
     {id:'neem', category:'protection', icon:'🍃', name:'Organic Bio-Pesticide / Neem Oil', size:1, measure:'Litre', price:340, market:400}
   ];
   const inputPrefix = 'kd-input-order:';
-  const deliveryStates = ['Order Placed', 'Dispatched', 'Delivered'];
+  const deliveryStates = ['Order Placed', 'Dispatched', 'Delivered', 'Paid'];
   const quantities = new Map();
   let cart = readCart(farmerPhone);
   const checkout = $('#inputCheckout');
@@ -1427,7 +1380,6 @@
   }
 
   function inputCard(order, partner) {
-    const action = order.step === 0 ? 'Dispatch Van' : 'Mark Delivered';
     const address = typeof order.address === 'string' ? order.address
       : addressFields.map(field => order.address?.[field]).filter(Boolean).join(', ');
     return `<article class="delivery-card">
@@ -1436,12 +1388,10 @@
       <ul class="space-y-2">${order.items.map(item => `<li>${inputItemDetails(item)}</li>`).join('')}</ul>
       <p class="product-meta">📍 ${esc(address)}</p>
       ${order.paymentMethod ? `<span class="delivery-state">${order.paymentMethod.split(' • ').map(part => label(part)).join(' • ')}</span>` : ''}
-      ${order.assignment ? assignmentBadge(order.assignment) : ''}
-      ${order.autoCompleted ? automationNote('Delivery recorded automatically') : ''}
+      ${order.step > 0 && order.assignment ? assignmentBadge(order.assignment) : ''}
       ${partner ? `<p class="product-meta">📱 +91 ${esc(order.farmerPhone)}</p>` : ''}
       <p class="font-bold">${label('Total {price}', {price:money(totalOf(order.items))})}</p>
-      ${partner ? (order.step < 2 && !isManaged(order) ? `<button type="button" class="market-action" data-input-id="${esc(order.id)}" data-step="${order.step}">${label(action)}</button>` : '') : `
-        <ol class="delivery-progress">${deliveryStates.map((state, step) => `<li class="${step <= order.step ? 'reached' : ''}" ${step === order.step ? 'aria-current="step"' : ''}>${label(state)}</li>`).join('')}</ol>`}
+      ${orderProgress(order, order.step, deliveryStates)}
     </article>`;
   }
 
@@ -1449,86 +1399,107 @@
     truck:[['TS-07-UB-4821','Ravi Kumar'], ['TS-08-UC-3196','Lakshmi Rao'], ['AP-39-TA-5928','Suresh Reddy'], ['MH-15-FV-7461','Sanjay Patil']],
     van:[['TS-09-UD-2604','Anil Kumar'], ['TS-07-UA-8452','Kavitha Rao'], ['KA-25-MC-3781','Basavaraj Hegde'], ['AP-16-TD-6259','Vijay Babu']]
   };
-  const dispatchDelay = 5000;
-  const pickupWindowLength = 2 * 60 * 60 * 1000;
-  const completionDelay = 12000;
+  const minute = 60 * 1000;
+  const stageDelays = [0, 90 * minute, 24 * 60 * minute, 30 * minute];
+  const stageOffsets = stageDelays.map((_, step) => stageDelays.slice(0, step + 1).reduce((sum, delay) => sum + delay, 0));
 
   function assignmentBadge(assignment) {
     return `<p class="mt-3 rounded-lg bg-leaf-50 px-3 py-2 text-xs font-bold text-leaf-800">${label('Vehicle assigned: {vehicle} • {distance} km away', {...assignment, distance:formatNumber(assignment.distance)})} · ${label('Driver: {driver}', assignment)}</p>`;
   }
 
-  function automationNote(message) {
+  function statusNote(message) {
     return `<p class="mt-2 text-xs font-semibold text-leaf-700">${label(message)}</p>`;
   }
 
-  function nearestAvailableVehicle(type, village, occupied, now) {
-    const nearest = fleet[type]
-      .filter(([vehicle]) => !occupied.has(vehicle))
-      .map(([vehicle, driver]) => ({vehicle, driver, distance:(12 + hash(village.normalize().toLowerCase() + vehicle) % 74) / 10}))
-      .sort((a, b) => a.distance - b.distance)[0];
-    if (!nearest) return null;
-    occupied.add(nearest.vehicle);
-    return {...nearest, assignedAt:now};
-  }
+  const stageTimes = ['createdAt', 'assignedAt', 'pickedUpAt', 'paidAt'];
 
-  function readyToComplete(order, now) {
-    return now >= Math.max(order.created + completionDelay,
-      (order.assignment?.assignedAt ?? order.created) + completionDelay - dispatchDelay);
-  }
-
-  function advanceCropOrders(latest, now) {
-    const occupied = new Set(latest.filter(order => order.status === 'truck')
-      .map(order => order.assignment?.vehicle ?? order.truck?.vehicle));
-    let changed = false;
-    const updated = latest.map(order => {
-      if (order.status !== 'open') return order;
-      const listedAt = order.sample ? pageOpenedAt : order.created;
-      if (!Number.isFinite(listedAt) || now < listedAt + dispatchDelay) return order;
-      const assignment = nearestAvailableVehicle('truck', order.village, occupied, now);
-      if (!assignment) return order;
-      const hour = 60 * 60 * 1000;
-      const indiaOffset = 5.5 * hour;
-      assignment.pickupStart = Math.ceil((now + hour + indiaOffset) / hour) * hour - indiaOffset;
-      changed = true;
-      return {...order, status:'truck', truck:assignment, assignment};
+  function orderProgress(order, currentStep, stages, className = '') {
+    const format = new Intl.DateTimeFormat(numberLocale(), {
+      timeZone:'Asia/Kolkata', dateStyle:'short', timeStyle:'medium'
     });
-    if (changed) {
-      localStorage.setItem(orderKey, JSON.stringify(updated));
-      orders = updated;
+    let timestamp = order.createdAt;
+    return `<ol class="delivery-progress ${className}">${stages.map((stage, step) => {
+      timestamp = order[stageTimes[step]] ?? timestamp + stageDelays[step];
+      const time = Number.isFinite(timestamp)
+        ? `<time datetime="${new Date(timestamp).toISOString()}">${step > currentStep ? label('Scheduled') + ' · ' : ''}${esc(format.format(timestamp))}</time>` : '';
+      return `<li class="${step <= currentStep ? 'reached' : ''}" ${step === currentStep ? 'aria-current="step"' : ''}>${label(stage)}${time}</li>`;
+    }).join('')}</ol>`;
+  }
+
+  function assignVehicle(type, order, assignedAt) {
+    const village = order.village ?? (typeof order.address === 'string' ? order.address : order.address?.village) ?? '';
+    const vehicles = fleet[type];
+    const [vehicle, driver] = vehicles[hash(order.id + village) % vehicles.length];
+    return {vehicle, driver, distance:(12 + hash(village + vehicle) % 74) / 10, assignedAt};
+  }
+
+  function advanceOrder(order, currentStep, type, now) {
+    const assignment = order.assignment ?? order.truck;
+    let knownTimes = [order.createdAt ?? order.created, order.assignedAt ?? assignment?.assignedAt,
+      order.pickedUpAt, order.paidAt];
+    const firstKnown = knownTimes.findIndex(Number.isFinite);
+    // Older records may have a status without any transition dates.
+    let timestamp = firstKnown < 0
+      ? now - stageOffsets[currentStep]
+      : knownTimes[firstKnown] - stageOffsets[firstKnown];
+    let updated = order;
+    if (order.scheduleVersion !== 1) {
+      updated = {...order, scheduleVersion:1};
+      const recordedTimes = knownTimes.filter(Number.isFinite);
+      if (recordedTimes.some((time, index) => index > 0 && time - recordedTimes[index - 1] < 10 * minute)) {
+        knownTimes = [timestamp];
+        currentStep = 0;
+        delete updated.assignedAt;
+        delete updated.pickedUpAt;
+        delete updated.paidAt;
+        // Retain the vehicle identity while discarding the old demo assignment time.
+        for (const key of ['assignment', 'truck']) {
+          if (!updated[key]) continue;
+          updated[key] = {...updated[key]};
+          delete updated[key].assignedAt;
+        }
+      }
     }
-    return changed;
-  }
-
-  function advanceInputOrders(inputOrders, now) {
-    const occupied = new Set(inputOrders.filter(order => order.step === 1).map(order => order.assignment?.vehicle));
-    let changed = false;
-    function write(order) {
-      localStorage.setItem(inputPrefix + order.id, JSON.stringify(order));
-      changed = true;
+    let finalStep = 0;
+    for (const [step, key] of stageTimes.entries()) {
+      timestamp += stageDelays[step];
+      if (Number.isFinite(knownTimes[step])) timestamp = knownTimes[step];
+      if (step > currentStep && timestamp > now) break;
+      if (updated[key] !== timestamp) updated = {...updated, [key]:timestamp};
+      if (step === 1 && updated.assignment?.assignedAt !== timestamp) {
+        updated = {...updated, assignment:assignment
+          ? {...assignment, assignedAt:timestamp}
+          : assignVehicle(type, order, timestamp)};
+      }
+      finalStep = step;
     }
-    inputOrders.filter(order => order.autopilot && order.step === 1 && readyToComplete(order, now)).forEach(order => {
-      occupied.delete(order.assignment?.vehicle);
-      write({...order, step:2, status:deliveryStates[2], autoCompleted:true});
-    });
-    inputOrders.slice().reverse().filter(order => order.autopilot && order.step === 0 && now >= order.created + dispatchDelay).forEach(order => {
-      const village = typeof order.address === 'string' ? order.address : order.address?.village ?? '';
-      const assignment = nearestAvailableVehicle('van', village, occupied, now);
-      if (assignment) write({...order, step:1, status:deliveryStates[1], assignment});
-    });
-    return changed;
+    return {order:updated, step:finalStep};
   }
 
   function processFulfillment() {
-    if (refreshMandiRates()) renderRates();
     const now = Date.now();
-    const cropsChanged = advanceCropOrders(readOrders(), now);
-    const inputsChanged = autopilotOn() && advanceInputOrders(listInputOrders(), now);
-    if (cropsChanged || inputsChanged) render();
+    const latest = readOrders();
+    const updated = latest.map(order => {
+      const currentStep = statusInfo[order?.status]?.step;
+      if (currentStep === undefined) return order;
+      const next = advanceOrder(order, currentStep, 'truck', now);
+      return next.step === currentStep ? next.order : {...next.order, status:Object.keys(statusInfo)[next.step]};
+    });
+    let changed = updated.some((order, index) => order !== latest[index]);
+    if (changed) localStorage.setItem(orderKey, JSON.stringify(updated));
+    orders = updated;
+    for (const order of listInputOrders()) {
+      const next = advanceOrder(order, order.step, 'van', now);
+      if (next.order === order && next.step === order.step) continue;
+      localStorage.setItem(inputPrefix + order.id, JSON.stringify({...next.order, step:next.step, status:deliveryStates[next.step]}));
+      changed = true;
+    }
+    if (refreshMandiRates() || changed) render();
   }
 
   function listInputOrders() {
     return Object.keys(localStorage).filter(key => key.startsWith(inputPrefix))
-      .map(readInputOrder).filter(Boolean).sort((a,b) => (b.created || 0) - (a.created || 0));
+      .map(readInputOrder).filter(Boolean).sort((a,b) => (b.createdAt ?? b.created ?? 0) - (a.createdAt ?? a.created ?? 0));
   }
 
   function renderInputOrders() {
@@ -1778,7 +1749,7 @@
     }
     const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
     const order = {id, farmerPhone, address, items, totalAmount:totalOf(items), paymentMethod,
-      status:deliveryStates[0], created:Date.now(), step:0, autopilot:true};
+      status:deliveryStates[0], createdAt:Date.now(), step:0};
     try {
       localStorage.setItem(inputPrefix + id, JSON.stringify(order));
     } catch {
@@ -1792,28 +1763,6 @@
     selectTab('store');
     $('#inputTrackerTitle').focus();
     toast('Your input order was placed.');
-  });
-
-  $('#deliveryOrders').addEventListener('click', event => {
-    if (session?.role !== 'buyer') return;
-    const button = event.target.closest('button[data-input-id]');
-    if (!button) return;
-    const key = inputPrefix + button.dataset.inputId;
-    const order = readInputOrder(key);
-    if (!order || isManaged(order) || order.step >= 2 || order.step !== Number(button.dataset.step)) {
-      renderInputOrders();
-      return;
-    }
-    order.step += 1;
-    order.status = deliveryStates[order.step];
-    try {
-      localStorage.setItem(key, JSON.stringify(order));
-    } catch {
-      toast('Could not save the order. Please try again.');
-      return;
-    }
-    renderInputOrders();
-    toast(deliveryStates[order.step]);
   });
 
   const portalTabs = {farmer:$('#farmerTabs'), partner:$('#partnerTabs')};
@@ -1859,7 +1808,7 @@
     const id = 'KD-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
     refreshMandiRates();
     const order = {id, name, village, crop, quantity:Number(quantity), price:mandiRates[crop].rate,
-      farmerPhone:phone, source, status:'open', created:Date.now()};
+      farmerPhone:phone, source, status:'open', createdAt:Date.now()};
     saveOrders([...readOrders(), order]);
     return order;
   }
@@ -1874,16 +1823,17 @@
     toast('{id} listed. Buyers can now see your harvest.', {id:order.id});
   });
   $('#buyerOrders').addEventListener('click', event => {
-    if (session?.role !== 'buyer') return;
-    const button = event.target.closest('button[data-action]');
-    if (!button) return;
+    const button = event.target.closest('button[data-pickup-status]');
+    if (!button || readSession()?.role !== 'buyer') return;
+    processFulfillment();
     const latest = readOrders();
-    const order = latest.find(o => o.id === button.dataset.id && cropActions[o.status]?.action === button.dataset.action);
-    if (!order) { orders = latest; render(); return; }
-    const {next} = cropActions[order.status];
-    const timestamp = next === 'pickup' ? 'pickedUpAt' : 'paidAt';
-    saveOrders(latest.map(o => o === order ? {...o, status:next, [timestamp]:Date.now()} : o));
-    toast(next === 'pickup' ? pickupVerified : statusInfo[next].label);
+    const order = latest.find(item => item.id === button.dataset.id && item.status === button.dataset.pickupStatus);
+    const action = order && buyerActions[order.status];
+    if (!action) return;
+    saveOrders(latest.map(item => item === order
+      ? {...item, status:action.next, [action.time]:Date.now()}
+      : item));
+    toast(pickupNotes[action.next] ?? statusInfo[action.next].label);
   });
   document.addEventListener('kd-language', () => {
     loginText();
@@ -1917,7 +1867,11 @@
   renderCart();
   render();
   processFulfillment();
-  setInterval(processFulfillment, 250);
+  setInterval(processFulfillment, 2000);
+  window.addEventListener('pageshow', processFulfillment);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) processFulfillment();
+  });
 })();
 </script>
 </body>
