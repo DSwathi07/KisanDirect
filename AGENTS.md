@@ -1,0 +1,55 @@
+# KisanDirect contributor rules
+
+## Architecture and scope
+
+- Keep the application in `index.html` using semantic HTML, inline CSS, and vanilla JavaScript with browser APIs. Require zero external runtime dependencies. Do not introduce packages, frameworks, CDNs, remote fonts, build tooling, or a backend.
+- The current page loads Tailwind and Google Fonts from CDNs. When removing them, translate the utility styles into local CSS, use system font fallbacks, and check responsive layouts with network access disabled.
+- Keep catalog IDs, crop values, payment modes, and workflow states stable across languages. Reuse existing translation, validation, state, and rendering functions. Escape user-provided values before interpolating them into HTML.
+- Read the newest stored record before mutating it. Check the active role, ownership where applicable, and expected state at the action handler. Keep transitions forward-only and re-render immediately after a local write. Reconcile cross-tab changes from storage events.
+- Preserve existing records, carts, and active sessions during changes to storage. Treat phone numbers and postal codes as strings. Keep OTP codes, payment credentials, and transient form errors out of persistent state. Use synthetic details in demos and evidence.
+
+## Farmer-first interface
+
+- Use short, concrete labels and action verbs. Show quantity units, estimated payout, checkout total, order status, and the next available action where users make decisions. Avoid AI buzzwords in user-facing copy.
+- Keep the unauthenticated language and OTP gate full-screen, with the application shell hidden and inert. Give each role only its relevant navigation and actions. Make switching accounts and finding farmer support straightforward.
+- Support mobile layouts, sufficiently large tap targets, visible focus, keyboard navigation, and descriptive accessible names. Communicate status in text as well as color. Place validation feedback near the relevant control and retain entered data when retrying is safe.
+- Describe OTP, estimated mandi rates, vehicle assignment, and payment as simulations wherever users could mistake them for external services.
+
+## Six-language contract
+
+| Language | Code |
+| --- | --- |
+| English | `en` |
+| Telugu | `te` |
+| Hindi | `hi` |
+| Kannada | `kn` |
+| Tamil | `ta` |
+| Marathi | `mr` |
+
+Every new or changed user-facing string must work in all six languages. Cover both language selectors, OTP and role prompts, forms, placeholders, accessible names, statuses, filters, catalog labels, empty states, errors, payment steps, and runtime confirmations. Use the dictionary and `kdText` for dynamic copy. Preserve interpolation tokens in every translation. Render localized numbers and INR via browser locale APIs and keep persisted values locale-neutral. Test language changes with populated screens and errors visible. English fallback is a recovery mechanism. Missing translations fail verification.
+
+## Canonical localStorage schema
+
+Use the following contract for a future storage migration. The running application uses the legacy keys listed here and described in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+| Canonical key | JSON value | Current source |
+| --- | --- | --- |
+| `kisandirect_orders` | Array of harvest records with `id`, `name`, `village`, `crop`, numeric `quantity` in quintals, numeric `price` in INR per quintal, `farmerPhone`, `source`, `status`, and `createdAt`. Status values are `open`, `truck`, `pickup`, `paid`. Preserve vehicle assignment and reached milestone timestamps. | `kd-orders` |
+| `kisandirect_input_orders` | Object keyed by order ID. Each order holds `id`, `farmerPhone`, `address`, item snapshots in `items`, numeric `totalAmount`, `paymentMethod`, `status`, `createdAt`, and integer `step` from 0 to 3. Preserve van assignment and reached milestone timestamps. | One JSON record per `kd-input-order:<id>` |
+| `kisandirect_session` | Object with verified demo `role` (`farmer` or `buyer`) and 10-digit string `phone`. Absence means signed out. | `userRole` plus `farmerPhone` or `userPhone` |
+| `kisandirect_rates` | Optional cache object with `date` in `YYYY-MM-DD` for Asia/Kolkata and `rates` keyed by crop ID with numeric INR-per-quintal values. Recompute stale or invalid data. Preserve the price locked into each listing. | Derived in memory |
+
+Store `createdAt`, `assignedAt`, `pickedUpAt`, and `paidAt` as epoch milliseconds. Persist milestone timestamps once reached. Derive future dates from the prior milestone and the 90-minute, 24-hour, and 30-minute intervals. Format dates for the chosen locale in Asia/Kolkata. Preserve `scheduleVersion` and early confirmation timestamps across reloads. The migration of older demo timings is a deliberate exception to forward-only status progression.
+
+Keep language preferences and per-phone carts separate from these four records. Support legacy `created` values and older order shapes. A key migration must be repeatable, preserve IDs and normalized statuses, define precedence when both formats exist, and preserve per-order conflict behavior when grouping input orders. Update readers, writers, and storage listeners together. Keep recoverable legacy data until the new values have been validated and successfully persisted.
+
+## Verification before handoff
+
+- [ ] Read `README.md` and `ARCHITECTURE.md`. Review the diff and keep it within the task scope.
+- [ ] Parse every inline script and load the page from a static HTTP origin. Check the console, desktop and mobile layouts, keyboard flow, and offline styling for dependency changes.
+- [ ] Test the gate with an invalid phone, incorrect demo OTP, both role routes, reload, and logout. Confirm the hidden shell cannot receive focus.
+- [ ] Exercise all six languages on both roles, including dynamically rendered cards, validation errors, tab labels, payment modes, and large text at narrow widths.
+- [ ] Use an isolated browser profile and a controlled clock to check the instant before and at each harvest deadline. Verify scheduled versus completed dates, localized ETA notes, assigned truck and driver, and the paid KPI. Reload an old demo record and verify the recalculated stage. Confirm pickup and payment early as a buyer, then verify the stored click times survive another scheduler pass. Check filters, ownership, duplicate clicks, and stale actions.
+- [ ] Place input orders via UPI, Net Banking, Wallets, and Cash on Delivery. Check missing fields, empty cart, cart changes during payment, save failure, and dispatch through delivery.
+- [ ] Verify immediate same-tab updates, same-origin tab refreshes, shared-session role changes, and behavior after reload. Check malformed records and legacy data when changing persistence.
+- [ ] Record the actual command, observed result, and any unrun checks. Report model and effort settings only when supported by session evidence.
