@@ -93,4 +93,28 @@ The follow-up prompt requested inline offline styling, accessible focus and stat
 | `$env:KD_BROWSER='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'; node tests/browser.test.js` | Exit 0, all three groups passed on Edge `158.0.4370.45`. Earlier attempts exposed a failing focus assertion. The final run brought the farmer tab to the foreground and checked the focus ring after removing the blanket form-control outline suppression. |
 | `node --check tests/browser.test.js`, `git diff --check`, and `git -c core.safecrlf=false diff --no-index --check -- NUL tests/browser.test.js` | Exit 0 with no whitespace errors. The separate check covers the untracked browser test. |
 
-The verified layout is served from loopback with external requests blocked, at desktop and mobile widths. Hosted CI, the published Pages revision, full visual and assistive-technology testing, and offline navigation without a reachable static origin remain unverified. The checkout remains based on `b92ac20` with local edits and no new commit.
+This pass verified the layout over loopback with external requests blocked, at desktop and mobile widths. At the time, hosted CI, the published Pages revision, full visual and assistive-technology testing, and offline navigation without a reachable static origin were unverified. The checkout at the end of that pass was based on `b92ac20` with local edits and no new commit.
+
+## Final evidence reconciliation
+
+The clean starting checkout for this reconciliation was `976f80739e9f9b1e0f314d94935dbc230b8ec387`, observed with `git status --short` and `git rev-parse HEAD`. The hosted results below resolve the earlier Ship and Automate gaps for that revision. The reconciliation edits are local.
+
+| Hosted evidence | Result and provenance |
+| --- | --- |
+| GitHub Actions CI #2 | Successful for the push of `976f807` to `main`. The public summary directly showed Success and listed the smoke and browser jobs. Detailed job logs were unavailable in the public view. [CI run](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) |
+| GitHub Pages deployment #11 | Successful for `976f807`, based on the independently verified result supplied by the user. The web lookup in this session could not open the live URL or the repository deployments view. [Live demo](https://dswathi07.github.io/KisanDirect/) |
+
+The rubric self-assessment moves from **73/100 to 75/100**. Lifecycle Coverage and Depth receives one additional point each for Ship and Automate. The other four marks stay at their prior values. Hosted success establishes CI execution and publication for the named revision. A hosted workflow walkthrough, live cross-device synchronization, full visual and assistive-technology coverage, and offline navigation without a reachable origin remain pending. [Scorecard and lifecycle links](../CODEX_EVIDENCE_PACK.md#judging-scorecard)
+
+The final hardening pass has a user-reported **GPT-6.2-Sol via Codex CLI, default reasoning effort** configuration and GPT-6 family corroboration from workspace metadata. Missing primary evidence includes the exact model variant, CLI invocation, effective effort, historical per-stage model and effort settings, model switches or explicit overrides, token usage and cost records, and controlled comparisons. The suggested Low, Medium, and High settings describe replay options. No exact variant or effort setting was observed for this reconciliation. [Replay guidance](../CODEX_EVIDENCE_PACK.md#reasoning-effort-by-task)
+
+The farmer help panel now describes the government Kisan Call Centre as a farming advisory service and the browser SMS form as a demo listing flow. The dialable number remains available. [Official Kisan Call Centre information](https://dackkms.gov.in/account/aboutus.aspx)
+
+| Local verification command | Observed result |
+| --- | --- |
+| `node --version` | Node `v26.13.1`. |
+| `node tests/smoke.test.js` | All 13 groups passed, including inline script syntax, six-language translation parity, and the dialable helpline. |
+| `$env:KD_BROWSER='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'; node tests/browser.test.js` | The initial sandboxed debugger failed to start. The final run outside the sandbox exited 0 with all three groups passing on loopback with external page traffic blocked. |
+| `git diff --check` | Exit 0. Git emitted Windows line-ending conversion notices. |
+
+The broader manual checklist was not repeated in this pass. Manual review of the revised copy across all six languages and assistive-technology testing remain pending.

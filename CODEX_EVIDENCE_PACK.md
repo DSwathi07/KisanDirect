@@ -1,17 +1,17 @@
 # KisanDirect Build with Codex evidence pack
 
-The audit started from clean commit `b92ac20ed74c068b9b0022374e933f7c0a41980d`. The audited changes are local working-tree changes. The score is a self-assessment under the five supplied criteria. [Commands, outputs and provenance](docs/codex-session-logs.md)
+The earlier audit started from clean commit `b92ac20ed74c068b9b0022374e933f7c0a41980d` and recorded local results. The final reconciliation adds successful GitHub Actions CI #2 and GitHub Pages deployment #11 for commit `976f807`. The score is a self-assessment under the five supplied criteria. [CI #2](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) · [Live demo](https://dswathi07.github.io/KisanDirect/) · [Verification and provenance](docs/codex-session-logs.md#final-evidence-reconciliation)
 
 ## Judging scorecard
 
 | Criterion | Score | Verified evidence and remaining gap |
 | --- | ---: | --- |
-| Lifecycle Coverage and Depth | 23/30 | Eight stages are traceable below. Discovery has a written problem statement but no observed interviews, field trial, or usage results. Ship and Automate have local configuration and execution evidence. Hosted CI and the published revision remain unverified. [Problem statement](README.md#problem-and-solution) · [CI](.github/workflows/ci.yml#L3) |
+| Lifecycle Coverage and Depth | 25/30 | The previous 23/30 gains one point each for the verified Pages deployment and hosted CI execution. Discovery still lacks observed interviews, field trials, and usage results. [Problem statement](README.md#problem-and-solution) · [Hosted evidence](docs/codex-session-logs.md#final-evidence-reconciliation) |
 | Codex Capability Use and Fit | 20/25 | Codex read source and Git history, ran existing tests, patched the shared validation boundary, added controlled-clock tests and two-tab browser tests, and reviewed diffs. The session demonstrates local workspace and shell capabilities. Historical prompts and any prior model-routing claims require primary records. [Session record](docs/codex-session-logs.md) · [Browser harness](tests/browser.test.js#L1) |
 | Model and Reasoning-Effort Discipline | 10/20 | The session runtime reported by the user is GPT-6.2-Sol via Codex CLI with default reasoning effort. The effort table distinguishes suggested settings from the session record. Token cost and historical model comparisons remain unavailable. [Session provenance](docs/codex-session-logs.md#final-hardening-pass) |
-| Working Result and Engineering Craft | 12/15 | Local CSS and system fonts cover the tested desktop and mobile paths with external resources blocked. Shared sync is demo-grade, browser validation is sampled, and deployed behavior is unverified. [Inline CSS](index.html#L13) · [Security review](docs/security-review.md) · [Browser checks](tests/browser.test.js) |
+| Working Result and Engineering Craft | 12/15 | Local CSS and system fonts cover tested desktop and mobile paths with external resources blocked. Shared sync is demo-grade, browser validation is sampled, and a hosted workflow walkthrough remains pending. [Inline CSS](index.html#L13) · [Security review](docs/security-review.md) · [Browser checks](tests/browser.test.js) |
 | Problem Worth Solving and Originality | 8/10 | The comparison below situates KisanDirect's combined listing, tracking, and input storefront against established services. Direct field validation is missing. [Problem and workflows](README.md#problem-and-solution) |
-| **Total** | **73/100** | Evidence-weighted estimate. |
+| **Total** | **75/100** | Previous self-assessment was 73/100. The two-point increase is limited to Ship and Automate within lifecycle coverage. |
 
 ## Existing Solutions Comparison
 
@@ -23,9 +23,11 @@ The audit started from clean commit `b92ac20ed74c068b9b0022374e933f7c0a41980d`. 
 
 KisanDirect demonstrates these two linked workflows using simulated rates, logistics, and payments. Farmer adoption, costs, and time savings remain unmeasured.
 
+The government Kisan Call Centre at **1800-180-1551** answers farming questions. KisanDirect's browser SMS simulator creates demo listings, and real pickup booking through the helpline is outside the demo. [Official Kisan Call Centre information](https://dackkms.gov.in/account/aboutus.aspx)
+
 ## Reasoning effort by task
 
-The user reports the session configuration as **GPT-6.2-Sol via Codex CLI, with default reasoning effort**. Independent workspace metadata identifies the GPT-6 family. The table describes task fit for replay. No effort override or multi-model benchmark was observed.
+The user reported **GPT-6.2-Sol via Codex CLI, with default reasoning effort** for the final hardening pass. Workspace metadata corroborates the GPT-6 family. Primary evidence for the exact variant, CLI invocation, and effective reasoning effort is still missing, as are historical per-stage settings, effort overrides, model switches, token usage and costs, and controlled comparisons. Low, Medium, and High below are proposed replay settings. [Session provenance](docs/codex-session-logs.md#final-hardening-pass)
 
 | Effort | Task | Why it fits |
 | --- | --- | --- |
@@ -44,8 +46,8 @@ Replay settings are proposed. A general-purpose Codex coding model fits reposito
 | Build | Added shared listing validation, six-language SMS feedback, inline styling, focus improvements, tests and CI wiring. | Medium for a scoped feature change with established patterns. | Full visual parity and telemetry. |
 | Test | Ran the smoke and headless Edge suites against the local revision. Browser cases traverse both roles and four payment choices. | High for concurrent tab behavior, timestamp boundaries and negative paths. | Full translation inventory, manual accessibility, and live cloud checks. |
 | Review | Reviewed trust boundaries, storage, escaping, input constraints, timer and network cost, and Git diffs. | High for security and interaction across storage, network, and UI. | Authenticated server-side guarantees and measured performance. |
-| Document | Updated README, architecture, test instructions, security review, and provenance. | Medium for reconciling claims with source and observed output. | Field or hosted artifacts to attach to the record. |
-| Ship | Reviewed the local static entry point, tested it over HTTP, and preserved existing outbound URLs. | Low for revision, file scope, and diff checks. | Published commit, hosted walkthrough, and identities of the other two submitted URLs. |
-| Automate | Preserved Node 20 smoke CI and added a Node 22 Chrome job. Both command families ran locally on Node 26. | Low for explicit, repeatable job configuration. | Hosted GitHub run and validation on configured runner versions. |
+| Document | Updated README, architecture, test instructions, security review, and provenance. Reconciled hosted results in the session record. | Medium for reconciling claims with source and observed output. | Field validation artifacts. |
+| Ship | Tested the static entry point locally over HTTP. GitHub Pages deployment #11 succeeded for `976f807`. [Live demo](https://dswathi07.github.io/KisanDirect/) | Low for revision, file scope, and diff checks. | Hosted workflow walkthrough and identities of the other two submitted URLs. |
+| Automate | Both command families ran locally on Node 26. GitHub Actions CI #2 succeeded for `976f807` with the configured Node 20 smoke and Node 22 browser jobs. [CI #2](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) | Low for explicit, repeatable job configuration. | Detailed hosted job logs. |
 
 [Architecture](ARCHITECTURE.md) · [Security review](docs/security-review.md) · [Contributor rules](AGENTS.md) · [Smoke tests](tests/smoke.test.js) · [Browser tests](tests/browser.test.js)
