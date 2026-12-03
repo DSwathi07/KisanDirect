@@ -66,3 +66,8 @@ Keep language preferences and per-phone carts separate from these four records. 
 - [ ] Place input orders via UPI, Net Banking, Wallets, and Cash on Delivery. Check missing fields, empty cart, cart changes during payment, save failure, and dispatch through delivery.
 - [ ] Verify immediate same-tab updates, same-origin order refreshes, per-tab role behavior, and behavior after reload. Check malformed records and legacy data when changing persistence.
 - [ ] Record the actual command, observed result, and any unrun checks. Report model and effort settings only when supported by session evidence.
+
+## CI and lifecycle evidence
+
+- The GitHub Actions workflow runs `node tests/smoke.test.js` under Node.js 20 on pushes to `main` and pull requests targeting `main`. The suite includes index integrity, inline script syntax, translation row parity and tokens, escaping, OTP rejection, and cart and shared order quantity checks.
+- Record the observed repository revision, commands, outputs, and checks still pending in [the session record](docs/codex-session-logs.md). Link each lifecycle stage to evidence and treat the proposed Low, Medium, and High settings in [the evidence matrix](CODEX_EVIDENCE_PACK.md) as replay guidance. Report actual model, effort, hosted CI, or deployment results when session or run evidence establishes them.

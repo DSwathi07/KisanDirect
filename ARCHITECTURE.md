@@ -1,101 +1,50 @@
-# KisanDirect architecture
+﻿# KisanDirect architecture
 
-KisanDirect is a static farm-to-mill marketplace and agri-input storefront. `index.html` contains the interface, translation dictionary, domain rules, and rendering code. It runs without a build step or backend. The current page uses Tailwind's CDN script and Google Fonts for presentation. Use a shared static HTTP origin for synchronization checks. The direct-file launch described in `README.md` is suitable for a quick preview, but browser behavior for file-URL storage can vary.
+`index.html` contains the HTML, CSS, dictionaries, catalog, controllers, and renderers. It runs on a static HTTP origin without a project build or application server. The current page loads Tailwind, Google Fonts, and Gun.js remotely. A previously loaded page can use local data when remote services fail. The generated install manifest does not cache the page for offline navigation.
 
-```text
-Startup Language & OTP Gate
-    |
-    +-- Select language or use the displayed default
-    +-- Validate 10-digit phone -> show demo OTP -> verify phone/code
-    |
-    +-- "Are you a farmer?" -> Yes -> Farmer Account
-    |                                    |-- List and track own harvest
-    |                                    +-- Shop, check out and track inputs
-    |
-    +-- No -> Confirm Buyer / Mill Account -> Buyer / Mill Portal
-                  |                               |-- KPIs and listing filters
-                  |                               |-- Verify pickup and release payment
-                  |                               +-- Review input deliveries
-                  +-- Decline -> Return to phone gate
-```
+## Account state machine
 
-`readSession` restores a valid stored role and phone. Otherwise, `showLogin` hides the application shell, makes it inert, and focuses the gate heading. The gate offers all six languages and defaults to English if needed. An explicit language change is optional. The generated four-digit demo OTP is shown in the page banner and held in memory for the current phone. Role confirmation persists the session and routes the account. Switch Number / Logout clears session keys and reopens the gate. Identity, role selection, and ownership checks run in the browser. A user with local storage access can change the demo data.
+The full-screen gate hides and makes the application shell inert. A ten-digit phone receives an in-page, in-memory demo OTP. A matching phone and code unlock role selection. The farmer route shows that account's harvest and input orders, the storefront, and support. The buyer route shows KPIs, filters, rates, and fulfillment actions. Logout clears the per-tab session and returns to the gate. Quick demo controls seed synthetic records and take a separate route into either role. OTP, rates, vehicle assignment, and payment are simulations.
 
-## Harvest sale and logistics
+## Two four-stage workflows
 
-The farmer enters their name, village, crop, and quantity in quintals. Daily mandi estimates are derived from crop baselines and the Asia/Kolkata date. The form displays the estimated payout and stores the rate at listing time. The buyer view reads the shared listing collection and offers status, crop, and village filters. Farmer tracking uses the signed-in phone to scope records.
+| Stage | Harvest status and timestamp | Input step and timestamp | Automatic milestone |
+| --- | --- | --- | --- |
+| 0 | Listed (`open`), `createdAt` | Order Placed (0), `createdAt` | Listing or checkout saves the order |
+| 1 | Assigned (`truck`), `assignedAt` | Dispatched (1), `dispatchedAt` | 90 minutes after stage 0 |
+| 2 | Picked Up (`pickup`), `pickedUpAt` | Delivered (2), `deliveredAt` | 24 hours after stage 1 |
+| 3 | Paid (`paid`), `paidAt` | Paid (3), `paidAt` | 30 minutes after stage 2 |
 
-```text
-Listed (open)
-    | +1h 30m from listing -> assign a simulated truck and driver
-    v
-Assigned (truck)
-    | +24h from assignment -> record pickup
-    | Buyer can confirm pickup early
-    v
-Picked Up (pickup)
-    | +30m from pickup -> record payment
-    | Buyer can release payment early
-    v
-Paid (paid)
-```
+Harvest listings lock the displayed rate per quintal. Input checkout snapshots the cart and total, validates the delivery form, and writes the order before clearing the cart. Simulated online payment rechecks the phone and persisted cart after its delay.
 
-`advanceOrder` derives each deadline from the preceding milestone, then applies all deadlines that have elapsed. It uses a simulated fleet and a deterministic order-and-village match for vehicle and driver details. The tracker shows localized notes about truck search, scheduled farm pickup, and payment processing. It displays dates in Asia/Kolkata using the selected locale. Upcoming dates carry a Scheduled label. The persisted fields `createdAt`, `assignedAt`, `pickedUpAt`, and `paidAt` are epoch milliseconds. Scheduled transitions record the deadline even if a later check discovers it.
+`advanceOrder` computes each deadline from the preceding milestone. `processFulfillment` reconciles on startup, every two seconds, on page show, and when the tab becomes visible. It catches up after throttling and records elapsed deadlines as epoch milliseconds. Buyer actions re-read the session and current record after reconciliation and require the expected stage before advancing one step. Early actions record the actual click time. The simulator assigns a truck or van at stage 1. Dates use Asia/Kolkata and the selected locale. The legacy schedule migration can recalculate a stage once for older accelerated records. `scheduleVersion` prevents eventual reprocessing of valid early milestones.
 
-The buyer controls are **Confirm pickup** at Assigned and **Release payment** at Picked Up. The handler checks the persisted buyer session, reconciles the schedule, reloads the listing, and matches the clicked status to its latest status. A valid action stores the actual confirmation time, so early pickup shifts the payment deadline. The paid procurement KPI is recalculated from listings in Paid. Vehicle, pickup and settlement updates are simulated. The README refers to a truck scan and input dispatch controls. The current page uses buyer confirmation buttons for harvest and scheduled dispatch for inputs.
+## Persistence and synchronization
 
-On the first schedule-version pass, recorded milestones less than ten minutes apart identify older accelerated demo orders. The app clears their outdated completion times, retains vehicle identity, rebuilds the timeline from creation where available, and evaluates the stage against the current time. An order can temporarily return to an earlier stage if its revised deadlines are still ahead. The version marker prevents valid early confirmations from being treated as legacy timings on later checks.
-
-## Agri-input checkout and fulfillment
-
-```text
-Catalog and category filter -> Select quantity -> Cart
-    |
-    v
-Verified farmer -> Delivery address and six-digit pincode
-    |
-    +-- Pay Online -> UPI app or ID / bank / wallet
-    |                    +-- Simulate payment and recheck session/cart
-    +-- Pay Cash -> Cash on Delivery
-    |
-    v
-Persist order -> Clear cart -> Open farmer delivery tracker
-    |
-    v
-Order Placed (0) -> Dispatched (1) -> Delivered (2) -> Paid (3)
-                 +90m             +24h              +30m
-```
-
-The cart preserves item quantity and unit price. Checkout stores an order snapshot and total with the address, farmer phone, payment label, and delivery state. Online checkout guards against repeat submission and checks for a changed session or persisted cart after its simulated delay. Order persistence precedes cart removal. The same deadline engine uses a simulated van fleet for inputs. Input records use the same timestamp fields, with `pickedUpAt` corresponding to Delivered in the input UI. The final Paid state is a simulated workflow milestone. Checkout has no payment gateway.
-
-## Persistence and cross-role synchronization
-
-| Running key | Representation |
+| Storage | Running keys and data |
 | --- | --- |
-| `kd-orders` | JSON array of harvest records and seeded samples |
-| `kd-input-order:<id>` | One JSON record per input order |
-| `userRole`, `farmerPhone`, `userPhone` | Session role and role-specific phone strings. `kd-farmer-phone` is removed as legacy cleanup. |
-| `kd-cart:<phone>`, `kd-cart:guest` | JSON arrays of cart items |
-| `kd-lang` | Selected language code |
-| Rates | In-memory estimates derived by India calendar date |
+| `localStorage` | `kisandirect_orders` holds a harvest array. `kisandirect_input_orders` holds an ID-keyed order map. |
+| `localStorage` | `kisandirect_rates` holds published rate records keyed by day and crop. Daily estimates derive from crop baselines and the India calendar date. `kd-demo-rates` keeps demo overrides. |
+| `sessionStorage` | `kisandirect_session` stores the role, phone, and demo flag for the tab. |
+| `localStorage` | `kd-lang`, `kd-cart:<phone>`, and `kd-cart:guest` hold language and cart data separately. |
+| `localStorage` | `kd-cloud-changes:…` stores pending public projections for cloud sync. |
 
-The canonical key contract for future work is specified in [AGENTS.md](AGENTS.md).
+Canonical order keys take precedence. When absent, startup can copy `kd-orders`, group `kd-input-order:<id>` entries, and group legacy `kd-rate:` entries. It leaves the legacy keys in place. Input normalization accepts older item and milestone shapes.
 
-```text
-Action or fulfillment tick in Tab A
-    -> Read latest persisted records, validate and write
-    -> Update local state and render Tab A
-                        |
-                        +-- Same-origin storage event in Tab B
-                              -> Refresh affected state and render
-                              -> Apply changed role/phone and reset account UI
+1. The writer saves locally and updates its own view. `BroadcastChannel('kisandirect_live')` announces changed shared keys. Other same-origin tabs re-read storage on that message or on the browser storage event. Cart storage events also refresh cart UI. Each tab uses its own role session.
+2. Across devices, eligible records are projected through `publicRecord` and queued. The default setup subscribes and publishes through Gun.js peers and also reconciles through the KeyVal REST path. A configured Firebase JSON URL instead selects the Firebase REST path and skips Gun startup. Cloud reconciliation recurs on a timer and on focus or reconnect.
+3. Record comparison favors later stages, then timestamps and a deterministic tie-break. Firebase uses ETags for conditional writes. Local arrays and maps still use read-modify-write, so overlapping tab writes can race. Cloud peer availability and public transport trust constrain the demo.
 
-Farmer lists -> Shared harvest records <- Deadline scheduler and buyer confirmations
-Farmer tracks <- Reopen original farmer account <- Review order as buyer
-```
+## Accessibility and localization
 
-`processFulfillment` checks immediately on startup, every two seconds while running, on `pageshow`, and when a tab becomes visible. Browsers may throttle background timers. The next check catches up from persisted timestamps, including after the page has been closed. Storage events refresh other tabs within the same origin and browser profile. Language change events re-render the current document. One profile shares one persisted session across tabs, so signing in as a buyer also updates a farmer tab to the buyer role. Verify the cross-role handoff by switching roles and returning to the original farmer phone. Separate profiles or devices have separate data. Read-before-write limits stale actions. Concurrent read-modify-write operations on the harvest array can still lose an update because storage events propagate writes without transactional locking.
+| Color family | Approved tokens |
+| --- | --- |
+| Light Green | `--canvas` `#F0FDF4`, `--green-tint` `#DCFCE7`, `--green` `#16A34A` |
+| Light Blue | `--blue-tint` `#E0F2FE`, `--blue` `#0284C7` |
+| Yellow | `--yellow-tint` `#FEF9C3`, `--yellow` `#CA8A04` |
+| Black | `--ink` `#111827`, `--secondary` `#374151` |
+| White | `--white` `#FFFFFF` |
 
-## Localization boundary
+The page uses text for stages and errors, inherited icon color, focus outlines, keyboard handlers for the gate and tabs, and responsive layouts. Palette assertions cover token values and literal hex usage. Visual contrast and keyboard flow require browser checks.
 
-`setKdLang` updates the document language, selectors, static text, placeholders, and accessible labels, then dispatches `kd-language` for dynamic rendering. `kdText` looks up dictionary entries and interpolates runtime values. Currency and quantity formatting use locale-aware browser APIs. Some SMS simulator feedback is hardcoded in English and requires translation to meet the six-language contract fully.
+`setKdLang` updates both selectors, the document language, static text, placeholders, and accessible names. The `kd-language` event triggers dynamic rendering. `kdText` interpolates values, and browser locale APIs format INR and quantities. The dictionary rows cover English, Telugu, Hindi, Kannada, Tamil, and Marathi. Some SMS simulator feedback remains hardcoded in English.

@@ -10,6 +10,17 @@ const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(([, attributes]) => !/\bsrc\s*=/i.test(attributes));
 const source = scripts.map(([, , body]) => body).join('\n');
 
+// Run selected production declarations and handlers without booting the app.
+function readSource(pattern, description) {
+  const match = source.match(pattern);
+  assert.ok(match, `Missing ${description}`);
+  return match[0];
+}
+
+function readFunction(name) {
+  return readSource(new RegExp(`^  function ${name}\\([^\\n]*\\n[\\s\\S]*?^  }`, 'm'), name);
+}
+
 // Read the current literal declarations without running browser startup code.
 function readLiteral(name, initializer) {
   const declaration = new RegExp(`\\bconst\\s+${name}\\s*=\\s*(${initializer});`);
@@ -34,6 +45,16 @@ function check(name, verify) {
   }
 }
 
+check('index.html document integrity', () => {
+  assert.match(html, /^<!doctype html>\s*<html\b/i);
+  assert.match(html, /<head\b[^>]*>[\s\S]*?<title>[^<]+<\/title>[\s\S]*?<\/head>\s*<body\b/i);
+  assert.match(html, /<\/body>\s*<\/html>\s*$/i);
+  assert.ok(!/[\u0000\uFFFD]/.test(html), 'Unexpected null or replacement character');
+  assert.doesNotMatch(html, /^(?:<{7}|={7}|>{7})(?:\s|$)/m, 'Unresolved merge markers');
+  assert.equal([...html.matchAll(/<script\b/gi)].length, [...html.matchAll(/<\/script>/gi)].length);
+  assert.match(html, /<script\b[^>]*\bid="kd-i18n"/);
+});
+
 check('inline JavaScript syntax', () => {
   assert.ok(scripts.length > 0, 'No inline scripts found');
   scripts.forEach(([, , body], index) => {
@@ -47,6 +68,124 @@ check('six languages in localization and both selectors', () => {
   const selectors = [...html.matchAll(/<select\b[^>]*\bdata-language-select\b[^>]*>([\s\S]*?)<\/select>/gi)];
   assert.equal(selectors.length, 2);
   selectors.forEach(([, options]) => assert.deepEqual(optionValues(options), languages));
+});
+
+check('translation key parity and interpolation across six languages', () => {
+  const tables = [...source.matchAll(/(?:const dictionary = |Object\.assign\(dictionary, )(\{[\s\S]*?\n\s*\})(?:\))?;/g)];
+  assert.equal(tables.length, 2, 'Expected the base dictionary and its extension');
+  const languages = readLiteral('languages', String.raw`\[[^;]*\]`);
+  const tokens = value => [...value.matchAll(/\{\w+\}/g)].map(([token]) => token).sort();
+  for (const [, table] of tables) {
+    const entries = Object.entries(JSON.parse(table));
+    assert.ok(entries.length > 0);
+    for (const [key, row] of entries) {
+      assert.equal(key, key.trim().toLowerCase(), key);
+      assert.ok(Array.isArray(row), key);
+      assert.equal(row.length, languages.length, key);
+      for (const [index, language] of languages.entries()) {
+        const translation = row[index];
+        const context = `${key} (${language})`;
+        assert.ok(typeof translation === 'string' && translation.trim(), context);
+        assert.deepEqual(tokens(translation), tokens(row[0]), context);
+        if (tokens(key).length) assert.deepEqual(tokens(translation), tokens(key), context);
+      }
+    }
+  }
+});
+
+check('HTML escaping and translated interpolation', () => {
+  const escape = readSource(/^  const esc = .*;$/m, 'esc');
+  const label = readSource(/^  const label = .*;$/m, 'label');
+  const helpers = runInNewContext(`${escape}\n${label}\n({ esc, label })`, {
+    t: (_key, values) => `From ${values.name}`,
+  }, { timeout: 1000 });
+  const payload = `<img src=x onerror="alert('x')">&`;
+  const escaped = '&lt;img src=x onerror=&quot;alert(&#39;x&#39;)&quot;&gt;&amp;';
+  assert.equal(helpers.esc(payload), escaped);
+  assert.equal(helpers.label('From {name}', { name: payload }), `From ${escaped}`);
+  assert.equal(helpers.esc(null), '');
+  assert.equal(helpers.esc(0), '0');
+});
+
+check('OTP rejects missing, wrong and wrong-phone codes', () => {
+  const handlers = readSource(/^  \$\('#sendOtp'\)\.onclick = [\s\S]*?^  \$\('#verifyOtp'\)\.onclick = [\s\S]*?^  };/m, 'OTP handlers');
+  const elements = new Map();
+  const $ = selector => {
+    if (!elements.has(selector)) elements.set(selector, { value: '', hidden: false, focus() {} });
+    return elements.get(selector);
+  };
+  const gate = runInNewContext(`
+    let otp, error, rolePrompt, verifiedPhone;
+    ${readSource(/^  const validPhone = .*;$/m, 'validPhone')}
+    ${handlers}
+    ({ state: () => ({ otp, error, rolePrompt, verifiedPhone }) })
+  `, {
+    $, loginText() {},
+    showRolePrompt(prompt) { gate.prompt = prompt; },
+  }, { timeout: 1000 });
+  const phone = $('#kdPhoneInput');
+  const code = $('#kdOtpInput');
+  const send = $('#sendOtp').onclick;
+  const verify = $('#verifyOtp').onclick;
+  phone.value = '123';
+  send();
+  assert.equal(gate.state().otp, undefined);
+  phone.value = '0000000001';
+  verify();
+  assert.match(gate.state().error, /send an otp/i);
+  send();
+  const issued = gate.state().otp.code;
+  code.value = issued === '1234' ? '4321' : '1234';
+  verify();
+  assert.match(gate.state().error, /enter the otp/i);
+  assert.equal(gate.state().verifiedPhone, undefined);
+  assert.equal(gate.prompt, undefined);
+  code.value = issued;
+  phone.value = '0000000002';
+  verify();
+  assert.match(gate.state().error, /send an otp/i);
+  assert.equal(gate.state().verifiedPhone, undefined);
+  assert.equal(gate.prompt, undefined);
+  phone.value = '0000000001';
+  verify();
+  assert.equal(gate.state().verifiedPhone, phone.value);
+  assert.equal(gate.state().otp, undefined);
+  assert.equal(gate.prompt, 'Are you a farmer?');
+});
+
+check('zero quantities are excluded from the cart and shared orders', () => {
+  const quantityField = html.match(/<input\b[^>]*\bname="quantity"[^>]*>/i);
+  assert.ok(quantityField, 'Missing harvest quantity field');
+  const minimum = quantityField[0].match(/\bmin="([^"]+)"/);
+  assert.ok(minimum && Number(minimum[1]) > 0, 'Harvest form must reject zero');
+  const product = { id: 'urea', price: 266 };
+  const guards = runInNewContext(`
+    ${readFunction('readCart')}
+    ${readFunction('publicRecord')}
+    ({ readCart, publicRecord })
+  `, {
+    cartKey: () => 'cart',
+    localStorage: { getItem: () => JSON.stringify([
+      { productId: 'urea', quantity: 0 }, { productId: 'urea', quantity: 1 },
+    ]) },
+    productById: id => id === product.id ? product : undefined,
+    deliveryStates: ['Order Placed'],
+    deliveryTimes: ['createdAt', 'dispatchedAt', 'deliveredAt'],
+    stageTimes: ['createdAt', 'assignedAt', 'pickedUpAt'],
+    statusInfo: { open: {} },
+    mandiBaselines: { Paddy: 2450 },
+    fleet: { truck: [], van: [] },
+  }, { timeout: 1000 });
+  const cart = guards.readCart('0000000001');
+  assert.equal(cart.length, 1);
+  assert.equal(cart[0].quantity, 1);
+  const harvest = { id: 'KD-test', createdAt: 1, status: 'open', crop: 'Paddy', price: 2450 };
+  assert.equal(guards.publicRecord('harvest', { ...harvest, quantity: 0 }), null);
+  assert.equal(guards.publicRecord('harvest', { ...harvest, quantity: 1 })?.quantity, 1);
+  const input = { id: 'input-test', createdAt: 1, step: 0 };
+  const item = { productId: product.id, unitPrice: product.price };
+  assert.equal(guards.publicRecord('input', { ...input, items: [{ ...item, quantity: 0 }] }), null);
+  assert.equal(guards.publicRecord('input', { ...input, items: [{ ...item, quantity: 1 }] })?.items[0].quantity, 1);
 });
 
 check('13 harvest crop values', () => {
