@@ -9,12 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="kisandirect-network" content="" />
   <title>KisanDirect — Farm to Mill, Fair and Direct</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script id="gunScript" src="https://cdn.jsdelivr.net/npm/gun/gun.js" async></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>if (window.tailwind) window.tailwind.config={theme:{extend:{fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif']}}}}</script>
   <style>
     :root {
       --white:#FFFFFF;
@@ -36,13 +31,166 @@
     .palette-shadow { box-shadow:0 12px 40px rgb(17 24 39 / 7%); }
     .ink-primary { color:var(--ink); }
     .ink-secondary { color:var(--secondary); }
+
+    /* Local base and utilities shared by static markup and rendered cards. */
+    :where(*, *::before, *::after) { border:0 solid var(--green-tint); }
+    :where(body, h1, h2, h3, p, ul, ol, figure, dl, dd, fieldset) { margin:0; }
+    :where(ul, ol, fieldset, legend) { padding:0; }
+    :where(ul, ol) { list-style:none; }
+    :where(h1, h2, h3) { font-size:inherit; font-weight:inherit; }
+    :where(fieldset) { min-inline-size:0; }
+    :where(button, input, select, textarea) { font:inherit; color:inherit; }
+    :where(button) { padding:0; background:transparent; }
+    :where(button:not(:disabled)) { cursor:pointer; }
+    :where(a) { color:inherit; text-decoration:inherit; }
+    html { font-family:system-ui, sans-serif; line-height:1.5; }
+    .font-display, .font-sans { font-family:system-ui, sans-serif; }
+    .font-mono { font-family:ui-monospace, monospace; }
+    .antialiased { -webkit-font-smoothing:antialiased; }
+    .block { display:block; }
+    .flex { display:flex; }
+    .grid { display:grid; }
+    .hidden { display:none; }
+    .flex-col { flex-direction:column; }
+    .flex-wrap { flex-wrap:wrap; }
+    .items-start { align-items:flex-start; }
+    .items-center { align-items:center; }
+    .items-end { align-items:flex-end; }
+    .justify-center { justify-content:center; }
+    .justify-between { justify-content:space-between; }
+    .place-items-center { place-items:center; }
+    .shrink-0 { flex-shrink:0; }
+    .gap-1 { gap:.25rem; }
+    .gap-1\.5 { gap:.375rem; }
+    .gap-2 { gap:.5rem; }
+    .gap-3 { gap:.75rem; }
+    .gap-4 { gap:1rem; }
+    .gap-6 { gap:1.5rem; }
+    .gap-x-4 { column-gap:1rem; }
+    .gap-y-1 { row-gap:.25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top:.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top:.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top:1rem; }
+    .min-h-screen { min-height:100vh; }
+    .min-h-11 { min-height:2.75rem; }
+    .min-w-0 { min-width:0; }
+    .w-full { width:100%; }
+    .w-6 { width:1.5rem; }
+    .w-10 { width:2.5rem; }
+    .w-11 { width:2.75rem; }
+    .w-16 { width:4rem; }
+    .h-6 { height:1.5rem; }
+    .h-10 { height:2.5rem; }
+    .h-11 { height:2.75rem; }
+    .h-16 { height:4rem; }
+    .max-w-xs { max-width:20rem; }
+    .max-w-6xl { max-width:72rem; }
+    .max-w-7xl { max-width:80rem; }
+    .mx-auto { margin-inline:auto; }
+    .mx-1 { margin-inline:.25rem; }
+    .ml-0 { margin-left:0; }
+    .mr-1 { margin-right:.25rem; }
+    .mt-0\.5 { margin-top:.125rem; }
+    .mt-1 { margin-top:.25rem; }
+    .mt-1\.5 { margin-top:.375rem; }
+    .mt-2 { margin-top:.5rem; }
+    .mt-3 { margin-top:.75rem; }
+    .mt-4 { margin-top:1rem; }
+    .mt-5 { margin-top:1.25rem; }
+    .mt-6 { margin-top:1.5rem; }
+    .mt-10 { margin-top:2.5rem; }
+    .mb-2 { margin-bottom:.5rem; }
+    .mb-3 { margin-bottom:.75rem; }
+    .mb-4 { margin-bottom:1rem; }
+    .mb-5 { margin-bottom:1.25rem; }
+    .mb-6 { margin-bottom:1.5rem; }
+    .p-3 { padding:.75rem; }
+    .p-4 { padding:1rem; }
+    .p-5 { padding:1.25rem; }
+    .p-6 { padding:1.5rem; }
+    .px-1\.5 { padding-inline:.375rem; }
+    .px-2 { padding-inline:.5rem; }
+    .px-2\.5 { padding-inline:.625rem; }
+    .px-3 { padding-inline:.75rem; }
+    .px-3\.5 { padding-inline:.875rem; }
+    .px-4 { padding-inline:1rem; }
+    .py-0\.5 { padding-block:.125rem; }
+    .py-1 { padding-block:.25rem; }
+    .py-2 { padding-block:.5rem; }
+    .py-3 { padding-block:.75rem; }
+    .py-3\.5 { padding-block:.875rem; }
+    .py-5 { padding-block:1.25rem; }
+    .py-7 { padding-block:1.75rem; }
+    .pt-2 { padding-top:.5rem; }
+    .pt-4 { padding-top:1rem; }
+    .pb-3 { padding-bottom:.75rem; }
+    .border { border-width:1px; }
+    .border-b { border-bottom-width:1px; }
+    .border-r { border-right-width:1px; }
+    .border-t { border-top-width:1px; }
+    .rounded-md { border-radius:.375rem; }
+    .rounded-lg { border-radius:.5rem; }
+    .rounded-xl { border-radius:.75rem; }
+    .rounded-2xl { border-radius:1rem; }
+    .rounded-3xl { border-radius:1.5rem; }
+    .rounded-full { border-radius:999px; }
+    .shadow-sm { box-shadow:0 1px 2px rgb(17 24 39 / 8%); }
+    .overflow-hidden { overflow:hidden; }
+    .resize-none { resize:none; }
+    .sticky { position:sticky; }
+    .top-0 { top:0; }
+    .z-20 { z-index:20; }
+    .text-left { text-align:left; }
+    .text-center { text-align:center; }
+    .text-\[10px\] { font-size:.625rem; }
+    .text-\[11px\] { font-size:.6875rem; }
+    .text-xs { font-size:.75rem; line-height:1rem; }
+    .text-sm { font-size:.875rem; line-height:1.25rem; }
+    .text-base { font-size:1rem; line-height:1.5rem; }
+    .text-lg { font-size:1.125rem; line-height:1.75rem; }
+    .text-xl { font-size:1.25rem; line-height:1.75rem; }
+    .text-2xl { font-size:1.5rem; line-height:2rem; }
+    .text-3xl { font-size:1.875rem; line-height:2.25rem; }
+    .leading-5 { line-height:1.25rem; }
+    .leading-6 { line-height:1.5rem; }
+    .font-normal { font-weight:400; }
+    .font-medium { font-weight:500; }
+    .font-semibold { font-weight:600; }
+    .font-bold { font-weight:700; }
+    .font-extrabold { font-weight:800; }
+    .uppercase { text-transform:uppercase; }
+    .tracking-tight { letter-spacing:-.025em; }
+    .tracking-wide { letter-spacing:.025em; }
+    .tracking-wider { letter-spacing:.05em; }
+    .tracking-\[\.17em\] { letter-spacing:.17em; }
+    .tracking-\[\.18em\] { letter-spacing:.18em; }
+    .transition { transition:background-color .15s, transform .15s; }
+    .group:hover .group-hover\:translate-x-1 { transform:translateX(.25rem); }
+    @media (min-width:640px) {
+      .sm\:flex-row { flex-direction:row; }
+      .sm\:grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .sm\:ml-\[52px\] { margin-left:52px; }
+      .sm\:p-6 { padding:1.5rem; }
+      .sm\:p-7 { padding:1.75rem; }
+      .sm\:p-8 { padding:2rem; }
+      .sm\:px-6 { padding-inline:1.5rem; }
+      .sm\:py-10 { padding-block:2.5rem; }
+      .sm\:text-3xl { font-size:1.875rem; line-height:2.25rem; }
+    }
+    @media (min-width:1024px) {
+      .lg\:grid-cols-\[\.78fr_1\.22fr\] { grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); }
+      .lg\:grid-cols-\[\.8fr_1\.2fr\] { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+      .lg\:grid-cols-\[\.9fr_1\.1fr\] { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+      .lg\:px-8 { padding-inline:2rem; }
+    }
     .rate-grid > div { background:var(--yellow-tint); border:1px solid var(--yellow); border-radius:12px; padding:10px; }
     .mandi-price { color:var(--ink); font-weight:800; }
     .truck-details { margin-top:12px; padding:8px 12px; border-inline-start:3px solid var(--blue); border-radius:8px; background:var(--blue-tint); color:var(--ink); font-size:.75rem; font-weight:700; }
     input:not([type="radio"]), select, textarea { background:var(--white); color:var(--ink); }
     ::placeholder { color:var(--secondary); opacity:1; }
-    button:focus-visible, a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
-    *{scroll-behavior:smooth} body{background:var(--canvas)} .tab-btn[aria-selected="true"]{background:var(--green);color:var(--white);box-shadow:0 5px 14px rgb(17 24 39 / 14%)}.tab-panel{display:none}.tab-panel.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} input,select,textarea{outline:none} input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px var(--blue-tint)}.step-line{background:linear-gradient(90deg,var(--green) 0%,var(--green) 55%,var(--green-tint) 55%)}
+    :is(a, button, input, select, textarea):focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+    *{scroll-behavior:smooth} body{background:var(--canvas)} .tab-btn[aria-selected="true"]{background:var(--green);color:var(--ink);box-shadow:0 5px 14px rgb(17 24 39 / 14%)}.tab-panel{display:none}.tab-panel.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px var(--blue-tint)}.step-line{background:linear-gradient(90deg,var(--green) 0%,var(--green) 55%,var(--green-tint) 55%)}
     .login-overlay { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px; background:radial-gradient(ellipse at top left,var(--green-tint),transparent 65%),var(--canvas); box-sizing:border-box; }
     .login-card { width:min(100%,440px); box-sizing:border-box; padding:clamp(20px,5vw,36px); border:1px solid var(--green-tint); border-radius:24px; background:var(--white); box-shadow:0 18px 48px rgb(17 24 39 / 9%); }
     .login-brand { display:flex; gap:12px; align-items:center; margin-bottom:24px; color:var(--ink); }
@@ -58,7 +206,7 @@
     .role-question { margin:0 0 12px; color:var(--ink); font-size:1.125rem; font-weight:800; }
     .role-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .role-answers button { min-height:48px; padding:10px; border:1px solid var(--green-tint); border-radius:10px; background:var(--canvas); color:var(--ink); font-weight:800; cursor:pointer; }
-    .role-answers [data-answer="yes"] { border-color:var(--green); background:var(--green); color:var(--white); }
+    .role-answers [data-answer="yes"] { border-color:var(--green); background:var(--green); color:var(--ink); }
 
     body { margin:0; }
     [hidden] { display:none!important; }
@@ -108,12 +256,12 @@
     }
     .request-list { display:grid; gap:12px; }
     .input-status { border:1px solid currentColor; }
-    .input-status-listed { background:var(--yellow-tint); color:var(--yellow); }
-    .input-status-logistics { background:var(--blue-tint); color:var(--blue); }
-    .input-status-paid { background:var(--green-tint); color:var(--green); }
+    .input-status-listed { background:var(--yellow-tint); border-color:var(--yellow); color:var(--ink); }
+    .input-status-logistics { background:var(--blue-tint); border-color:var(--blue); color:var(--ink); }
+    .input-status-paid { background:var(--green-tint); border-color:var(--green); color:var(--ink); }
     .portal-tabs { display:flex; flex-wrap:wrap; gap:6px; }
     .portal-tabs button { flex:1 1 max-content; padding:10px 14px; border-radius:12px; font-weight:700; background:var(--canvas); color:var(--ink); }
-    .portal-tabs button[aria-selected="true"] { background:var(--green); color:var(--white); }
+    .portal-tabs button[aria-selected="true"] { background:var(--green); color:var(--ink); }
     .store-banner { padding:clamp(20px,4vw,42px); border-radius:24px; background:var(--green-tint); color:var(--ink); border:1px solid var(--green); }
     .store-banner h2 { font-size:clamp(1.5rem,4vw,2.25rem); font-weight:800; }
     .store-banner p { margin-top:6px; }
@@ -162,14 +310,14 @@
     #inputCheckout::backdrop { background:rgb(17 24 39 / 60%); }
     .checkout-card { box-sizing:border-box; width:min(100%,560px); max-height:90vh; max-height:90dvh; padding:clamp(16px,4vw,24px); overflow:auto; overscroll-behavior:contain; border-radius:18px; background:var(--white); }
     #toast { position:fixed; left:50%; bottom:20px; z-index:50; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--ink); color:var(--white); pointer-events:none; }
-    #toast.hidden { display:none; }
+    #toast:empty { padding:0; }
     #inputCheckout form { display:grid; gap:12px; }
     #inputCheckout input:not([type="radio"]) { width:100%; margin-top:5px; border:1px solid var(--green-tint); padding:11px; border-radius:10px; }
     @media(max-width:640px) { .market-header { position:static; } }
 
     #cartItems { display:grid; gap:8px; }
     .cart-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px; border:1px solid var(--green-tint); border-radius:12px; }
-    .cart-item [data-remove] { min-height:44px; padding:6px 10px; color:var(--green); font-weight:700; text-decoration:underline; }
+    .cart-item [data-remove] { min-height:44px; padding:6px 10px; color:var(--ink); font-weight:700; text-decoration:underline; }
     .cart-step,.address-fields,.payment-choices { display:grid; gap:12px; }
     .payment-choices label { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--green-tint); border-radius:10px; cursor:pointer; }
     .payment-choices input { accent-color:var(--green); }
@@ -331,7 +479,7 @@
       </section>
       <footer class="mt-10 flex flex-col justify-between gap-2 border-t palette-border py-5 text-xs ink-secondary sm:flex-row"><span>© 2025 KisanDirect demo • Made for the people who grow our food.</span><span>Fair prices. Direct connections. Stronger harvests.</span></footer>
     </main>
-    <div id="toast" data-rendered class="hidden" role="status"></div>
+    <div id="toast" data-rendered role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
 <main id="login-overlay" class="login-overlay" aria-labelledby="login-title">
   <section class="login-card">
@@ -341,12 +489,12 @@
     <div id="loginCredentials">
       <p class="mb-4 text-sm ink-secondary">Enter your 10-digit mobile number to continue.</p>
       <label for="kdPhoneInput">10-digit Mobile Number</label>
-      <input id="kdPhoneInput" class="login-field" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter 10-digit mobile number">
+      <input id="kdPhoneInput" class="login-field" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter 10-digit mobile number" aria-describedby="loginError">
       <button type="button" class="market-action mt-3 w-full" id="sendOtp">Send OTP</button>
       <div id="kdOtpWrap" class="mt-4" hidden>
         <p id="kdSmsText" data-rendered role="status" class="mb-3 rounded-xl surface-green p-3 text-sm font-semibold ink-primary"></p>
         <label for="kdOtpInput">Enter 4-digit OTP</label>
-        <input id="kdOtpInput" class="login-field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="Enter 4-digit OTP">
+        <input id="kdOtpInput" class="login-field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="Enter 4-digit OTP" aria-describedby="kdSmsText loginError">
         <button type="button" class="market-action mt-3 w-full" id="verifyOtp">Verify &amp; Continue</button>
       </div>
     </div>
@@ -445,6 +593,9 @@
 <script id="kd-i18n">
 (() => {
   const dictionary = {
+    "enter a phone number and a message like: name, village, 12 quintals cotton.": ["Enter a phone number and a message like: Name, Village, 12 Quintals Cotton.","ఫోన్ నంబరు, ఈ నమూనాలో సందేశం నమోదు చేయండి: పేరు, గ్రామం, 12 క్వింటాళ్ల పత్తి.","फ़ोन नंबर और ऐसा संदेश दर्ज करें: नाम, गाँव, 12 क्विंटल कपास।","ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು ಈ ಮಾದರಿಯ ಸಂದೇಶ ನಮೂದಿಸಿ: ಹೆಸರು, ಗ್ರಾಮ, 12 ಕ್ವಿಂಟಲ್ ಹತ್ತಿ.","தொலைபேசி எண்ணையும் இந்த வடிவில் செய்தியையும் உள்ளிடுங்கள்: பெயர், கிராமம், 12 குவிண்டால் பருத்தி.","फोन क्रमांक आणि असा संदेश भरा: नाव, गाव, 12 क्विंटल कापूस."],
+    "pickup request {id} received for {quantity} quintals of {crop} from {village}.": ["Pickup request {id} received for {quantity} quintals of {crop} from {village}.","{village} నుంచి {quantity} క్వింటాళ్ల {crop} సేకరణ అభ్యర్థన {id} అందింది.","{village} से {quantity} क्विंटल {crop} की उठान का अनुरोध {id} मिला।","{village} ನಿಂದ {quantity} ಕ್ವಿಂಟಲ್ {crop} ಸಂಗ್ರಹಣೆಯ ವಿನಂತಿ {id} ಸ್ವೀಕರಿಸಲಾಗಿದೆ.","{village} இலிருந்து {quantity} குவிண்டால் {crop} எடுப்பதற்கான கோரிக்கை {id} பெறப்பட்டது.","{village} येथून {quantity} क्विंटल {crop} उचलण्याची विनंती {id} मिळाली."],
+    "enter a name, village, crop, and positive quantity.": ["Enter a name, village, crop, and positive quantity.","పేరు, గ్రామం, పంట, సున్నా కంటే ఎక్కువ పరిమాణం నమోదు చేయండి.","नाम, गाँव, फ़सल और शून्य से अधिक मात्रा दर्ज करें।","ಹೆಸರು, ಗ್ರಾಮ, ಬೆಳೆ ಮತ್ತು ಸೊನ್ನೆಗಿಂತ ಹೆಚ್ಚಿನ ಪ್ರಮಾಣ ನಮೂದಿಸಿ.","பெயர், கிராமம், பயிர் மற்றும் பூஜ்ஜியத்தை விட அதிகமான அளவை உள்ளிடுங்கள்.","नाव, गाव, पीक आणि शून्यापेक्षा जास्त प्रमाण भरा."],
     "quick demo: farmer view": ["Quick Demo: Farmer View","త్వరిత ప్రదర్శన: రైతు ఖాతా","त्वरित डेमो: किसान खाता","ತ್ವರಿತ ಮಾದರಿ: ರೈತ ಖಾತೆ","விரைவு மாதிரி: விவசாயி கணக்கு","झटपट प्रात्यक्षिक: शेतकरी खाते"],
     "quick demo: buyer / mill view": ["Quick Demo: Buyer / Mill View","త్వరిత ప్రదర్శన: కొనుగోలుదారు / మిల్లు ఖాతా","त्वरित डेमो: खरीदार / मिल खाता","ತ್ವರಿತ ಮಾದರಿ: ಖರೀದಿದಾರ / ಗಿರಣಿ ಖಾತೆ","விரைவு மாதிரி: வாங்குபவர் / ஆலை கணக்கு","झटपट प्रात्यक्षिक: खरेदीदार / गिरणी खाते"],
     "switch demo role": ["Switch demo role","ప్రదర్శన పాత్రను మార్చండి","डेमो की भूमिका बदलें","ಮಾದರಿ ಪಾತ್ರವನ್ನು ಬದಲಿಸಿ","மாதிரிப் பாத்திரத்தை மாற்றவும்","प्रात्यक्षिकातील भूमिका बदला"],
@@ -1330,9 +1481,8 @@
     notice = {source, values};
     const box = $('#toast');
     box.textContent = t(source, values);
-    box.classList.remove('hidden');
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => box.classList.add('hidden'), 2800);
+    toast.timer = setTimeout(() => { notice = undefined; box.textContent = ''; }, 2800);
   }
   function loginText() {
     $('#phoneBadge').hidden = !session;
@@ -1368,6 +1518,9 @@
     farmerPhone = '';
     resetCart();
     $('#farmerForm').reset();
+    $('#smsForm').reset();
+    smsFeedback = undefined;
+    renderSmsFeedback();
     $('#orderFilter').value = 'all';
     $('#cropFilter').value = '';
     $('#villageFilter').value = '';
@@ -1620,7 +1773,36 @@
     $('#buyerOrders').innerHTML = shown.length ? shown.reverse().map(order => card(order, true)).join('') : empty('No orders in this view.');
   }
   $('#quickSms').addEventListener('click',()=>{ $('#smsText').value='Ramesh, Warangal, 12 Quintals Cotton';$('#smsForm [name="phone"]').value='9876543210';$('#smsText').focus() });
-  $('#smsForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const raw=d.get('message').trim();const match=raw.match(/^\s*([^,]+),\s*([^,]+),\s*(\d+(?:\.\d+)?)\s*(?:quintals?\s*)?(.+?)\s*$/i);const box=$('#smsFeedback');box.classList.remove('hidden','surface-notice','ink-primary','surface-highlight');if(!match){box.classList.add('surface-notice','ink-primary');box.textContent='We could not read that message. Use: Name, Village, 12 Quintals Cotton';return}const cropName=match[4].trim().toLowerCase();const aliases={Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};const crop=Object.keys(aliases).find(c=>aliases[c].some(a=>cropName.includes(a.toLowerCase())));if(!crop){box.classList.add('surface-notice','ink-primary');box.textContent='Crop not recognized. Please use Cotton, Kandulu or Mirchi.';return}const o=addOrder({name:match[1].trim(),village:match[2].trim(),quantity:match[3],crop:crop[0].toUpperCase()+crop.slice(1),phone:d.get('phone'),source:'sms'});box.classList.add('surface-highlight','ink-primary');box.innerHTML=`✓ Pickup request <strong>${esc(o.id)}</strong> received for ${esc(o.quantity)} quintals of ${esc(o.crop)} from ${esc(o.village)}. It is now visible to buyers.`;e.currentTarget.reset();toast('SMS received. New pickup order created.');});
+  let smsFeedback;
+  function renderSmsFeedback() {
+    const box = $('#smsFeedback');
+    if (!smsFeedback) {
+      box.classList.add('hidden');
+      box.textContent = '';
+      return;
+    }
+    box.classList.remove('hidden');
+    box.classList.toggle('surface-notice', !smsFeedback.order);
+    box.classList.toggle('surface-highlight', Boolean(smsFeedback.order));
+    box.classList.add('ink-primary');
+    const {key, order} = smsFeedback;
+    box.textContent = t(key, order && {...order, crop:t(order.crop), quantity:formatNumber(order.quantity)});
+  }
+  $('#smsForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (readSession()?.role !== 'farmer') return;
+    const data = new FormData(event.currentTarget);
+    const match = data.get('message').trim().match(/^\s*([^,]+),\s*([^,]+),\s*(\d+(?:\.\d+)?)\s*(?:quintals?\s*)?(.+?)\s*$/i);
+    const aliases = {Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};
+    const cropName = match?.[4].trim().toLowerCase();
+    const crop = cropName && Object.keys(aliases).find(name => aliases[name].some(alias => cropName.includes(alias)));
+    const order = crop && addOrder({name:match[1].trim(), village:match[2].trim(), crop,
+      quantity:match[3], phone:data.get('phone'), source:'sms'});
+    smsFeedback = order ? {key:'Pickup request {id} received for {quantity} quintals of {crop} from {village}.', order}
+      : {key:'Enter a phone number and a message like: Name, Village, 12 Quintals Cotton.'};
+    renderSmsFeedback();
+    if (order) event.currentTarget.reset();
+  });
   $('#orderFilter').addEventListener('change', renderBuyerOrders);
   $('#cropFilter').addEventListener('change', renderBuyerOrders);
   $('#villageFilter').addEventListener('input', renderBuyerOrders);
@@ -1772,9 +1954,9 @@
         <span class="product-price">${money(product.price)}</span>
         <p class="product-meta">${label(product.description)}</p>
         <div class="quantity">
-          <button type="button" data-delta="-1" aria-label="${label('Decrease quantity')}" ${quantityOf(product.id) === 1 ? 'disabled' : ''}>−</button>
+          <button type="button" data-delta="-1" aria-label="${label('Decrease quantity')} · ${label(product.name)}" ${quantityOf(product.id) === 1 ? 'disabled' : ''}>−</button>
           <output aria-live="polite">${quantityOf(product.id)}</output>
-          <button type="button" data-delta="1" aria-label="${label('Increase quantity')}" ${quantityOf(product.id) === 999 ? 'disabled' : ''}>+</button>
+          <button type="button" data-delta="1" aria-label="${label('Increase quantity')} · ${label(product.name)}" ${quantityOf(product.id) === 999 ? 'disabled' : ''}>+</button>
         </div>
         <button type="button" class="market-action" data-add-to-cart>${label('Add to Cart')}</button>
       </article>`).join('') : empty('No products match your search.');
@@ -2659,19 +2841,23 @@
   });
 
   function addOrder({name, village, crop, quantity, phone, source = 'app'}) {
+    const amount = Number(quantity);
+    if (!name || !village || !validPhone(phone) || !Object.hasOwn(mandiBaselines, crop) || !Number.isFinite(amount) || amount <= 0) return null;
     const id = 'KD-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
     refreshMandiRates();
-    const order = {id, name, village, crop, quantity:Number(quantity), price:mandiRates[crop].rate,
+    const order = {id, name, village, crop, quantity:amount, price:mandiRates[crop].rate,
       farmerPhone:phone, source, demo:Boolean(session?.demo), status:'open', createdAt:Date.now()};
     saveOrders([...readOrders(), order], order);
     return order;
   }
   $('#farmerForm').addEventListener('submit', event => {
     event.preventDefault();
-    if (!validPhone(farmerPhone)) { showLogin(true); return; }
+    const account = readSession();
+    if (account?.role !== 'farmer' || account.phone !== farmerPhone) return;
     const data = new FormData(event.currentTarget);
     const order = addOrder({name:data.get('name').trim(), village:data.get('village').trim(),
       crop:data.get('crop'), quantity:data.get('quantity'), phone:farmerPhone});
+    if (!order) { toast('Enter a name, village, crop, and positive quantity.'); return; }
     event.currentTarget.reset();
     renderEstimate();
     toast('{id} listed. Buyers can now see your harvest.', {id:order.id});
@@ -2709,6 +2895,7 @@
   });
   document.addEventListener('kd-language', () => {
     loginText();
+    renderSmsFeedback();
     renderProducts();
     renderCart();
     if (notice) $('#toast').textContent = t(notice.source, notice.values);

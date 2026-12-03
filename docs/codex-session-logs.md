@@ -1,6 +1,6 @@
 ﻿# Codex session record
 
-The starting checkout was `main` at `dbc4abb`, with a clean working tree. This record covers the current workspace session. Commit subjects establish repository history. Session metadata identifies a GPT-6-based Codex agent. Exact variant, reasoning effort, and a standalone Codex CLI invocation are unverified. The [lifecycle matrix](../CODEX_EVIDENCE_PACK.md) gives proposed replay settings.
+The earlier session below started on `main` at `dbc4abb`, with a clean working tree. Commit subjects establish repository history. Session metadata identifies a GPT-6-based Codex agent. Exact variant, reasoning effort, and a standalone Codex CLI invocation are unverified. The [lifecycle matrix](../CODEX_EVIDENCE_PACK.md) gives proposed replay settings.
 
 ## Observed Git history
 
@@ -55,3 +55,42 @@ PASS approved tokens for the five color families
 [CI](../.github/workflows/ci.yml) uses Node.js 20 on pushes to `main` and pull requests targeting `main`. It runs the same smoke command, including document structure and inline script syntax checks. This workspace run has no GitHub Actions result or Node 20 execution result.
 
 The headless check covers startup DOM and selected script errors. Visual layout, keyboard traversal, live role routing and logout, populated screens in all six languages, deadline boundaries, checkout retries, multi-tab behavior, live cloud synchronization, and GitHub Pages publication were outside this verification run. Translation assertions cover existing dictionary rows and interpolation tokens. Exhaustive UI string discovery and contrast measurement require separate checks.
+
+## Audit of b92ac20
+
+The starting checkout and local `origin/main` tracking ref were both `b92ac20ed74c068b9b0022374e933f7c0a41980d`. The initial worktree was clean. The audit output is a working-tree diff with no associated new commit. The remote tracking ref alone cannot establish the current server revision.
+
+The user prompt asked Codex to act as a principal engineer and submission auditor, inspect against the 30/25/20/15/10 rubric, verify eight stages, expand tests, review security and performance, update the evidence, preserve the submitted URLs, and present a plan before editing. It prohibited fabricated records and pushing without approval. The agent shared the plan before editing. It used workspace shell commands for source inspection, Git history, Node tests, a temporary static server and an isolated Edge browser, patch editing for tests and documentation, and read-only web lookup for the public Actions and Pages URLs. The web lookup could not access those endpoints. No external records were written by the browser suite because the test server blocked external page traffic.
+
+| Command or action | Observed result |
+| --- | --- |
+| `git status -sb`, `git rev-parse HEAD`, `git rev-parse origin/main`, `git log --all` | Clean starting tree, both local refs at the revision above. README and its history identify the Pages demo URL. The two other submitted URLs were not identified. |
+| `node --version` and Edge executable product version | Node `v26.13.1`, Edge `158.0.4370.45`. |
+| `node tests/smoke.test.js` | Baseline exit 0 with 12 groups. After edits, exit 0 with 13 groups, including exact deadlines and legacy and early timestamps for both workflows. |
+| `node --check tests/browser.test.js` and `git diff --check` | Exit 0. Git emitted line-ending conversion notices. |
+| PowerShell `$env:KD_BROWSER='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'; node tests/browser.test.js` | The sandboxed attempt could not start the debugger. The escalated final run exited 0 with the three groups below. |
+| Inspect `.github/workflows/ci.yml` | Read-only repository permissions and triggers for pushes and pull requests targeting `main`. Node 20 smoke job and Node 22 browser job on Ubuntu 24.04. Chrome is listed in that runner image. No hosted run was observed. [GitHub runner image](https://raw.githubusercontent.com/actions/runner-images/main/images/ubuntu/Ubuntu2404-Readme.md) |
+
+```text
+PASS OTP, keyboard activation, language gate, inert shell and both roles
+PASS cross-tab harvest and delivery, escaped listing, SMS validation and four checkout modes
+PASS populated role language switching, reload and logout
+```
+
+Browser assertions cover an empty cart and missing address data, checkout save failure with cart retention, a cart change during simulated UPI, completed buyer transitions, stale harvest actions, the paid KPI, an escaped name, and 360 px horizontal overflow on the selected populated tab for each role. They cover representative selector and validation strings, including SMS feedback across all six languages. Coverage remains partial for complete translation inventory, screen-reader behavior, manual tab traversal, visual and contrast parity without Tailwind, all mobile panels, corrupt-record recovery, actual cross-device synchronization, hosted CI, and deployment. The deadline tests exercise the scheduler function with controlled timestamps. Browser milestones were advanced through buyer actions.
+
+At the end of the initial audit, workspace metadata identified a GPT-6-based Codex agent. The user supplied the exact display configuration in the follow-up recorded below. Historical model comparisons, screenshots, and field feedback remain unavailable.
+
+## Final hardening pass
+
+The user reported the visible session configuration as **GPT-6.2-Sol via Codex CLI, with default reasoning effort**. Workspace metadata independently identifies the GPT-6 family. No CLI launch command, explicit effort override, or per-stage model switch was observed. The comparison of low, medium/default, and high effort is replay guidance. [Reasoning effort by task](../CODEX_EVIDENCE_PACK.md#reasoning-effort-by-task)
+
+The follow-up prompt requested inline offline styling, accessible focus and status announcements, an existing-solutions comparison, and a rerun of smoke, Edge, and diff checks without pushing. Codex inspected utility use, replaced remote styling with inline CSS and system fonts, edited accessibility attributes and focus rules, and extended the browser suite to measure desktop grid columns, mobile stacking, and input focus styles with external page resources blocked. It checked e-NAM and AGMARKNET primary sources before writing the comparison. [Existing solutions comparison](../README.md#existing-solutions-comparison)
+
+| Command | Observed result |
+| --- | --- |
+| `node tests/smoke.test.js` | Exit 0, all 13 groups passed. The palette check also verifies that Tailwind and Google Fonts URLs are absent from the page. |
+| `$env:KD_BROWSER='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'; node tests/browser.test.js` | Exit 0, all three groups passed on Edge `158.0.4370.45`. Earlier attempts exposed a failing focus assertion. The final run brought the farmer tab to the foreground and checked the focus ring after removing the blanket form-control outline suppression. |
+| `node --check tests/browser.test.js`, `git diff --check`, and `git -c core.safecrlf=false diff --no-index --check -- NUL tests/browser.test.js` | Exit 0 with no whitespace errors. The separate check covers the untracked browser test. |
+
+The verified layout is served from loopback with external requests blocked, at desktop and mobile widths. Hosted CI, the published Pages revision, full visual and assistive-technology testing, and offline navigation without a reachable static origin remain unverified. The checkout remains based on `b92ac20` with local edits and no new commit.

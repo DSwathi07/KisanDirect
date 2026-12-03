@@ -1,6 +1,6 @@
 ﻿# KisanDirect architecture
 
-`index.html` contains the HTML, CSS, dictionaries, catalog, controllers, and renderers. It runs on a static HTTP origin without a project build or application server. The current page loads Tailwind, Google Fonts, and Gun.js remotely. A previously loaded page can use local data when remote services fail. The generated install manifest does not cache the page for offline navigation.
+`index.html` contains the HTML, CSS, dictionaries, catalog, controllers, and renderers. It runs on a static HTTP origin without a project build or application server. Local utility rules and system fonts cover layout, typography, spacing, breakpoints, and interaction states. Local workflows run with external page requests blocked. Gun.js and REST still support optional remote sync. The generated install manifest does not cache the page for offline navigation.
 
 ## Account state machine
 
@@ -16,6 +16,8 @@ The full-screen gate hides and makes the application shell inert. A ten-digit ph
 | 3 | Paid (`paid`), `paidAt` | Paid (3), `paidAt` | 30 minutes after stage 2 |
 
 Harvest listings lock the displayed rate per quintal. Input checkout snapshots the cart and total, validates the delivery form, and writes the order before clearing the cart. Simulated online payment rechecks the phone and persisted cart after its delay.
+
+The harvest form and SMS simulator share a listing write boundary. It validates nonempty names and villages, ten-digit phone strings, known crops, and finite positive quantities. The SMS simulator requires a farmer session, retains the message on validation failure, and updates its inline feedback when the language changes.
 
 `advanceOrder` computes each deadline from the preceding milestone. `processFulfillment` reconciles on startup, every two seconds, on page show, and when the tab becomes visible. It catches up after throttling and records elapsed deadlines as epoch milliseconds. Buyer actions re-read the session and current record after reconciliation and require the expected stage before advancing one step. Early actions record the actual click time. The simulator assigns a truck or van at stage 1. Dates use Asia/Kolkata and the selected locale. The legacy schedule migration can recalculate a stage once for older accelerated records. `scheduleVersion` prevents eventual reprocessing of valid early milestones.
 
@@ -47,4 +49,10 @@ Canonical order keys take precedence. When absent, startup can copy `kd-orders`,
 
 The page uses text for stages and errors, inherited icon color, focus outlines, keyboard handlers for the gate and tabs, and responsive layouts. Palette assertions cover token values and literal hex usage. Visual contrast and keyboard flow require browser checks.
 
-`setKdLang` updates both selectors, the document language, static text, placeholders, and accessible names. The `kd-language` event triggers dynamic rendering. `kdText` interpolates values, and browser locale APIs format INR and quantities. The dictionary rows cover English, Telugu, Hindi, Kannada, Tamil, and Marathi. Some SMS simulator feedback remains hardcoded in English.
+`setKdLang` updates both selectors, the document language, static text, placeholders, and accessible names. The `kd-language` event triggers dynamic rendering. `kdText` interpolates values, and browser locale APIs format INR and quantities. The dictionary rows cover English, Telugu, Hindi, Kannada, Tamil, and Marathi. SMS feedback renders as text across language switches. The simulator's sample message uses English.
+
+## Performance and deployment
+
+Inline dictionaries, catalog, and CSS avoid separate application requests and runtime CSS generation. Gun subscriptions and the three-second REST reconciliation duplicate some synchronization work. The two-second fulfillment timer rereads shared storage and walks orders. Large histories and multiple signed-in tabs can amplify those costs. There are no measured timing or throughput budgets for this revision.
+
+Both CI jobs serve verification. GitHub Pages can serve the root `index.html` directly. Check the published revision, the console on the hosted origin, and cross-device sync independently of local browser results. The generated manifest supports install metadata. Offline navigation requires separate caching.

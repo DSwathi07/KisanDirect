@@ -3,7 +3,7 @@
 ## Architecture and scope
 
 - Keep the application in `index.html` using semantic HTML, inline CSS, and vanilla JavaScript with browser APIs. Require zero external runtime dependencies. Do not introduce packages, frameworks, CDNs, remote fonts, build tooling, or a backend.
-- The current page loads Tailwind, Google Fonts, and Gun.js. When removing those dependencies, translate the utility styles into local CSS, use system fonts, and verify core workflows on a static origin with network access disabled.
+- Keep the local utility styles and system fonts sufficient when external requests are blocked. Gun.js and REST are existing optional cross-device integrations. Verify core workflows on a static origin with external resources blocked.
 - Keep catalog IDs, crop values, payment modes, and workflow states stable across languages. Reuse existing translation, validation, state, and rendering functions. Escape user-provided values before interpolating them into HTML.
 - Read the newest stored record before mutating it. Check the active role, ownership where applicable, and expected state at the action handler. Keep transitions forward-only and re-render immediately after a local write. Reconcile cross-tab changes from storage events.
 - Preserve existing records, carts, and active sessions during changes to storage. Treat phone numbers and postal codes as strings. Keep OTP codes, payment credentials, and transient form errors out of persistent state. Use synthetic details in demos and evidence.
@@ -59,6 +59,7 @@ Keep language preferences and per-phone carts separate from these four records. 
 
 - [ ] Read `README.md` and `ARCHITECTURE.md`. Review the diff and keep it within the task scope.
 - [ ] Run `node tests/smoke.test.js` to check inline script syntax, both language selectors, 13 crops, 50 products, both workflows, the helpline, and palette tokens. Run `git diff --check` and review new files as well as tracked changes.
+- [ ] Run `node tests/browser.test.js` with Node.js 22 or later and `KD_BROWSER` set to a Chromium executable. The suite starts a static loopback origin, uses two tabs in a temporary profile, and blocks external page resources.
 - [ ] Parse every inline script and load the page from a static HTTP origin. Check the console, desktop and mobile layouts, keyboard flow, and offline styling for dependency changes.
 - [ ] Test the gate with an invalid phone, incorrect demo OTP, both role routes, reload, and logout. Confirm the hidden shell cannot receive focus.
 - [ ] Exercise all six languages on both roles, including dynamically rendered cards, validation errors, tab labels, payment modes, and large text at narrow widths.
@@ -69,5 +70,5 @@ Keep language preferences and per-phone carts separate from these four records. 
 
 ## CI and lifecycle evidence
 
-- The GitHub Actions workflow runs `node tests/smoke.test.js` under Node.js 20 on pushes to `main` and pull requests targeting `main`. The suite includes index integrity, inline script syntax, translation row parity and tokens, escaping, OTP rejection, and cart and shared order quantity checks.
+- The GitHub Actions workflow runs smoke tests under Node.js 20 and browser tests under Node.js 22 with the Ubuntu runner's Chrome on pushes to `main` and pull requests targeting `main`. The smoke suite includes exact scheduler deadlines and legacy timestamp coverage. Record browser run results separately from the broader manual checklist.
 - Record the observed repository revision, commands, outputs, and checks still pending in [the session record](docs/codex-session-logs.md). Link each lifecycle stage to evidence and treat the proposed Low, Medium, and High settings in [the evidence matrix](CODEX_EVIDENCE_PACK.md) as replay guidance. Report actual model, effort, hosted CI, or deployment results when session or run evidence establishes them.

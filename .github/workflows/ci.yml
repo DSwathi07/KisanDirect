@@ -19,3 +19,12 @@ jobs:
           node-version: '20'
       - name: Verify index.html integrity and run smoke tests
         run: node tests/smoke.test.js
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify browser workflows on a static origin
+        run: KD_BROWSER="$(command -v google-chrome)" node tests/browser.test.js

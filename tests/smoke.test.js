@@ -230,6 +230,41 @@ check('ordered four-stage harvest and input workflows', () => {
   ]);
 });
 
+check('fulfillment advances at exact deadlines and preserves early timestamps', () => {
+  const minute = 60_000;
+  const stageDelays = [0, 90 * minute, 1_440 * minute, 30 * minute];
+  const stageOffsets = stageDelays.map((_, step) => stageDelays.slice(0, step + 1).reduce((sum, value) => sum + value, 0));
+  const start = 1_750_000_000_000;
+  const stageTimes = ['createdAt', 'assignedAt', 'pickedUpAt', 'paidAt'];
+  const deliveryTimes = ['createdAt', 'dispatchedAt', 'deliveredAt', 'paidAt'];
+  const advanceOrder = runInNewContext(readFunction('advanceOrder') + '\nadvanceOrder', {
+    minute, stageDelays, stageOffsets, stageTimes, deliveryTimes,
+    assignVehicle: (type, _order, assignedAt) => ({ vehicle: type, driver: 'Test Driver', assignedAt }),
+  });
+  for (const [type, timestamps] of [['truck', stageTimes], ['van', deliveryTimes]]) {
+    let order = { createdAt: start };
+    for (let step = 1; step < timestamps.length; step++) {
+      const deadline = start + stageOffsets[step];
+      const before = advanceOrder(order, step - 1, type, deadline - 1);
+      assert.equal(before.step, step - 1);
+      assert.equal(before.order[timestamps[step]], undefined);
+      const reached = advanceOrder(before.order, before.step, type, deadline);
+      assert.equal(reached.step, step);
+      assert.equal(reached.order[timestamps[step]], deadline);
+      assert.equal(reached.order.assignment.assignedAt, start + stageOffsets[1]);
+      order = reached.order;
+    }
+    const legacy = { created: start, [timestamps[1]]: start + minute, [timestamps[2]]: start + 2 * minute };
+    const migrated = advanceOrder(legacy, 2, type, start + 3 * minute);
+    assert.equal(migrated.step, 0);
+    assert.equal(migrated.order.createdAt, start);
+    assert.equal(migrated.order[timestamps[1]], undefined);
+    const early = { createdAt: start, scheduleVersion: 1, [timestamps[1]]: start + minute, [timestamps[2]]: start + 2 * minute, paidAt: start + 3 * minute };
+    const afterReload = advanceOrder(JSON.parse(JSON.stringify(early)), 3, type, start + stageOffsets[3]);
+    for (const time of timestamps) assert.equal(afterReload.order[time], early[time]);
+  }
+});
+
 check('visible and dialable 1800-180-1551 helpline', () => {
   const anchor = html.match(/<a\b[^>]*\bid="kdHelplineBadge"[^>]*>([\s\S]*?)<\/a>/i);
   assert.ok(anchor, 'Missing farmer support link');
@@ -238,6 +273,7 @@ check('visible and dialable 1800-180-1551 helpline', () => {
 });
 
 check('approved tokens for the five color families', () => {
+  assert.doesNotMatch(html, /cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/);
   const palette = {
     white: '#FFFFFF',
     canvas: '#F0FDF4', 'green-tint': '#DCFCE7', green: '#16A34A',
