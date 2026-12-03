@@ -13,14 +13,14 @@ Farmers can face unclear crop prices, multiple intermediaries, and separate trip
 | Solution | Established workflow | KisanDirect's demo focus |
 | --- | --- | --- |
 | e-NAM | Connects participating physical mandis through a national electronic trading network. [Official e-NAM FAQ](https://enam.gov.in/resources/faqs-of-enam) | Walks a farmer and a mill buyer through a direct listing and pickup workflow with estimated payout. |
-| AGMARKNET | Collects and publishes mandi arrivals and price data. [Official AGMARKNET data-entry guide](https://www.agmarknet.gov.in/DailyDataEntry/Docs/SOP_DEO.pdf#page=7) | Shows illustrative rates during listing and locks the rate into the demo order. |
+| AGMARKNET | Collects and publishes mandi arrivals and price data. [Official AGMARKNET data-entry guide](https://www.agmarknet.gov.in/DailyDataEntry/Docs/SOP_DEO.pdf#page=7) | Shows daily estimates with optional same-day AGMARKNET quotes and locks the displayed rate into the demo order. |
 | Traditional local mandis | Physical market yards facilitate local produce sales and trader participation. [Official e-NAM overview of APMC yards](https://enam.gov.in/stakeholders-Involved/Apmcs) | Brings harvest tracking and farm-input ordering into one six-language browser interface. |
 
-KisanDirect demonstrates these two linked workflows using simulated rates, logistics, and payments. Farmer adoption, costs, and time savings remain unmeasured.
+KisanDirect demonstrates these two linked workflows using estimated rates by default and simulated logistics and payments. Farmer adoption, costs, and time savings remain unmeasured.
 
 ## Key features
 
-1. **Direct harvest listings.** Farmers list crops in quintals, see daily mill procurement rates for all 13 supported crops, and get an estimated payout before posting. Buyers can update the day’s rates and filter listings by crop, village, and status.
+1. **Direct harvest listings.** Farmers list crops in quintals, see daily mill procurement rates for 14 crops, and get an estimated payout before posting. The desktop grid shows two rows of seven, with Turmeric starting row two. Sunflower has a demo baseline of ₹6,850 per quintal. Buyers can update the day’s rates and filter listings by crop, village, and status.
 2. **50-item agri-input storefront.** Search or browse five categories with ten products each: Seeds, Fertilizers, Crop Protection, Irrigation & Pipes, and Farm Tools. Product cards show pack sizes and prices. Checkout demonstrates UPI, net banking, wallets, and cash on delivery.
 3. **Four-stage pickup and delivery tracking.** Farmer and buyer views share order milestones. The demo schedules assignment or dispatch after 90 minutes, pickup or delivery 24 hours later, and payment confirmation 30 minutes after that. Buyers can advance each active stage early.
 4. **Six languages and farmer support.** The app supports English, Telugu (తెలుగు), Hindi (हिन्दी), Kannada (ಕನ್ನಡ), Tamil (தமிழ்), and Marathi (मराठी). The toll-free Kisan Call Centre number, **1800-180-1551**, is always visible in the Farmer Account. The call centre lists staffed hours of **6:00 a.m.–10:00 p.m. daily**. [Official Kisan Call Centre information](https://dackkms.gov.in/account/aboutus.aspx)
@@ -32,7 +32,13 @@ KisanDirect demonstrates these two linked workflows using simulated rates, logis
 | Harvest pickup | Listed → Assigned → Picked Up → Paid | `Assign truck`, `Confirm pickup`, `Release payment` |
 | Input delivery | Order Placed → Dispatched → Delivered → Paid | `Dispatch order`, `Confirm delivery`, `Confirm payment` |
 
-The OTP appears on screen. The SMS form parses a sample message in the browser and creates a listing. Rates are illustrative estimates or demo buyer entries. The tracker assigns a demo vehicle and advances demo milestones. UPI, net banking, wallets, and cash on delivery record a payment choice and simulated confirmation. Use synthetic details in both roles.
+The OTP appears on screen. The SMS form parses a sample message in the browser and creates a listing. The tracker assigns a demo vehicle and advances demo milestones. UPI, net banking, wallets, and cash on delivery record a payment choice and simulated confirmation. Use synthetic details in both roles.
+
+### Daily mandi rates
+
+The badge shows the active India market date. Each crop’s baseline and the Asia/Kolkata calendar date generate a repeatable estimate. Percentage changes compare the displayed rate with yesterday’s estimate. Buyer overrides apply to the chosen crop and date. Listings retain the rate at posting.
+
+Live AGMARKNET rates are optional. To enable them for an origin, set the browser’s `localStorage` key `kd-agmarknet-url` to an HTTPS AGMARKNET JSON feed URL with browser CORS access. The URL can include `{date}` for the active `YYYY-MM-DD` date. Use a public feed or a browser-safe URL, since browser settings are visible to the user. The response must contain a `records` array with `commodity`, `arrival_date` (`DD/MM/YYYY` or `YYYY-MM-DD`), and `modal_price` (INR per quintal). The app takes the median of valid same-day quotes for each matched crop and labels those rates AGMARKNET. Buyer overrides take precedence. Estimates render immediately and cover unmatched crops, offline operation, and failed or timed-out requests. Remove the setting to disable the feed. [Official AGMARKNET mandi dataset](https://data.gov.in/catalog/current-daily-price-of-various-commodities-various-markets-mandi)
 
 ## Tech stack
 

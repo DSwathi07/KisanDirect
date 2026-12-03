@@ -49,7 +49,7 @@ Use the following contract when changing persistence. The running page uses cano
 | `kisandirect_orders` | Array of harvest records with `id`, `name`, `village`, `crop`, numeric `quantity` in quintals, numeric `price` in INR per quintal, `farmerPhone`, `source`, `status`, and `createdAt`. Status values are `open`, `truck`, `pickup`, `paid`. Preserve vehicle assignment and reached milestone timestamps. | `kd-orders` |
 | `kisandirect_input_orders` | Object keyed by order ID. Each order holds `id`, `farmerPhone`, `address`, item snapshots in `items`, numeric `totalAmount`, `paymentMethod`, `status`, `createdAt`, and integer `step` from 0 to 3. Preserve van assignment and reached milestone timestamps. | One JSON record per `kd-input-order:<id>` |
 | `kisandirect_session` | Object with verified demo `role` (`farmer` or `buyer`) and 10-digit string `phone`. Absence means signed out. | `userRole` plus `farmerPhone` or `userPhone` |
-| `kisandirect_rates` | Optional cache object with `date` in `YYYY-MM-DD` for Asia/Kolkata and `rates` keyed by crop ID with numeric INR-per-quintal values. Recompute stale or invalid data. Preserve the price locked into each listing. | Derived in memory |
+| `kisandirect_rates` | Object keyed by `YYYY-MM-DD:Crop_ID`, holding buyer rate records with `id`, `day` in Asia/Kolkata, `crop`, numeric INR-per-quintal `rate`, and `updatedAt`. Daily estimates and optional live quotes stay in memory. Preserve the price locked into each listing. | Per-rate `kd-rate:<id>` records |
 
 Store `createdAt`, `assignedAt`, `pickedUpAt`, and `paidAt` as epoch milliseconds. Persist milestone timestamps once reached. Derive future dates from the prior milestone and the 90-minute, 24-hour, and 30-minute intervals. Format dates for the chosen locale in Asia/Kolkata. Preserve `scheduleVersion` and early confirmation timestamps across reloads. The migration of older demo timings is a deliberate exception to forward-only status progression.
 
@@ -58,8 +58,9 @@ Keep language preferences and per-phone carts separate from these four records. 
 ## Verification before handoff
 
 - [ ] Read `README.md` and `ARCHITECTURE.md`. Review the diff and keep it within the task scope.
-- [ ] Run `node tests/smoke.test.js` to check inline script syntax, both language selectors, 13 crops, 50 products, both workflows, the helpline, and palette tokens. Run `git diff --check` and review new files as well as tracked changes.
+- [ ] Run `node tests/smoke.test.js` to check inline script syntax, both language selectors, 14 crops, date-based rates, 50 products, both workflows, the helpline, and palette tokens. Run `git diff --check` and review new files as well as tracked changes.
 - [ ] Run `node tests/browser.test.js` with Node.js 22 or later and `KD_BROWSER` set to a Chromium executable. The suite starts a static loopback origin, uses two tabs in a temporary profile, and blocks external page resources.
+- [ ] Verify the rate grid at all four breakpoints, date rollover in Asia/Kolkata, blocked-feed fallback, same-day AGMARKNET fixture quotes, and cross-tab buyer overrides.
 - [ ] Parse every inline script and load the page from a static HTTP origin. Check the console, desktop and mobile layouts, keyboard flow, and offline styling for dependency changes.
 - [ ] Test the gate with an invalid phone, incorrect demo OTP, both role routes, reload, and logout. Confirm the hidden shell cannot receive focus.
 - [ ] Exercise all six languages on both roles, including dynamically rendered cards, validation errors, tab labels, payment modes, and large text at narrow widths.

@@ -212,8 +212,12 @@ async function checkout(mode) {
     localStorage.setItem(cartKey, cart);
   }
   $('#confirmInputOrder').click();
-  for (let attempt = 0; attempt < 40 && count() === previous; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
-  check(count() === previous + 1 && !$('#inputCheckout').open, `${mode} did not save and close`);
+  const paymentDeadline = performance.now() + 7000;
+  while ($('#confirmInputOrder').disabled && $('#inputCheckout').open && performance.now() < paymentDeadline) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  check(count() === previous + 1 && !$('#inputCheckout').open,
+    `${mode} did not save and close (${$('#checkoutError').textContent || 'no checkout error'})`);
   check(!Object.values(localStorage).some(value => value.includes('synthetic@upi')), 'UPI ID persisted');
 }
 
@@ -248,7 +252,7 @@ async function main() {
     await buyer.run(signIn, 'buyer', '0000000002', false);
     await farmer.send('Page.bringToFront');
     const layout = await farmer.run(() => {
-      const grid = document.querySelector('#farmer-panel .grid');
+      const grid = document.querySelector('#farmer-panel [class*="lg:grid-cols-["]');
       const name = document.querySelector('#farmerForm [name="name"]');
       name.focus();
       const style = getComputedStyle(grid);
@@ -257,6 +261,78 @@ async function main() {
     });
     assert.deepEqual(layout, { display: 'grid', columns: 2, outline: 'solid', width: '3px' }, 'Offline desktop layout and input focus ring');
     console.log('PASS OTP, keyboard activation, language gate, inert shell and both roles');
+    for (const [tab, role] of [[farmer, 'farmer'], [buyer, 'buyer']]) {
+      for (const [width, columns] of [[1280, 7], [800, 4], [650, 3], [360, 2]]) {
+        await tab.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        assert.deepEqual(await tab.run(role => {
+          const grid = document.querySelector(`#${role}Rates`);
+          return [grid.children.length, grid.children[7].querySelector('dt').textContent,
+            getComputedStyle(grid).gridTemplateColumns.split(' ').length];
+        }, role), [14, 'Turmeric', columns]);
+      }
+      await tab.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    }
+    await farmer.run(async () => {
+      const grid = document.querySelector('#farmerRates');
+      const badge = grid.parentElement.querySelector('[data-market-date]');
+      const originalDay = badge.dateTime;
+      const initial = grid.textContent;
+      const configured = 'https://market.example.test/records?date={date}';
+      localStorage.setItem('kd-agmarknet-url', configured);
+      window.dispatchEvent(new Event('focus'));
+      await new Promise(resolve => setTimeout(resolve, 100));
+      if (grid.textContent !== initial || !badge.textContent) throw new Error('Blocked feed changed the offline rates');
+
+      const RealDate = window.Date;
+      const realFetch = window.fetch;
+      const nextDay = new RealDate(RealDate.parse(originalDay) + 86400000).toISOString().slice(0, 10);
+      let respond;
+      window.fetch = (url, options) => {
+        if (url.hostname !== 'market.example.test') return realFetch(url, options);
+        if (url.searchParams.get('date') !== nextDay) throw new Error('Incorrect feed date');
+        return new Promise(resolve => { respond = resolve; });
+      };
+      try {
+        window.Date = class extends RealDate {
+          constructor(...args) { super(...(args.length ? args : [`${nextDay}T00:00:00+05:30`])); }
+        };
+        window.dispatchEvent(new Event('focus'));
+        if (badge.dateTime !== nextDay || grid.textContent === initial || !respond) throw new Error('Rates did not render on rollover while the feed was pending');
+        respond({ ok: true, json: async () => ({ records: [
+          { commodity: 'Sunflower', arrival_date: nextDay, modal_price: '7123' },
+          { commodity: 'Cotton', arrival_date: originalDay, modal_price: '123' },
+        ] }) });
+        for (let attempt = 0; attempt < 20 && !grid.lastElementChild.textContent.includes('AGMARKNET'); attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+        if (!grid.lastElementChild.textContent.includes('7,123') || grid.firstElementChild.textContent.includes('AGMARKNET')) throw new Error('Live rate merge failed');
+      } finally {
+        window.fetch = realFetch;
+        window.Date = RealDate;
+        localStorage.removeItem('kd-agmarknet-url');
+        window.dispatchEvent(new Event('focus'));
+      }
+      const cropLabels = new Set();
+      for (const language of ['en', 'te', 'hi', 'kn', 'ta', 'mr']) {
+        window.setKdLang(language);
+        cropLabels.add(grid.lastElementChild.querySelector('dt').textContent);
+      }
+      window.setKdLang('en');
+      if (cropLabels.size !== 6) throw new Error('Sunflower is missing translations');
+    });
+    await buyer.run(() => {
+      const form = document.querySelector('#millRateForm');
+      form.elements.crop.value = 'Sunflower';
+      form.elements.rate.value = '7011';
+      form.requestSubmit();
+      if (!document.querySelector('#buyerRates').lastElementChild.textContent.includes('7,011')) throw new Error('Buyer override did not render immediately');
+    });
+    assert.ok(await farmer.run(async () => {
+      const card = () => document.querySelector('#farmerRates').lastElementChild.textContent;
+      for (let attempt = 0; attempt < 40 && !card().includes('7,011'); attempt++) await new Promise(resolve => setTimeout(resolve, 50));
+      return card().includes('7,011');
+    }), 'Buyer override did not reach farmer tab');
+    console.log('PASS responsive 14-crop grid, market date rollover, blocked and fixture live feed, translations and cross-tab override');
     await farmer.run(() => {
       document.querySelector('#call-tab').click();
       const sms = document.querySelector('#smsForm');
@@ -318,7 +394,8 @@ async function main() {
         const labels = new Set();
         const buyer = !document.querySelector('#partnerTabs').hidden;
         document.querySelector(buyer ? '#buyer-tab' : '#farmer-tab').click();
-        const grid = document.querySelector(buyer ? '#buyer-panel [class*="lg:grid-cols"]' : '#farmer-panel [class*="lg:grid-cols"]');
+        const panel = buyer ? '#buyer-panel' : '#farmer-panel';
+        const grid = document.querySelector(`${panel} [class*="lg:grid-cols-["]`);
         if (getComputedStyle(grid).gridTemplateColumns.split(' ').length !== 1) throw new Error('Mobile grid did not stack');
         document.querySelector(buyer ? '#delivery-tab' : '#store-tab').click();
         for (const language of ['en', 'te', 'hi', 'kn', 'ta', 'mr']) {

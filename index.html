@@ -50,6 +50,7 @@
     .block { display:block; }
     .flex { display:flex; }
     .grid { display:grid; }
+    .grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .hidden { display:none; }
     .flex-col { flex-direction:column; }
     .flex-wrap { flex-wrap:wrap; }
@@ -178,7 +179,11 @@
       .sm\:py-10 { padding-block:2.5rem; }
       .sm\:text-3xl { font-size:1.875rem; line-height:2.25rem; }
     }
+    @media (min-width:768px) {
+      .md\:grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    }
     @media (min-width:1024px) {
+      .lg\:grid-cols-7 { grid-template-columns:repeat(7,minmax(0,1fr)); }
       .lg\:grid-cols-\[\.78fr_1\.22fr\] { grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); }
       .lg\:grid-cols-\[\.8fr_1\.2fr\] { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
       .lg\:grid-cols-\[\.9fr_1\.1fr\] { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
@@ -202,7 +207,8 @@
     .quick-demo { display:grid; gap:8px; margin-top:16px; padding-top:16px; border-top:1px solid var(--green-tint); }
     .secondary-action { min-height:44px; padding:8px 12px; border:1px solid var(--blue); border-radius:10px; background:var(--blue-tint); color:var(--ink); font-weight:700; overflow-wrap:anywhere; }
     .login-field { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--green-tint); border-radius:10px; background:var(--white); }
-    .rate-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr)); gap:12px; }
+    .rate-grid { gap:12px; overflow-wrap:anywhere; }
+    .market-date { padding:4px 10px; border-radius:999px; background:var(--blue-tint); color:var(--ink); }
     .role-question { margin:0 0 12px; color:var(--ink); font-size:1.125rem; font-weight:800; }
     .role-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .role-answers button { min-height:48px; padding:10px; border:1px solid var(--green-tint); border-radius:10px; background:var(--canvas); color:var(--ink); font-weight:800; cursor:pointer; }
@@ -387,17 +393,21 @@
       <section class="tab-panel active" id="farmer-panel" tabindex="0" role="tabpanel" aria-labelledby="farmer-tab">
         <div class="store-banner mb-6"><h2>Sell your harvest directly</h2><p>Share your crop details. Nearby buyers can arrange the pickup.</p></div>
         <section class="rounded-2xl border palette-border surface-white p-5 shadow-sm mb-6" aria-labelledby="farmerRateTitle">
-          <h2 id="farmerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="farmerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
+            <time class="market-date text-xs font-semibold" data-market-date data-rendered></time>
+          </div>
           <p class="mb-3 text-sm ink-secondary">(₹ per quintal)</p>
-          <dl id="farmerRates" data-rendered class="rate-grid"></dl>
-          <p class="mt-3 text-xs ink-secondary">Simulated daily mandi rates and demand trends</p>
+          <dl id="farmerRates" data-rendered class="rate-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7"></dl>
+          <p class="mt-3 text-xs ink-secondary">Rates are simulated unless marked AGMARKNET.</p>
+          <p class="text-xs ink-secondary">Change from yesterday's estimate</p>
         </section>
         <div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
           <div class="rounded-3xl border palette-border surface-white p-5 palette-shadow sm:p-7">
             <div class="mb-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl surface-green text-lg"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span><div><h3 class="font-display text-lg font-extrabold">List your produce</h3><p class="text-xs ink-secondary">Takes less than a minute</p></div></div>
             <form id="farmerForm" class="space-y-4">
               <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Farmer name">Farmer name<input required name="name" placeholder="e.g. Ramesh Kumar" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label><label class="block text-sm font-semibold" data-i18n="Village">Village<input required name="village" placeholder="e.g. Warangal" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
-              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Crop">Crop<select name="crop" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"><option value="Cotton">Cotton</option><option value="Red Gram">Red Gram</option><option value="Chilli">Chilli</option><option value="Paddy">Paddy</option><option value="Chickpea">Chickpea</option><option value="Maize">Maize</option><option value="Groundnut">Groundnut</option><option value="Turmeric">Turmeric</option><option value="Green Gram">Green Gram</option><option value="Black Gram">Black Gram</option><option value="Soybean">Soybean</option><option value="Bengal Gram">Bengal Gram</option><option value="Wheat">Wheat</option></select></label><label class="block text-sm font-semibold" data-i18n="Quantity (quintals)">Quantity (quintals)<input required name="quantity" type="number" min="0.01" step="0.01" placeholder="e.g. 12" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
+              <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold" data-i18n="Crop">Crop<select name="crop" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"><option value="Cotton">Cotton</option><option value="Red Gram">Red Gram</option><option value="Chilli">Chilli</option><option value="Paddy">Paddy</option><option value="Chickpea">Chickpea</option><option value="Maize">Maize</option><option value="Groundnut">Groundnut</option><option value="Turmeric">Turmeric</option><option value="Green Gram">Green Gram</option><option value="Black Gram">Black Gram</option><option value="Soybean">Soybean</option><option value="Bengal Gram">Bengal Gram</option><option value="Wheat">Wheat</option><option value="Sunflower">Sunflower</option></select></label><label class="block text-sm font-semibold" data-i18n="Quantity (quintals)">Quantity (quintals)<input required name="quantity" type="number" min="0.01" step="0.01" placeholder="e.g. 12" class="mt-1.5 w-full rounded-xl border palette-border surface-white px-3.5 py-3 text-sm font-normal"></label></div>
               <section class="rounded-2xl border palette-border surface-green p-4" aria-labelledby="aiEstimateTitle">
                 <h4 id="aiEstimateTitle" class="font-extrabold ink-primary">Fair Price &amp; Payout Estimate</h4>
                 <p id="aiEstimateRate" data-rendered class="mt-2 text-sm ink-secondary"></p>
@@ -428,15 +438,19 @@
           <article class="rounded-2xl border palette-border surface-white p-5 shadow-sm"><h2 class="text-sm font-medium ink-secondary">Active Agri-Input Deliveries</h2><p id="statDeliveries" data-rendered class="mt-2 font-display text-3xl font-extrabold">0</p></article>
         </div>
         <section class="rounded-2xl border palette-border surface-white p-5 shadow-sm mb-6" aria-labelledby="buyerRateTitle">
-          <h2 id="buyerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="buyerRateTitle" class="market-heading">Today's Mill Procurement Rates</h2>
+            <time class="market-date text-xs font-semibold" data-market-date data-rendered></time>
+          </div>
           <p class="mb-3 text-sm ink-secondary">(₹ per quintal)</p>
-          <dl id="buyerRates" data-rendered class="rate-grid"></dl>
+          <dl id="buyerRates" data-rendered class="rate-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7"></dl>
           <form id="millRateForm" class="flex flex-wrap items-end gap-3 mt-3">
             <select name="crop" class="login-field" aria-label="Crop" required data-rendered></select>
             <label>Rate per quintal<input class="login-field" name="rate" type="number" min="1" max="1000000" step="1" required></label>
             <button type="submit" class="market-action">Update mill rate</button>
           </form>
-          <p class="mt-3 text-xs ink-secondary">Simulated daily mandi rates and demand trends</p>
+          <p class="mt-3 text-xs ink-secondary">Rates are simulated unless marked AGMARKNET.</p>
+          <p class="text-xs ink-secondary">Change from yesterday's estimate</p>
         </section>
       </section>
 
@@ -704,7 +718,7 @@
     "today's mandi rate: {rate} per quintal": ["Today's mandi rate: {rate} per quintal","నేటి మండీ ధర: క్వింటాల్‌కు {rate}","आज की मंडी दर: {rate} प्रति क्विंटल","ಇಂದಿನ ಮಂಡಿ ದರ: ಕ್ವಿಂಟಲ್‌ಗೆ {rate}","இன்றைய மண்டி விலை: குவிண்டாலுக்கு {rate}","आजचा मंडी दर: प्रति क्विंटल {rate}"],
     "estimated payout: {payout}": ["Estimated payout: {payout}","అంచనా చెల్లింపు: {payout}","अनुमानित भुगतान: {payout}","ಅಂದಾಜು ಪಾವತಿ: {payout}","மதிப்பிடப்பட்ட தொகை: {payout}","अंदाजित देय रक्कम: {payout}"],
     "enter quintals to estimate your payout.": ["Enter quintals to estimate your payout.","చెల్లింపు అంచనా కోసం క్వింటాళ్లను నమోదు చేయండి.","भुगतान का अनुमान पाने के लिए क्विंटल भरें।","ಪಾವತಿ ಅಂದಾಜಿಗಾಗಿ ಕ್ವಿಂಟಲ್ ಪ್ರಮಾಣ ನಮೂದಿಸಿ.","தொகையை மதிப்பிட குவிண்டால் அளவை உள்ளிடுங்கள்.","देय रकमेच्या अंदाजासाठी क्विंटल भरा."],
-    "simulated daily mandi rates and demand trends": ["Simulated daily mandi rates and demand trends","నమూనా రోజువారీ మండీ ధరలు, డిమాండ్ ధోరణులు","सिम्युलेटेड दैनिक मंडी दरें और मांग के रुझान","ಅನುಕರಿಸಿದ ದೈನಂದಿನ ಮಂಡಿ ದರಗಳು ಮತ್ತು ಬೇಡಿಕೆ ಪ್ರವೃತ್ತಿಗಳು","உருவகப்படுத்தப்பட்ட தினசரி மண்டி விலைகளும் தேவைப் போக்குகளும்","अनुकरण केलेले दैनिक मंडी दर आणि मागणीचे कल"],
+    "rates are simulated unless marked agmarknet.": ["Rates are simulated unless marked AGMARKNET.","AGMARKNET గుర్తు లేని ధరలు నమూనా ధరలు.","AGMARKNET चिह्न वाली दरों को छोड़कर बाकी दरें सिम्युलेटेड हैं।","AGMARKNET ಗುರುತು ಇಲ್ಲದ ದರಗಳು ಅನುಕರಿಸಿದ ದರಗಳು.","AGMARKNET என்று குறிக்கப்படாத விலைகள் உருவகப்படுத்தப்பட்டவை.","AGMARKNET चिन्ह नसलेले दर प्रात्यक्षिकासाठी आहेत."],
     "high demand": ["High demand","అధిక డిమాండ్","अधिक मांग","ಹೆಚ್ಚಿನ ಬೇಡಿಕೆ","அதிக தேவை","जास्त मागणी"],
     "steady demand": ["Steady demand","స్థిరమైన డిమాండ్","स्थिर मांग","ಸ್ಥಿರ ಬೇಡಿಕೆ","நிலையான தேவை","स्थिर मागणी"],
     "lower demand": ["Lower demand","తక్కువ డిమాండ్","कम मांग","ಕಡಿಮೆ ಬೇಡಿಕೆ","குறைந்த தேவை","कमी मागणी"],
@@ -873,6 +887,9 @@
     "maize": ["Maize","మొక్కజొన్న","मक्का","ಮೆಕ್ಕೆಜೋಳ","மக்காச்சோளம்","मका"],
     "groundnut": ["Groundnut","వేరుశనగ","मूंगफली","ಕಡಲೆಕಾಯಿ","நிலக்கடலை","भुईமूग"],
     "turmeric": ["Turmeric","పసుపు","हल्दी","ಅರಿಶಿನ","மஞ்சள்","हळद"],
+    "sunflower": ["Sunflower","పొద్దుతిరుగుడు","सूरजमुखी","ಸೂರ್ಯಕಾಂತಿ","சூரியகாந்தி","सूर्यफूल"],
+    "agmarknet rate": ["AGMARKNET rate","AGMARKNET ధర","AGMARKNET दर","AGMARKNET ದರ","AGMARKNET விலை","AGMARKNET दर"],
+    "change from yesterday's estimate": ["Change from yesterday's estimate","నిన్నటి అంచనాతో పోలిస్తే మార్పు","कल के अनुमान से बदलाव","ನಿನ್ನೆಯ ಅಂದಾಜಿನಿಂದ ಬದಲಾವಣೆ","நேற்றைய மதிப்பீட்டிலிருந்து மாற்றம்","कालच्या अंदाजापासून बदल"],
     "green gram": ["Green Gram","పెసలు","मूंग","ಹೆಸರುಕಾಳು","பச்சைப்பயறு","मूग"],
     "black gram": ["Black Gram","మినుములు","उड़द","ಉದ್ದು","உளுந்து","उडीद"],
     "qtl": ["qtl","క్వింటాళ్లు","क्विंटल","ಕ್ವಿಂಟಲ್","குவிண்டால்","क्विंटल"],
@@ -1356,11 +1373,13 @@
   const rateDateFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'});
   const mandiBaselines = {Cotton:7400, Paddy:2460, 'Red Gram':7600, Chilli:15100, Maize:2380,
     Chickpea:5700, Groundnut:6600, Turmeric:12400, 'Green Gram':7900, 'Black Gram':7500,
-    Soybean:4900, 'Bengal Gram':5650, Wheat:2550};
+    Soybean:4900, 'Bengal Gram':5650, Wheat:2550, Sunflower:6850};
   const harvestFields = $('#farmerForm').elements;
   const harvestCrops = Array.from(harvestFields.crop.options, option => option.value);
   let rateDay;
   let mandiRates = {};
+  let marketFeed;
+  const marketFeedKey = 'kd-agmarknet-url';
 
   function hash(text) {
     let hashValue = 2166136261;
@@ -1374,17 +1393,73 @@
     return Math.round(mandiBaselines[crop] * (1 + season + demand));
   }
 
+  function parseMarketRates(records, today) {
+    const names = new Map(harvestCrops.map(crop => [crop.toLowerCase(), crop]));
+    names.set('sunflower seed', 'Sunflower');
+    names.set('paddy(dhan)(common)', 'Paddy');
+    names.set('arhar (tur/red gram)(whole)', 'Red Gram');
+    names.set('bengal gram(gram)(whole)', 'Bengal Gram');
+    names.set('green gram (moong)(whole)', 'Green Gram');
+    names.set('black gram (urd beans)(whole)', 'Black Gram');
+    names.set('dry chillies', 'Chilli');
+    const prices = new Map();
+    const [year, month, day] = today.split('-');
+    const arrivalDate = `${day}/${month}/${year}`;
+    for (const record of records) {
+      if (record?.arrival_date !== today && record?.arrival_date !== arrivalDate) continue;
+      const crop = names.get(String(record.commodity).trim().toLowerCase());
+      const price = Number(String(record.modal_price).trim());
+      if (!crop || !Number.isFinite(price) || price < 1 || price > 1000000) continue;
+      if (!prices.has(crop)) prices.set(crop, []);
+      prices.get(crop).push(price);
+    }
+    return new Map(Array.from(prices, ([crop, values]) => {
+      values.sort((a, b) => a - b);
+      const middle = Math.floor(values.length / 2);
+      return [crop, (values[middle] + values[Math.floor((values.length - 1) / 2)]) / 2];
+    }));
+  }
+
+  async function refreshMarketFeed(today) {
+    const configured = localStorage.getItem(marketFeedKey);
+    if (marketFeed?.day === today && marketFeed.configured === configured) return;
+    const request = {day:today, configured, rates:new Map()};
+    const hadLiveRates = marketFeed?.rates.size;
+    marketFeed = request;
+    if (hadLiveRates && rateDay === today) rateDay = undefined;
+    if (!configured || !navigator.onLine) return;
+    try {
+      const url = new URL(configured.replaceAll('{date}', today));
+      if (url.protocol !== 'https:') return;
+      const response = await fetch(url, {signal:AbortSignal.timeout(4000), credentials:'omit'});
+      if (!response.ok) return;
+      const {records} = await response.json();
+      if (!Array.isArray(records) || marketFeed !== request || rateDateFormat.format(new Date()) !== today) return;
+      request.rates = parseMarketRates(records, today);
+      if (!request.rates.size) return;
+      rateDay = undefined;
+      renderRates();
+    } catch {
+      // The local estimates are already visible.
+    }
+  }
+
   function refreshMandiRates() {
     const today = rateDateFormat.format(new Date());
+    void refreshMarketFeed(today);
     if (today === rateDay) return false;
     rateDay = today;
     const day = Date.parse(today) / 86400000;
-    mandiRates = Object.fromEntries(Object.keys(mandiBaselines).map(crop => {
+    const overrides = readRecordMap(ratesKey);
+    const demoOverrides = session?.demo ? readRecordMap(demoRatesKey) : {};
+    mandiRates = Object.fromEntries(harvestCrops.map(crop => {
       const id = today + ':' + crop.replaceAll(' ', '_');
-      const demoRate = session?.demo ? readRecordMap(demoRatesKey)[id]?.rate : undefined;
-      const rate = demoRate ?? readNetworkRecord('rate', id)?.rate ?? estimatedRate(crop, day);
+      const override = [demoOverrides[id]?.rate, overrides[id]?.rate]
+        .find(rate => Number.isSafeInteger(rate) && rate > 0 && rate <= 1000000);
+      const liveRate = marketFeed.rates.get(crop);
+      const rate = override ?? liveRate ?? estimatedRate(crop, day);
       const previous = estimatedRate(crop, day - 1);
-      return [crop, {rate, trend:(rate / previous - 1) * 100}];
+      return [crop, {rate, trend:(rate / previous - 1) * 100, live:override === undefined && liveRate !== undefined}];
     }));
     return true;
   }
@@ -1400,11 +1475,17 @@
 
   function renderRates() {
     refreshMandiRates();
+    const date = new Intl.DateTimeFormat(numberLocale(), {dateStyle:'medium', timeZone:'Asia/Kolkata'}).format(new Date(rateDay));
+    for (const badge of document.querySelectorAll('[data-market-date]')) {
+      badge.dateTime = rateDay;
+      badge.textContent = date;
+    }
+    const percent = new Intl.NumberFormat(numberLocale(), {style:'percent', signDisplay:'exceptZero', minimumFractionDigits:1, maximumFractionDigits:1});
     const cards = harvestCrops.map(crop => {
-      const {rate, trend} = mandiRates[crop];
-      const percentage = new Intl.NumberFormat(numberLocale(), {style:'percent', signDisplay:'exceptZero', minimumFractionDigits:1, maximumFractionDigits:1}).format(trend / 100);
+      const {rate, trend, live} = mandiRates[crop];
       const demand = trend >= 1.5 ? 'High demand' : trend <= -1.5 ? 'Lower demand' : 'Steady demand';
-      return `<div><dt class="text-sm ink-secondary">${label(crop)}</dt><dd class="mandi-price">${esc(money(rate))}</dd><dd class="text-xs font-semibold ${trend < 0 ? 'ink-primary' : 'ink-primary'}">${esc(percentage)} · ${label(demand)}</dd></div>`;
+      const detail = live ? 'AGMARKNET rate' : demand;
+      return `<div><dt class="text-sm ink-secondary">${label(crop)}</dt><dd class="mandi-price">${esc(money(rate))}</dd><dd class="text-xs font-semibold ink-primary">${esc(percent.format(trend / 100))} · ${label(detail)}</dd></div>`;
     }).join('');
     $('#farmerRates').innerHTML = $('#buyerRates').innerHTML = cards;
     const select = $('#millRateForm').elements.crop;
@@ -1417,6 +1498,11 @@
   $('#farmerForm').addEventListener('input', renderEstimate);
   $('#farmerForm').addEventListener('change', renderEstimate);
   window.addEventListener('focus', renderRates);
+  window.addEventListener('online', () => {
+    if (marketFeed?.rates.size) return;
+    marketFeed = undefined;
+    renderRates();
+  });
 
   const sessionKey = 'kisandirect_session';
   function readSession() {
@@ -1791,7 +1877,7 @@
     if (readSession()?.role !== 'farmer') return;
     const data = new FormData(event.currentTarget);
     const match = data.get('message').trim().match(/^\s*([^,]+),\s*([^,]+),\s*(\d+(?:\.\d+)?)\s*(?:quintals?\s*)?(.+?)\s*$/i);
-    const aliases = {Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};
+    const aliases = {Cotton:['cotton','పత్తి','कपास','ಹತ್ತಿ','பருத்தி','कापूस'], 'Red Gram':['red gram','redgram','kandulu','తువ్వర్లు','కందులు','अरहर','तूर','ತೊಗರಿ','துவரை'], Chilli:['chilli','chili','mirchi','మిర్చి','मिर्च','ಮೆಣಸಿನಕಾಯಿ','மிளகாய்','मिरची'], Paddy:['paddy','rice','వరి','धान','ಭತ್ತ','நெல்','भात'], Chickpea:['chickpea','chana','శనగలు','चना','ಕಡಲೆ','கொண்டைக்கடலை','हरभरा'], Maize:['maize','corn','మొక్కజొన్న','मक्का','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','मका'], Groundnut:['groundnut','peanut','వేరుశనగ','मूंगफली','ಕಡಲೆಕಾಯಿ','நிலக்கடலை','भुईमूग'], Sunflower:['sunflower',t('Sunflower').toLowerCase()], Turmeric:['turmeric','haldi','పసుపు','हल्दी','ಅರಿಶಿನ','மஞ்சள்','हळद'], 'Green Gram':['green gram','greengram','mung','moong','పెసలు','मूंग','ಹೆಸರುಕಾಳು','பச்சைப்பயறு','मूग'], 'Black Gram':['black gram','blackgram','urad','మినుములు','उड़द','ಉದ್ದು','உளுந்து','उडीद']};
     const cropName = match?.[4].trim().toLowerCase();
     const crop = cropName && Object.keys(aliases).find(name => aliases[name].some(alias => cropName.includes(alias)));
     const order = crop && addOrder({name:match[1].trim(), village:match[2].trim(), crop,

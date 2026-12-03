@@ -188,13 +188,39 @@ check('zero quantities are excluded from the cart and shared orders', () => {
   assert.equal(guards.publicRecord('input', { ...input, items: [{ ...item, quantity: 1 }] })?.items[0].quantity, 1);
 });
 
-check('13 harvest crop values', () => {
+check('14 harvest crops and Turmeric starts the second desktop row', () => {
   const cropSelect = html.match(/<select\b[^>]*\bname="crop"[^>]*>([\s\S]*?)<\/select>/i);
   assert.ok(cropSelect, 'Missing crop selector');
-  assert.deepEqual(optionValues(cropSelect[1]).sort(), [
-    'Bengal Gram', 'Black Gram', 'Chickpea', 'Chilli', 'Cotton', 'Green Gram',
-    'Groundnut', 'Maize', 'Paddy', 'Red Gram', 'Soybean', 'Turmeric', 'Wheat',
+  assert.deepEqual(optionValues(cropSelect[1]), [
+    'Cotton', 'Red Gram', 'Chilli', 'Paddy', 'Chickpea', 'Maize', 'Groundnut',
+    'Turmeric', 'Green Gram', 'Black Gram', 'Soybean', 'Bengal Gram', 'Wheat', 'Sunflower',
   ]);
+  const baselines = readLiteral('mandiBaselines', String.raw`\{[^;]*\}`);
+  assert.deepEqual(Object.keys(baselines).sort(), optionValues(cropSelect[1]).sort());
+  assert.equal(baselines.Sunflower, 6850);
+});
+
+check('daily mandi estimates are stable per date and live prices require matching dates', () => {
+  const { estimatedRate, parseMarketRates } = runInNewContext(
+    ['hash', 'estimatedRate', 'parseMarketRates'].map(readFunction).join('\n') + '\n({estimatedRate, parseMarketRates})',
+    {
+      mandiBaselines: readLiteral('mandiBaselines', String.raw`\{[^;]*\}`),
+      harvestCrops: ['Sunflower', 'Wheat'],
+    },
+  );
+  const date = '2026-12-03';
+  const day = Date.parse(date) / 86400000;
+  assert.equal(estimatedRate('Sunflower', day), estimatedRate('Sunflower', day));
+  assert.notEqual(estimatedRate('Sunflower', day), estimatedRate('Sunflower', day - 1));
+  assert.ok(Math.abs(estimatedRate('Sunflower', day) - 6850) < 500);
+  const records = [
+    { commodity: 'Sunflower Seed', arrival_date: '03/12/2026', modal_price: '6900' },
+    { commodity: 'Sunflower', arrival_date: date, modal_price: 7100 },
+    { commodity: 'Sunflower', arrival_date: '02/12/2026', modal_price: 100 },
+    { commodity: 'Wheat', arrival_date: date, modal_price: 'bad' },
+    { commodity: 'Unknown', arrival_date: date, modal_price: 100 },
+  ];
+  assert.deepEqual([...parseMarketRates(records, date)].map(pair => Array.from(pair)), [['Sunflower', 7000]]);
 });
 
 check('50 active agri-input products across five categories', () => {

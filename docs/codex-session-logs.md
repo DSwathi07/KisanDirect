@@ -139,3 +139,18 @@ Checkout and setup-node moved from v4 to v6 to use the Node.js 24 action runtime
 | `node --check tests/browser.test.js` and `git diff --check` | Exit 0. Git emitted line-ending conversion notices. |
 
 Initial sandboxed Windows runs hit `spawn EPERM`. Initial concurrent runs outside the sandbox passed debugger startup and expired during the browser workflows under the prior 45-second watchdog. The final browser runs above ran sequentially outside the sandbox over loopback with external page traffic blocked. Ubuntu Chrome, a hosted run of the patched workflow, and the broader manual checklist were not run in this pass. The changes are local and uncommitted. [Evidence pack](../CODEX_EVIDENCE_PACK.md#ci-3-browser-startup-investigation)
+
+## 14-crop grid and daily market rates
+
+The work started from clean revision `698ef56609da888b887a60bf37d85a73d631a5c5`. The rate panels reuse the India calendar date, per-day buyer records, and offline estimate logic. Sunflower completes the two desktop rows. The optional feed accepts same-day AGMARKNET JSON quotes and leaves estimates in place for uncovered crops. [Implementation](../index.html) · [Configuration](../README.md#daily-mandi-rates) · [Evidence pack](../CODEX_EVIDENCE_PACK.md#14-crop-grid-and-daily-market-rates)
+
+| Verification command | Observed result |
+| --- | --- |
+| `node -v` | Windows Node `v26.13.1`. |
+| `node tests/smoke.test.js` | Exit 0. All 14 groups passed, including crop order and baseline, estimate and quote validation, localization parity, palette tokens, and fulfillment deadlines. |
+| `$env:KD_BROWSER='C:/Program Files/Google/Chrome/Application/chrome.exe'; node tests/browser.test.js` | Final run exited 0 on Chrome `158.0.8127.38`. All four groups passed on loopback with external page traffic blocked. The suite exercised four rate-grid breakpoints on both roles, a controlled India date rollover, blocked-feed fallback, a live quote fixture, and a cross-tab buyer override. |
+| `git diff --check` | Exit 0 with Windows line-ending conversion notices. |
+
+The first browser attempt hit sandboxed `spawn EPERM`. Subsequent runs outside the sandbox exposed selectors that matched the new rate grid instead of the workflow layout and a wallet checkout assertion that timed out. The final suite targets the workflow layout explicitly and waits for payment completion. It also checks the existing OTP, harvest, and input-order workflows. [Smoke tests](../tests/smoke.test.js) · [Browser tests](../tests/browser.test.js)
+
+A real AGMARKNET feed, hosted CI, deployment, and the broader manual checklist were not exercised. No changes were pushed.

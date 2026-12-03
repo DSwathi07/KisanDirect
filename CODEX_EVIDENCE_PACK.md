@@ -2,6 +2,10 @@
 
 The earlier audit started from clean commit `b92ac20ed74c068b9b0022374e933f7c0a41980d` and recorded local results. The final reconciliation adds successful GitHub Actions CI #2 and GitHub Pages deployment #11 for commit `976f807`. The score is a self-assessment under the five supplied criteria. [CI #2](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) · [Live demo](https://dswathi07.github.io/KisanDirect/) · [Verification and provenance](docs/codex-session-logs.md#final-evidence-reconciliation)
 
+## 14-crop grid and daily market rates
+
+The local update from `698ef56` adds Sunflower at a ₹6,850/quintal baseline with six-language labels. Both rate panels show four responsive layouts, including two desktop rows of seven with Turmeric at the start of the second row. The active India market date drives the offline estimates. An opt-in AGMARKNET feed supplies valid same-day quotes when available, and buyer overrides take precedence. [Configuration](README.md#daily-mandi-rates) · [Verification](docs/codex-session-logs.md#14-crop-grid-and-daily-market-rates)
+
 ## CI #3 browser startup investigation
 
 CI #3 at `91ef395` reported that the browser harness found no debugger port within roughly five seconds. The test and workflow were identical to those at the passing CI #2 revision. The old launcher discarded Chrome stderr and did not check early exit or confirm that DevTools was responding. The public job page requires sign-in for detailed logs, so the original Chrome-side trigger remains unverified. [CI #3 browser job](https://github.com/DSwathi07/KisanDirect/actions/runs/47114423162/job/144281469520) · [Session record](docs/codex-session-logs.md#ci-3-browser-startup-investigation)
