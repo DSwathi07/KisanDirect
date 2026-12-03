@@ -6,7 +6,91 @@ const { mkdtemp, readFile, rm } = require('node:fs/promises');
 const { createServer } = require('node:http');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
+const { performance } = require('node:perf_hooks');
 const { setTimeout: delay } = require('node:timers/promises');
+
+async function startBrowser(browserPath) {
+  let previousFailure;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const profile = await mkdtemp(join(tmpdir(), 'kd-browser-'));
+    const args = [
+      '--headless', '--no-first-run', '--disable-background-networking',
+      '--enable-logging=stderr', '--remote-debugging-port=0',
+      `--user-data-dir=${profile}`, 'about:blank',
+    ];
+    if (process.platform === 'linux') args.unshift('--disable-dev-shm-usage');
+    const describeFailure = (reason, stderr = '') => new Error(
+      `Browser debugger startup attempt ${attempt} failed on ${process.platform}: ${reason}\n`
+      + `Executable: ${browserPath}\nArguments: ${JSON.stringify(args)}\n`
+      + `Browser stderr (last 16 KiB):\n${stderr.trim() || '(empty)'}`,
+    );
+    let browser;
+    try {
+      browser = spawn(browserPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    } catch (error) {
+      await rm(profile, { recursive: true, force: true });
+      throw describeFailure(error.message);
+    }
+    let stderr = '';
+    let spawnError;
+    let exit;
+    browser.stderr.setEncoding('utf8');
+    browser.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-16_384); });
+    browser.once('error', error => { spawnError = error; });
+    browser.once('exit', (code, signal) => { exit = { code, signal }; });
+    const closed = new Promise(resolve => browser.once('close', resolve));
+    const stop = async () => {
+      if (!exit && browser.pid) browser.kill();
+      await closed;
+      await rm(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 });
+    };
+
+    const deadline = performance.now() + 20_000;
+    let readiness = 'waiting for a DevTools endpoint';
+    try {
+      while (!spawnError && !exit && performance.now() < deadline) {
+        const activePort = await readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(error => {
+          if (error.code !== 'ENOENT') throw error;
+          return '';
+        });
+        const [portLine, socketPath] = activePort.trim().split(/\r?\n/);
+        const fileEndpoint = /^\d+$/.test(portLine) && socketPath?.startsWith('/devtools/browser/')
+          ? `ws://127.0.0.1:${portLine}${socketPath}` : '';
+        const endpoint = fileEndpoint || stderr.match(/DevTools listening on (ws:\/\/127\.0\.0\.1:\d+\/devtools\/browser\/\S+)/)?.[1];
+        if (endpoint) {
+          const { port } = new URL(endpoint);
+          try {
+            const response = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1_000) });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const version = await response.json();
+            if (version.webSocketDebuggerUrl !== endpoint) throw new Error('unexpected browser WebSocket URL');
+            if (!exit && !spawnError) {
+              console.log(`Browser debugger ready on port ${port} (attempt ${attempt})`);
+              return { port, stop, kill: () => browser.kill() };
+            }
+          } catch (error) {
+            readiness = `DevTools /json/version probe failed on port ${port}: ${error.message}`;
+          }
+        }
+        await delay(100);
+      }
+    } catch (error) {
+      readiness = `reading debugger details failed: ${error.message}`;
+    }
+
+    const reason = spawnError?.message
+      || (exit ? `exited before readiness (code ${exit.code}, signal ${exit.signal})` : readiness);
+    await stop();
+    const failure = describeFailure(reason, stderr);
+    if (spawnError || attempt === 2) {
+      if (previousFailure) throw new AggregateError([previousFailure, failure], 'Browser debugger did not start');
+      throw failure;
+    }
+    console.warn(failure.message);
+    console.warn('Retrying browser startup with a fresh profile');
+    previousFailure = failure;
+  }
+}
 
 async function connect(port) {
   const target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
@@ -137,7 +221,6 @@ async function main() {
   const browserPath = process.env.KD_BROWSER;
   assert.ok(browserPath, 'Set KD_BROWSER to a Chromium executable');
   const markup = await readFile(join(__dirname, '..', 'index.html'));
-  const profile = await mkdtemp(join(tmpdir(), 'kd-browser-'));
   const server = createServer((_request, response) => {
     response.writeHead(200, {
       'Content-Type': 'text/html; charset=utf-8',
@@ -150,18 +233,11 @@ async function main() {
   let watchdog;
   try {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-    watchdog = setTimeout(() => { console.error('Browser test timed out'); browser?.kill(); process.exit(1); }, 45_000);
-    browser = spawn(browserPath, ['--headless', '--no-first-run', '--disable-background-networking', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-    const started = new Promise((_, reject) => browser.once('error', reject));
-    let port;
-    for (let attempt = 0; attempt < 100 && !port; attempt++) {
-      await Promise.race([delay(50), started]);
-      port = await readFile(join(profile, 'DevToolsActivePort'), 'utf8').then(value => Number(value.split('\n')[0]), () => null);
-    }
-    assert.ok(port, 'Browser debugger did not start');
+    browser = await startBrowser(browserPath);
+    watchdog = setTimeout(() => { console.error('Browser workflows timed out after debugger startup'); browser.kill(); process.exit(1); }, 90_000);
     const url = `http://127.0.0.1:${server.address().port}/`;
     for (let index = 0; index < 2; index++) {
-      tabs.push(await connect(port));
+      tabs.push(await connect(browser.port));
       await navigate(tabs[index], url);
     }
     const [farmer, buyer] = tabs;
@@ -268,9 +344,8 @@ async function main() {
   } finally {
     clearTimeout(watchdog);
     tabs.forEach(tab => tab.close());
-    browser?.kill();
     server.close();
-    await rm(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 });
+    await browser?.stop();
   }
 }
 

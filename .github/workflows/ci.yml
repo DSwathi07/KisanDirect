@@ -13,8 +13,8 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '20'
       - name: Verify index.html integrity and run smoke tests
@@ -22,9 +22,17 @@ jobs:
   browser:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Verify browser workflows on a static origin
-        run: KD_BROWSER="$(command -v google-chrome)" node tests/browser.test.js
+        run: |
+          if ! KD_BROWSER="$(command -v google-chrome)" || [[ ! -x "$KD_BROWSER" ]]; then
+            echo "::error::Google Chrome is missing or is not executable on the runner"
+            exit 1
+          fi
+          echo "Chrome executable: $KD_BROWSER"
+          "$KD_BROWSER" --version
+          node --version
+          KD_BROWSER="$KD_BROWSER" node tests/browser.test.js

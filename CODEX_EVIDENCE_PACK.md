@@ -2,6 +2,14 @@
 
 The earlier audit started from clean commit `b92ac20ed74c068b9b0022374e933f7c0a41980d` and recorded local results. The final reconciliation adds successful GitHub Actions CI #2 and GitHub Pages deployment #11 for commit `976f807`. The score is a self-assessment under the five supplied criteria. [CI #2](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) · [Live demo](https://dswathi07.github.io/KisanDirect/) · [Verification and provenance](docs/codex-session-logs.md#final-evidence-reconciliation)
 
+## CI #3 browser startup investigation
+
+CI #3 at `91ef395` reported that the browser harness found no debugger port within roughly five seconds. The test and workflow were identical to those at the passing CI #2 revision. The old launcher discarded Chrome stderr and did not check early exit or confirm that DevTools was responding. The public job page requires sign-in for detailed logs, so the original Chrome-side trigger remains unverified. [CI #3 browser job](https://github.com/DSwathi07/KisanDirect/actions/runs/47114423162/job/144281469520) · [Session record](docs/codex-session-logs.md#ci-3-browser-startup-investigation)
+
+The browser harness now checks DevTools over loopback, captures Chrome stderr and exit details, and can retry startup once with a fresh profile. The Ubuntu job checks and logs the installed Chrome executable and version. Checkout and setup-node now use v6, which declares the Node.js 24 action runtime. [Browser harness](tests/browser.test.js) · [CI workflow](.github/workflows/ci.yml) · [Checkout metadata](https://raw.githubusercontent.com/actions/checkout/v6/action.yml) · [Setup-node metadata](https://raw.githubusercontent.com/actions/setup-node/v6/action.yml)
+
+On Windows with Node.js `v26.13.1`, all 13 smoke groups passed. All three browser groups passed on both Chrome `158.0.8127.38` and Edge `158.0.4370.45`. Negative checks verified missing-executable reporting and stderr from two failed startup attempts. Linux Chrome and the patched hosted workflow are pending. [Commands and results](docs/codex-session-logs.md#ci-3-browser-startup-investigation)
+
 ## Judging scorecard
 
 | Criterion | Score | Verified evidence and remaining gap |
@@ -48,6 +56,6 @@ Replay settings are proposed. A general-purpose Codex coding model fits reposito
 | Review | Reviewed trust boundaries, storage, escaping, input constraints, timer and network cost, and Git diffs. | High for security and interaction across storage, network, and UI. | Authenticated server-side guarantees and measured performance. |
 | Document | Updated README, architecture, test instructions, security review, and provenance. Reconciled hosted results in the session record. | Medium for reconciling claims with source and observed output. | Field validation artifacts. |
 | Ship | Tested the static entry point locally over HTTP. GitHub Pages deployment #11 succeeded for `976f807`. [Live demo](https://dswathi07.github.io/KisanDirect/) | Low for revision, file scope, and diff checks. | Hosted workflow walkthrough and identities of the other two submitted URLs. |
-| Automate | Both command families ran locally on Node 26. GitHub Actions CI #2 succeeded for `976f807` with the configured Node 20 smoke and Node 22 browser jobs. [CI #2](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) | Low for explicit, repeatable job configuration. | Detailed hosted job logs. |
+| Automate | GitHub Actions CI #2 succeeded for `976f807` with Node 20 smoke and Node 22 browser jobs. The CI #3 investigation and local startup diagnostics are recorded for `91ef395`. [CI #2](https://github.com/DSwathi07/KisanDirect/actions/runs/47113016862) · [CI #3 investigation](docs/codex-session-logs.md#ci-3-browser-startup-investigation) | Low for explicit, repeatable job configuration. | CI #3 Chrome stderr and a hosted run of the patched workflow. |
 
 [Architecture](ARCHITECTURE.md) · [Security review](docs/security-review.md) · [Contributor rules](AGENTS.md) · [Smoke tests](tests/smoke.test.js) · [Browser tests](tests/browser.test.js)

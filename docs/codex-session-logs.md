@@ -118,3 +118,24 @@ The farmer help panel now describes the government Kisan Call Centre as a farmin
 | `git diff --check` | Exit 0. Git emitted Windows line-ending conversion notices. |
 
 The broader manual checklist was not repeated in this pass. Manual review of the revised copy across all six languages and assistive-technology testing remain pending.
+
+## CI #3 browser startup investigation
+
+The work started from clean revision `91ef395e3a1b85f1d9332a2919a379725fcab89a`. The public job page identifies the failed browser step and requires sign-in for the logs. The user supplied the line 161 assertion and exit status 1. The old harness polled for `DevToolsActivePort` roughly five seconds, ignored browser stderr, and waited out that deadline even if Chrome exited. The assertion establishes that no usable port was read before the deadline. It leaves the original Chrome-side cause undetermined. [CI #3 browser job](https://github.com/DSwathi07/KisanDirect/actions/runs/47114423162/job/144281469520)
+
+The Ubuntu 24.04 runner image lists Google Chrome. The original configuration already asked Chrome to allocate a free port and used a unique temporary profile. The updated workflow checks executable availability directly and logs its path, version, and Node version. The harness keeps headless mode and browser sandboxing, uses a Linux-only shared-memory flag to avoid relying on `/dev/shm`, and checks that `/json/version` returns the expected browser WebSocket URL. It can discover the endpoint from the profile file or Chrome stderr. It gives each startup up to 20 seconds and retries startup once in a fresh profile after an early exit or a readiness failure. A spawn error fails immediately. The 90-second post-start deadline still fails stalled tests and begins after readiness, following local workflow watchdog expirations during concurrent runs. [Runner image](https://raw.githubusercontent.com/actions/runner-images/main/images/ubuntu/Ubuntu2404-Readme.md) · [Launcher](../tests/browser.test.js)
+
+Checkout and setup-node moved from v4 to v6 to use the Node.js 24 action runtime. The installed test runtimes stay at Node.js 20 for smoke and Node.js 22 for browser coverage. [CI workflow](../.github/workflows/ci.yml) · [GitHub runtime notice](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)
+
+| Command or action | Observed result |
+| --- | --- |
+| `git diff 976f807 91ef395 -- tests/browser.test.js .github/workflows/ci.yml` | Empty diff. The browser harness and workflow matched the prior passing run. |
+| `node --version` and executable product versions | Windows Node `v26.13.1`, Chrome `158.0.8127.38`, Edge `158.0.4370.45`. |
+| `node tests/smoke.test.js` | Exit 0, all 13 groups passed. |
+| `$env:KD_BROWSER='C:/Program Files/Google/Chrome/Application/chrome.exe'; node tests/browser.test.js` | Final sequential run exited 0. DevTools was ready on attempt 1, and all three browser groups passed. |
+| `$env:KD_BROWSER='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'; node tests/browser.test.js` | Final sequential run exited 0. DevTools was ready on attempt 1, and all three browser groups passed. |
+| `$env:KD_BROWSER='C:/kd-missing-chrome.exe'; node tests/browser.test.js` | Expected exit 1 with one startup error identifying the executable and `ENOENT`. |
+| `$env:KD_BROWSER=(Get-Command node).Source; node tests/browser.test.js` | Expected exit 1. Both attempts reported child exit code 9 and stderr containing `bad option: --headless`. Each attempt used a distinct profile. |
+| `node --check tests/browser.test.js` and `git diff --check` | Exit 0. Git emitted line-ending conversion notices. |
+
+Initial sandboxed Windows runs hit `spawn EPERM`. Initial concurrent runs outside the sandbox passed debugger startup and expired during the browser workflows under the prior 45-second watchdog. The final browser runs above ran sequentially outside the sandbox over loopback with external page traffic blocked. Ubuntu Chrome, a hosted run of the patched workflow, and the broader manual checklist were not run in this pass. The changes are local and uncommitted. [Evidence pack](../CODEX_EVIDENCE_PACK.md#ci-3-browser-startup-investigation)
